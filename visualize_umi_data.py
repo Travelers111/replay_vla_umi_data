@@ -14,6 +14,7 @@ import h5py
 import numpy as np
 import cv2
 import trimesh
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Tuple, Optional
 
@@ -184,13 +185,6 @@ def matrix_to_quaternion(rotation_matrix: np.ndarray) -> Tuple[float, float, flo
 class GripperMeshLoader:
     """Load and compose gripper meshes from STL files."""
 
-    # URDF base rotation: rpy=(0, -π/2, -π/2)
-    BASE_ROTATION = np.array([
-        [0, 0, 1],
-        [0, -1, 0],
-        [1, 0, 0],
-        ], dtype=np.float64)
-
     def __init__(self, mesh_dir: str):
         """
         Initialize mesh loader.
@@ -202,8 +196,35 @@ class GripperMeshLoader:
         self.base_mesh = None
         self.finger_left_mesh = None
         self.finger_right_mesh = None
+        self.base_rotation = self._parse_urdf_base_rotation()
 
         self._load_meshes()
+
+    def _parse_urdf_base_rotation(self) -> np.ndarray:
+        """Parse the world_to_base joint rotation from the URDF file."""
+        urdf_path = self.mesh_dir.parent.parent / "urdf" / "arx_umi.urdf"
+        tree = ET.parse(str(urdf_path))
+        root = tree.getroot()
+
+        for joint in root.findall("joint"):
+            if joint.get("name") == "world_to_base":
+                origin = joint.find("origin")
+                rpy = [float(v) for v in origin.get("rpy").split()]
+                roll, pitch, yaw = rpy
+
+                # RPY to rotation matrix (ZYX convention)
+                cr, sr = np.cos(roll), np.sin(roll)
+                cp, sp = np.cos(pitch), np.sin(pitch)
+                cy, sy = np.cos(yaw), np.sin(yaw)
+
+                R = np.array([
+                    [cy * cp, cy * sp * sr - sy * cr, cy * sp * cr + sy * sr],
+                    [sy * cp, sy * sp * sr + cy * cr, sy * sp * cr - cy * sr],
+                    [-sp,     cp * sr,                 cp * cr],
+                ], dtype=np.float64)
+                return R
+
+        raise RuntimeError(f"world_to_base joint not found in {urdf_path}")
 
     def _load_meshes(self):
         """Load STL mesh files."""
@@ -258,7 +279,10 @@ class GripperMeshLoader:
         # Merge all meshes
         combined = trimesh.util.concatenate(meshes)
 
-        return combined.vertices.astype(np.float32), combined.faces.astype(np.uint32)
+        # Apply URDF world_to_base rotation (rpy=0, -π/2, -π/2) to align mesh local frame
+        vertices = (self.base_rotation @ combined.vertices.T).T
+
+        return vertices.astype(np.float32), combined.faces.astype(np.uint32)
 
 
 # ============================================================================
@@ -289,12 +313,10 @@ def log_frame_data(
     left_state = loader.get_state(frame_idx, "left")
     left_pos = left_state[:3]
     left_rot_6d = left_state[3:9]
-    left_gripper_angle = left_state[9]
+    left_gripper_angle = left_state[9] * 0.044 / 82.0
 
     # Convert 6D rotation to matrix and then to quaternion
     left_rot_matrix = rotation_6d_to_matrix(left_rot_6d)
-    # Apply URDF base rotation
-    left_rot_matrix = GripperMeshLoader.BASE_ROTATION @ left_rot_matrix
     left_quat = matrix_to_quaternion(left_rot_matrix)
 
     # Log transform
@@ -334,12 +356,10 @@ def log_frame_data(
     right_state = loader.get_state(frame_idx, "right")
     right_pos = right_state[:3]
     right_rot_6d = right_state[3:9]
-    right_gripper_angle = right_state[9]
+    right_gripper_angle = right_state[9] * 0.044 / 82.0
 
     # Convert 6D rotation to matrix and then to quaternion
     right_rot_matrix = rotation_6d_to_matrix(right_rot_6d)
-    # Apply URDF base rotation
-    right_rot_matrix = GripperMeshLoader.BASE_ROTATION @ right_rot_matrix
     right_quat = matrix_to_quaternion(right_rot_matrix)
 
     # Log transform
@@ -462,13 +482,13 @@ def main():
     if args.hdf5_file:
         hdf5_path = Path(args.hdf5_file)
     else:
-        data_dir = Path("/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260129_compressed")
+        data_dir = Path("/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260212_compressed")
         hdf5_files = sorted(data_dir.glob("collection_*.hdf5"))
         if not hdf5_files:
             print("❌ No HDF5 files found in data directory")
             return
         hdf5_path = hdf5_files[0]
-
+    
     print(f"📂 Loading HDF5 file: {hdf5_path}")
 
     # Initialize Rerun
