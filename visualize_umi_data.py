@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
 """
-UMI Robot Trajectory Visualization with Rerun
+UMI Robot Data Loader
 
-Visualizes dual-arm UMI robot trajectory data from HDF5 files, including:
-- Robot gripper meshes (left/right arms)
-- Trajectory paths
-- 3 camera views (overhead + wrist cameras)
-- Frame-by-frame playback
+Loads dual-arm UMI robot trajectory data from HDF5 files, including:
+- Robot state (position, 6D rotation, gripper angle)
+- Camera images (overhead + wrist cameras)
+- Gripper meshes from STL files
 """
 
-import argparse
 import h5py
 import numpy as np
 import cv2
@@ -17,9 +15,6 @@ import trimesh
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Tuple, Optional
-
-import rerun as rr
-import rerun.blueprint as rrb
 
 
 # ============================================================================
@@ -38,7 +33,6 @@ class UMIDataLoader:
     def __enter__(self):
         """Context manager entry."""
         self.file = h5py.File(self.hdf5_path, 'r')
-        # Get number of frames from state data
         self.num_frames = len(self.file['state/6d_rot/left'])
         return self
 
@@ -66,7 +60,6 @@ class UMIDataLoader:
         """
         if self.file is None:
             raise RuntimeError("HDF5 file not open. Use 'with' statement.")
-
         state = self.file[f'state/6d_rot/{arm}'][frame_idx]
         return np.array(state, dtype=np.float64)
 
@@ -89,12 +82,10 @@ class UMIDataLoader:
             if len(jpeg_data) == 0:
                 return None
 
-            # Decode JPEG
             img = cv2.imdecode(np.frombuffer(jpeg_data, dtype=np.uint8), cv2.IMREAD_COLOR)
             if img is None:
                 return None
 
-            # Convert BGR to RGB
             return cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
         except Exception:
             return None
@@ -117,25 +108,15 @@ def rotation_6d_to_matrix(rot_6d: np.ndarray) -> np.ndarray:
     Returns:
         3x3 rotation matrix
     """
-    # Extract two row vectors
     row1 = rot_6d[:3].astype(np.float64)
     row2 = rot_6d[3:6].astype(np.float64)
 
-    # Gram-Schmidt orthonormalization
-    # Normalize first row
     row1 = row1 / (np.linalg.norm(row1) + 1e-8)
-
-    # Orthogonalize second row
     row2 = row2 - np.dot(row1, row2) * row1
     row2 = row2 / (np.linalg.norm(row2) + 1e-8)
-
-    # Compute third row via cross product
     row3 = np.cross(row1, row2)
 
-    # Assemble rotation matrix
-    rotation_matrix = np.row_stack([row1, row2, row3])
-
-    return rotation_matrix
+    return np.row_stack([row1, row2, row3])
 
 
 def matrix_to_quaternion(rotation_matrix: np.ndarray) -> Tuple[float, float, float, float]:
@@ -197,7 +178,6 @@ class GripperMeshLoader:
         self.finger_left_mesh = None
         self.finger_right_mesh = None
         self.base_rotation = self._parse_urdf_base_rotation()
-
         self._load_meshes()
 
     def _parse_urdf_base_rotation(self) -> np.ndarray:
@@ -212,34 +192,23 @@ class GripperMeshLoader:
                 rpy = [float(v) for v in origin.get("rpy").split()]
                 roll, pitch, yaw = rpy
 
-                # RPY to rotation matrix (ZYX convention)
                 cr, sr = np.cos(roll), np.sin(roll)
                 cp, sp = np.cos(pitch), np.sin(pitch)
                 cy, sy = np.cos(yaw), np.sin(yaw)
 
-                R = np.array([
+                return np.array([
                     [cy * cp, cy * sp * sr - sy * cr, cy * sp * cr + sy * sr],
                     [sy * cp, sy * sp * sr + cy * cr, sy * sp * cr - cy * sr],
                     [-sp,     cp * sr,                 cp * cr],
                 ], dtype=np.float64)
-                return R
 
         raise RuntimeError(f"world_to_base joint not found in {urdf_path}")
 
     def _load_meshes(self):
         """Load STL mesh files."""
-        base_path = self.mesh_dir / "umi_arx_gripper_base.STL"
-        left_path = self.mesh_dir / "umi_home_finger_left.STL"
-        right_path = self.mesh_dir / "umi_home_finger_right.STL"
-
-        print(f"Loading meshes from {self.mesh_dir}")
-        self.base_mesh = trimesh.load(str(base_path))
-        self.finger_left_mesh = trimesh.load(str(left_path))
-        self.finger_right_mesh = trimesh.load(str(right_path))
-
-        print(f"✓ Base mesh: {len(self.base_mesh.vertices)} vertices")
-        print(f"✓ Left finger: {len(self.finger_left_mesh.vertices)} vertices")
-        print(f"✓ Right finger: {len(self.finger_right_mesh.vertices)} vertices")
+        self.base_mesh = trimesh.load(str(self.mesh_dir / "umi_arx_gripper_base.STL"))
+        self.finger_left_mesh = trimesh.load(str(self.mesh_dir / "umi_home_finger_left.STL"))
+        self.finger_right_mesh = trimesh.load(str(self.mesh_dir / "umi_home_finger_right.STL"))
 
     def get_gripper_mesh(self, gripper_angle: float) -> Tuple[np.ndarray, np.ndarray]:
         """
@@ -251,277 +220,129 @@ class GripperMeshLoader:
         Returns:
             Tuple of (vertices, faces) for composed gripper mesh
         """
-        # Clamp gripper angle to valid range
         gripper_angle = np.clip(float(gripper_angle), 0, 0.044)
 
-        # Create a composite mesh
-        meshes = [self.base_mesh]
-
-        # Left finger position: base origin + Y-offset based on gripper angle
         left_transform = np.eye(4)
-        left_transform[0, 3] = 0.08657  # X offset from URDF
-        left_transform[1, 3] = gripper_angle  # Y offset based on gripper angle
+        left_transform[0, 3] = 0.08657
+        left_transform[1, 3] = gripper_angle
 
-        # Right finger position: base origin - Y-offset (mimic joint)
         right_transform = np.eye(4)
-        right_transform[0, 3] = 0.08657  # X offset from URDF
-        right_transform[1, 3] = -gripper_angle  # Y offset (mimic, opposite direction)
+        right_transform[0, 3] = 0.08657
+        right_transform[1, 3] = -gripper_angle
 
-        # Transform and add fingers
         left_finger = self.finger_left_mesh.copy()
         left_finger.apply_transform(left_transform)
-        meshes.append(left_finger)
 
         right_finger = self.finger_right_mesh.copy()
         right_finger.apply_transform(right_transform)
-        meshes.append(right_finger)
 
-        # Merge all meshes
-        combined = trimesh.util.concatenate(meshes)
-
-        # Apply URDF world_to_base rotation (rpy=0, -π/2, -π/2) to align mesh local frame
+        combined = trimesh.util.concatenate([self.base_mesh, left_finger, right_finger])
         vertices = (self.base_rotation @ combined.vertices.T).T
 
         return vertices.astype(np.float32), combined.faces.astype(np.uint32)
 
 
-# ============================================================================
-# Section 4: Rerun Logging
-# ============================================================================
+if __name__ == "__main__":
+    import argparse
+    import rerun as rr
+    import rerun.blueprint as rrb
 
-def log_frame_data(
-    frame_idx: int,
-    loader: UMIDataLoader,
-    mesh_loader: GripperMeshLoader,
-    trajectory_left: list,
-    trajectory_right: list,
-):
-    """
-    Log all data for a single frame to Rerun.
-
-    Args:
-        frame_idx: Current frame index
-        loader: HDF5 data loader
-        mesh_loader: Gripper mesh loader
-        trajectory_left: List to accumulate left arm positions
-        trajectory_right: List to accumulate right arm positions
-    """
-    # Set timeline
-    rr.set_time("frame", sequence=frame_idx)
-
-    # ===== LEFT ARM (BLUE) =====
-    left_state = loader.get_state(frame_idx, "left")
-    left_pos = left_state[:3]
-    left_rot_6d = left_state[3:9]
-    left_gripper_angle = left_state[9] * 0.044 / 82.0
-
-    # Convert 6D rotation to matrix and then to quaternion
-    left_rot_matrix = rotation_6d_to_matrix(left_rot_6d)
-    left_quat = matrix_to_quaternion(left_rot_matrix)
-
-    # Log transform
-    rr.log(
-        "world/left_arm/gripper",
-        rr.Transform3D(
-            translation=left_pos,
-            rotation=rr.Quaternion(xyzw=left_quat[1:] + (left_quat[0],)),
-        ),
-    )
-
-    # Get and log mesh
-    vertices, faces = mesh_loader.get_gripper_mesh(left_gripper_angle)
-    colors = np.tile([200, 200, 255, 255], (len(vertices), 1)).astype(np.uint8)
-
-    rr.log(
-        "world/left_arm/gripper/mesh",
-        rr.Mesh3D(
-            vertex_positions=vertices,
-            triangle_indices=faces,
-            vertex_colors=colors,
-        ),
-    )
-
-    # Accumulate and log trajectory
-    trajectory_left.append(left_pos.copy())
-    if len(trajectory_left) > 1:
-        rr.log(
-            "world/left_arm/trajectory",
-            rr.Points3D(
-                np.array(trajectory_left),
-                colors=[0, 0, 255],
-            ),
-        )
-
-    # ===== RIGHT ARM (RED) =====
-    right_state = loader.get_state(frame_idx, "right")
-    right_pos = right_state[:3]
-    right_rot_6d = right_state[3:9]
-    right_gripper_angle = right_state[9] * 0.044 / 82.0
-
-    # Convert 6D rotation to matrix and then to quaternion
-    right_rot_matrix = rotation_6d_to_matrix(right_rot_6d)
-    right_quat = matrix_to_quaternion(right_rot_matrix)
-
-    # Log transform
-    rr.log(
-        "world/right_arm/gripper",
-        rr.Transform3D(
-            translation=right_pos,
-            rotation=rr.Quaternion(xyzw=right_quat[1:] + (right_quat[0],)),
-        ),
-    )
-
-    # Get and log mesh
-    vertices, faces = mesh_loader.get_gripper_mesh(right_gripper_angle)
-    colors = np.tile([255, 200, 200, 255], (len(vertices), 1)).astype(np.uint8)
-
-    rr.log(
-        "world/right_arm/gripper/mesh",
-        rr.Mesh3D(
-            vertex_positions=vertices,
-            triangle_indices=faces,
-            vertex_colors=colors,
-        ),
-    )
-
-    # Accumulate and log trajectory
-    trajectory_right.append(right_pos.copy())
-    if len(trajectory_right) > 1:
-        rr.log(
-            "world/right_arm/trajectory",
-            rr.Points3D(
-                np.array(trajectory_right),
-                colors=[255, 0, 0],
-            ),
-        )
-
-    # ===== WORLD ORIGIN =====
-    if frame_idx == 0:
-        rr.log(
-            "world/origin",
-            rr.Arrows3D(
-                origins=[[0, 0, 0], [0, 0, 0], [0, 0, 0]],
-                vectors=[[0.1, 0, 0], [0, 0.1, 0], [0, 0, 0.1]],
-                colors=[[255, 0, 0], [0, 255, 0], [0, 0, 255]],
-            ),
-        )
-
-    # ===== CAMERAS =====
-    for camera_name in ["cam_high", "cam_left_wrist", "cam_right_wrist"]:
-        img = loader.get_image(frame_idx, camera_name)
-        if img is not None:
-            rr.log(
-                f"cameras/{camera_name}",
-                rr.Image(img),
-            )
-
-
-# ============================================================================
-# Section 5: Blueprint Layout
-# ============================================================================
-
-def create_blueprint() -> rrb.Blueprint:
-    """Create Rerun blueprint for viewer layout."""
-    return rrb.Blueprint(
-        rrb.Vertical(
-            # Top 60%: 3D workspace view
-            rrb.Spatial3DView(
-                name="Robot Workspace",
-                origin="/world",
-            ),
-            # Bottom 40%: Three camera views side-by-side
-            rrb.Horizontal(
-                rrb.Spatial2DView(
-                    name="Overhead Camera",
-                    origin="/cameras/cam_high",
-                ),
-                rrb.Spatial2DView(
-                    name="Left Wrist",
-                    origin="/cameras/cam_left_wrist",
-                ),
-                rrb.Spatial2DView(
-                    name="Right Wrist",
-                    origin="/cameras/cam_right_wrist",
-                ),
-            ),
-            row_shares=[3, 2],  # 60:40 ratio
-        ),
-        rrb.TimePanel(state="expanded"),
-    )
-
-
-# ============================================================================
-# Section 6: Main Application
-# ============================================================================
-
-def main():
-    """Main application entry point."""
-    # Parse arguments
     parser = argparse.ArgumentParser(description="Visualize UMI robot trajectory data")
     rr.script_add_args(parser)
-    parser.add_argument(
-        "--hdf5-file",
-        type=str,
-        help="Path to HDF5 file (default: first file in data directory)",
-    )
+    parser.add_argument("--hdf5-file", type=str, help="Path to HDF5 file")
     parser.add_argument(
         "--mesh-dir",
         type=str,
         default="/home/jqh/code/rerun_code/umi/gripper_model/meshes/arx_umi",
-        help="Path to gripper STL meshes",
     )
-    parser.add_argument(
-        "--max-frames",
-        type=int,
-        default=None,
-        help="Limit number of frames to process (for testing)",
-    )
+    parser.add_argument("--max-frames", type=int, default=None)
     args = parser.parse_args()
 
-    # Find HDF5 file
     if args.hdf5_file:
-        hdf5_path = Path(args.hdf5_file)
+        hdf5_path = args.hdf5_file
     else:
         data_dir = Path("/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260212_compressed")
         hdf5_files = sorted(data_dir.glob("collection_*.hdf5"))
-        if not hdf5_files:
-            print("❌ No HDF5 files found in data directory")
-            return
-        hdf5_path = hdf5_files[0]
-    
-    print(f"📂 Loading HDF5 file: {hdf5_path}")
+        hdf5_path = str(hdf5_files[0])
 
-    # Initialize Rerun
-    blueprint = create_blueprint()
+    blueprint = rrb.Blueprint(
+        rrb.Vertical(
+            rrb.Spatial3DView(name="Robot Workspace", origin="/world"),
+            rrb.Horizontal(
+                rrb.Spatial2DView(name="cam_high", origin="/cameras/cam_high"),
+                rrb.Spatial2DView(name="cam_left_wrist", origin="/cameras/cam_left_wrist"),
+                rrb.Spatial2DView(name="cam_right_wrist", origin="/cameras/cam_right_wrist"),
+            ),
+            row_shares=[3, 2],
+        ),
+        rrb.TimePanel(state="expanded"),
+    )
     rr.script_setup(args, "umi_trajectory_visualization", default_blueprint=blueprint)
 
-    # Load meshes
-    print("🔧 Loading gripper meshes...")
     mesh_loader = GripperMeshLoader(args.mesh_dir)
 
-    # Load and process data
-    print("📊 Processing trajectory data...")
-    with UMIDataLoader(str(hdf5_path)) as loader:
+    with UMIDataLoader(hdf5_path) as loader:
         num_frames = loader.get_num_frames()
-        max_frames = args.max_frames if args.max_frames else num_frames
-        max_frames = min(max_frames, num_frames)
+        max_frames = min(args.max_frames or num_frames, num_frames)
+        print(f"Frames: {num_frames}, processing: {max_frames}")
 
-        print(f"   Total frames: {num_frames}, Processing: {max_frames}")
-
-        trajectory_left = []
-        trajectory_right = []
+        trajectory_left: list = []
+        trajectory_right: list = []
 
         for frame_idx in range(max_frames):
-            log_frame_data(frame_idx, loader, mesh_loader, trajectory_left, trajectory_right)
+            rr.set_time("frame", sequence=frame_idx)
 
-            if (frame_idx + 1) % 10 == 0:
-                print(f"   ✓ Processed {frame_idx + 1}/{max_frames} frames")
+            for arm, color, trajectory in [
+                ("left",  [200, 200, 255, 255], trajectory_left),
+                ("right", [255, 200, 200, 255], trajectory_right),
+            ]:
+                state = loader.get_state(frame_idx, arm)
+                pos = state[:3]
+                rot_6d = state[3:9]
+                gripper_angle = state[9] * 0.044 / 82.0
 
-    print("✅ Trajectory visualization complete!")
-    print("🎬 Frame-by-frame playback ready in Rerun viewer")
+                rot_matrix = rotation_6d_to_matrix(rot_6d)
+                w, x, y, z = matrix_to_quaternion(rot_matrix)
+
+                rr.log(
+                    f"world/{arm}_arm/gripper",
+                    rr.Transform3D(
+                        translation=pos,
+                        rotation=rr.Quaternion(xyzw=(x, y, z, w)),
+                    ),
+                )
+
+                vertices, faces = mesh_loader.get_gripper_mesh(gripper_angle)
+                vertex_colors = np.tile(color, (len(vertices), 1)).astype(np.uint8)
+                rr.log(
+                    f"world/{arm}_arm/gripper/mesh",
+                    rr.Mesh3D(vertex_positions=vertices, triangle_indices=faces, vertex_colors=vertex_colors),
+                )
+
+                trajectory.append(pos.copy())
+                if len(trajectory) > 1:
+                    trail_color = [0, 0, 255] if arm == "left" else [255, 0, 0]
+                    rr.log(
+                        f"world/{arm}_arm/trajectory",
+                        rr.Points3D(np.array(trajectory), colors=trail_color),
+                    )
+
+            if frame_idx == 0:
+                rr.log(
+                    "world/origin",
+                    rr.Arrows3D(
+                        origins=[[0, 0, 0]] * 3,
+                        vectors=[[0.1, 0, 0], [0, 0.1, 0], [0, 0, 0.1]],
+                        colors=[[255, 0, 0], [0, 255, 0], [0, 0, 255]],
+                    ),
+                )
+
+            for camera_name in ["cam_high", "cam_left_wrist", "cam_right_wrist"]:
+                img = loader.get_image(frame_idx, camera_name)
+                if img is not None:
+                    rr.log(f"cameras/{camera_name}", rr.Image(img))
+
+            if (frame_idx + 1) % 50 == 0:
+                print(f"  {frame_idx + 1}/{max_frames}")
 
     rr.script_teardown(args)
-
-
-if __name__ == "__main__":
-    main()
