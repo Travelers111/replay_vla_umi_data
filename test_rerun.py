@@ -493,7 +493,7 @@ def main():
 
     # Initialize Rerun
     blueprint = create_blueprint()
-    rr.script_setup(args, "umi_trajectory_visualization", default_blueprint=blueprint)
+    rr.script_setup(args, "umi_test", default_blueprint=blueprint)
 
     # Load meshes
     print("🔧 Loading gripper meshes...")

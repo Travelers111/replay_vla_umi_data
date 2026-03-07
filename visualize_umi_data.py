@@ -278,6 +278,8 @@ if __name__ == "__main__":
         rrb.TimePanel(state="expanded"),
     )
     rr.script_setup(args, "umi_trajectory_visualization", default_blueprint=blueprint)
+    #rr.send_blueprint(blueprint, make_active=True, make_default=True)
+
 
     mesh_loader = GripperMeshLoader(args.mesh_dir)
 
