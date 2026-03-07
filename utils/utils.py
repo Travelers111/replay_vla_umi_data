@@ -7,9 +7,10 @@ import numpy as np
 import cv2
 import trimesh
 import xml.etree.ElementTree as ET
+import os
 from pathlib import Path
 from typing import Tuple, Optional
-
+import pinocchio as pin
 
 class UMIDataLoader:
     """Load and parse HDF5 data from UMI robot collections."""
@@ -152,3 +153,142 @@ def pose_9d_to_matrix(state: np.ndarray) -> np.ndarray:
     se3[..., 3, 3] = 1.0
 
     return se3
+
+
+class RobotModel:
+    """Pinocchio-based IK solver for a robot arm."""
+
+    def __init__(self, urdf_path: str, link_id: int = 7, dof: int = 7,
+                 eps: float = 1e-4, it_max: int = 1000,
+                 dt: float = 1e-1, damp: float = 1e-12):
+
+        self._pin = pin
+        self.model = pin.buildModelsFromUrdf(
+            urdf_path,
+            package_dirs=[os.path.dirname(os.path.abspath(urdf_path))]
+        )[0]
+        self.data = self.model.createData()
+        self.eps = eps
+        self.IT_MAX = it_max
+        self.DT = dt
+        self.damp = damp
+        self.link_id = link_id
+        self.dof = dof
+        self.joint_limits_high = self.model.upperPositionLimit
+        self.joint_limits_low = self.model.lowerPositionLimit
+
+    def ik(self, pose: np.ndarray, rest_pose: Optional[np.ndarray] = None,
+           verbose: bool = False) -> Tuple[np.ndarray, bool]:
+        """Solve IK for a target pose (4x4 matrix). Returns (joints, success)."""
+        from scipy.spatial.transform import Rotation as Rot
+        pin = self._pin
+        link_pos = pose[:3, 3].astype(np.float64)
+        link_quat = Rot.from_matrix(pose[:3, :3]).as_quat().astype(np.float64)
+
+        rot = Rot.from_quat(link_quat).as_matrix()
+        oMdes = pin.SE3(rot, link_pos)
+        q = rest_pose if rest_pose is not None else pin.neutral(self.model)
+        i = 0
+        JOINT_ID = self.link_id
+        while True:
+            pin.forwardKinematics(self.model, self.data, q)
+            iMd = self.data.oMi[JOINT_ID].actInv(oMdes)
+            err = pin.log(iMd).vector
+            if np.linalg.norm(err) < self.eps:
+                success = True
+                break
+            if i >= self.IT_MAX:
+                success = False
+                break
+            J = pin.computeJointJacobian(self.model, self.data, q, JOINT_ID)
+            J = -np.dot(pin.Jlog6(iMd.inverse()), J)
+            v = -J.T.dot(np.linalg.solve(J.dot(J.T) + self.damp * np.eye(6), err))
+            q = pin.integrate(self.model, q, v * self.DT)
+            q = np.clip(q, self.joint_limits_low, self.joint_limits_high)
+            if verbose and not i % 10:
+                print(f"{i}: error = {err.T}")
+            i += 1
+        for j in range(len(q)):
+            while q[j] <= self.joint_limits_low[j]:
+                q[j] += 2 * np.pi
+            while q[j] >= self.joint_limits_high[j]:
+                q[j] -= 2 * np.pi
+        return q.flatten(), success
+
+
+class RobotMeshLoader:
+    """Load and render robot arm meshes from a URDF using yourdfpy."""
+
+    def __init__(self, urdf_path: str):
+        import yourdfpy
+        self.urdf = yourdfpy.URDF.load(urdf_path)
+
+    def get_robot_mesh(self, pose: np.ndarray,
+                       joints: dict) -> Tuple[np.ndarray, np.ndarray]:
+        """Return (vertices, faces) for robot at given pose and joint config."""
+        self.urdf.update_cfg(joints)
+        mesh = self.urdf.scene.to_mesh()
+        vertices = np.array(mesh.vertices, dtype=np.float32)
+        faces = np.array(mesh.faces, dtype=np.uint32)
+        R = pose[:3, :3]
+        t = pose[:3, 3]
+        vertices = (R @ vertices.T).T + t
+        return vertices.astype(np.float32), faces
+
+
+def create_new_base_gripper(left_pose: np.ndarray,
+                            right_pose: np.ndarray) -> np.ndarray:
+    """Compute a coordinate frame aligned with the line between two grippers.
+
+    The Y axis points from right to left gripper (projected onto XY plane),
+    Z is world-up, X completes the right-hand frame.
+    Returns a 4x4 transform with origin at the midpoint.
+    """
+    z = np.array([0., 0., 1.])
+    new_y = left_pose[:3, 3] - right_pose[:3, 3]
+    new_y_proj = new_y - np.dot(new_y, z) * z
+    eps = 1e-12
+    ny = np.linalg.norm(new_y_proj)
+    y = new_y_proj / ny if ny >= eps else np.array([0., 1., 0.])
+    x = np.cross(y, z)
+    nx = np.linalg.norm(x)
+    x = x / nx if nx >= eps else np.array([1., 0., 0.])
+    R = np.stack([x, y, z], axis=1)
+    t = 0.5 * (left_pose[:3, 3] + right_pose[:3, 3])
+    T = np.eye(4, dtype=np.float64)
+    T[:3, :3] = R
+    T[:3, 3] = t
+    return T
+
+
+def get_two_arm_iks(
+    robot_model: RobotModel,
+    gripper_base_new: np.ndarray,
+    left_pose: np.ndarray,
+    right_pose: np.ndarray,
+    prev_left: Optional[np.ndarray] = None,
+    prev_right: Optional[np.ndarray] = None,
+) -> Tuple[Optional[np.ndarray], Optional[np.ndarray]]:
+    """Solve IK for both arms independently. Returns (left_joints, right_joints).
+
+    Each element is None on IK failure; caller should fall back to prev joints.
+    """
+    robot_match_pose = np.eye(4)
+    robot_match_pose[:3, 3] = np.array([0.1, 0.3, 0.2])
+
+    inv_base = np.linalg.inv(gripper_base_new)
+    new_left = inv_base @ left_pose
+    new_right = inv_base @ right_pose
+
+    right_target = robot_match_pose @ new_right
+
+    left_robot_pose = np.eye(4)
+    left_robot_pose[:3, 3] = np.array([0., 0.6, 0.])
+    left_target = np.linalg.inv(left_robot_pose) @ robot_match_pose @ new_left
+
+
+    right_joints, right_success = robot_model.ik(right_target, rest_pose=prev_right)
+    left_joints, left_success = robot_model.ik(left_target, rest_pose=prev_left)
+
+    return (left_joints if left_success else None,
+            right_joints if right_success else None)
