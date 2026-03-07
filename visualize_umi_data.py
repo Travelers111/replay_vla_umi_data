@@ -127,4 +127,4 @@ if __name__ == "__main__":
     parser.add_argument("--mesh-dir", type=str, default=DEFAULT_MESH_DIR)
     parser.add_argument("--max-frames", type=int, default=None)
 
-    main(args =parser.parse_args(),reset_ui=False)
+    main(args =parser.parse_args(),reset_ui=False) 

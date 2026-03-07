@@ -130,3 +130,25 @@ def matrix_to_quaternion(R: np.ndarray) -> Tuple[float, float, float, float]:
     else:
         s = 2.0 * np.sqrt(1.0 + R[2,2] - R[0,0] - R[1,1])
         return (R[1,0]-R[0,1])/s, (R[0,2]+R[2,0])/s, (R[1,2]+R[2,1])/s, 0.25*s
+
+
+def pose_9d_to_matrix(state: np.ndarray) -> np.ndarray:
+    """Convert 9D pose representation to SE(3) homogeneous matrices.
+
+    Args:
+        state: Array of shape (..., 9) where the last dimension is
+               [0:3] XYZ translation, [3:9] 6D rotation (first two rows).
+
+    Returns:
+        SE(3) matrices of shape (..., 4, 4).
+    """
+    rotation = rotation_6d_to_matrix(state[..., 3:9])   # (..., 3, 3)
+    translation = state[..., 0:3]                        # (..., 3)
+
+    batch_shape = state.shape[:-1]
+    se3 = np.zeros(batch_shape + (4, 4))
+    se3[..., :3, :3] = rotation
+    se3[..., :3, 3] = translation
+    se3[..., 3, 3] = 1.0
+
+    return se3
