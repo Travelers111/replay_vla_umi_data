@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- This URDF was modified from franka_hand, created by 
+Wenhai Liu (liuwh193@midea.com)-->
+<robot name="ftumi_motor">
+    <!-- ftumi_motor base link -->
+    <link name="ftumi_motor_base">
+        <visual>
+            <geometry>
+                <mesh filename="../meshes/ftumi_motor/ftumi_motor_base.STL" />
+            </geometry>
+        </visual>
+        <collision>
+            <geometry>
+                <mesh filename="../meshes/ftumi_motor/ftumi_motor_base.STL" />
+            </geometry>
+        </collision>
+        <inertial>
+            <origin rpy="0 0 0" xyz="0 0 0" />
+            <mass value="0.68" />
+            <inertia ixx="0.1" ixy="0.0" ixz="0.0" iyy="0.1" iyz="0.0" izz="0.1" />
+        </inertial>
+    </link>
+    <!-- Joint from hand to left finger -->
+    <joint name="ftumi_motor_joint1" type="prismatic">
+        <parent link="ftumi_motor_base" />
+        <child link="ftumi_motor_left_finger" />
+        <origin rpy="0 0 0" xyz="0 0 0." />
+        <axis xyz="0 1 0" />
+        <limit effort="20" lower="0.0" upper="0.04" velocity="0.2" />
+    </joint>
+    <!-- Joint from hand to right finger -->
+    <joint name="ftumi_motor_joint2" type="prismatic">
+        <parent link="ftumi_motor_base" />
+        <child link="ftumi_motor_right_finger" />
+        <origin rpy="0 0 0" xyz="0 0 0.0" />
+        <axis xyz="0 -1 0" />
+        <limit effort="20" lower="0.0" upper="0.04" velocity="0.2" />
+        <mimic joint="ftumi_motor_joint1" />
+    </joint>
+    <!-- ftumi_motor link left finger -->
+    <link name="ftumi_motor_left_finger">
+        <visual>
+            <geometry>
+                <mesh filename="../meshes/ftumi_motor/flexiv_xense_gripper_left_finger.STL" />
+            </geometry>
+        </visual>
+        <collision>
+            <geometry>
+                <mesh filename="../meshes/ftumi_motor/flexiv_xense_gripper_left_finger.STL" />
+            </geometry>
+        </collision>
+        <inertial>
+            <origin rpy="0 0 0" xyz="0 0 0" />
+            <mass value="0.01" />
+            <inertia ixx="0.1" ixy="0.0" ixz="0.0" iyy="0.1" iyz="0.0" izz="0.1" />
+        </inertial>
+    </link>
+    <!-- ftumi_motor link right finger -->
+    <link name="ftumi_motor_right_finger">
+        <visual>
+            <origin rpy="0 0 0" xyz="0 0 0" />
+            <geometry>
+                <mesh filename="../meshes/ftumi_motor/flexiv_xense_gripper_right_finger.STL" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin rpy="0 0 0" xyz="0 0 0" />
+            <geometry>
+                <mesh filename="../meshes/ftumi_motor/flexiv_xense_gripper_right_finger.STL" />
+            </geometry>
+        </collision>
+        <inertial>
+            <origin rpy="0 0 0" xyz="0 0 0" />
+            <mass value="0.01" />
+            <inertia ixx="0.1" ixy="0.0" ixz="0.0" iyy="0.1" iyz="0.0" izz="0.1" />
+        </inertial>
+    </link>
+</robot>

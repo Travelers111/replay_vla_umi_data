@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- This URDF was modified from franka_hand, created by 
+Wenhai Liu (liuwh193@midea.com)-->
+<robot name="flexiv_xense_gripper">
+    <!-- flexiv_xense_gripper base link -->
+    <link name="flexiv_xense_gripper_base">
+        <visual>
+            <geometry>
+                <mesh filename="../meshes/flexiv_xense_gripper/flexiv_xense_gripper_base.STL" />
+            </geometry>
+        </visual>
+        <collision>
+            <geometry>
+                <mesh filename="../meshes/flexiv_xense_gripper/flexiv_xense_gripper_base.STL" />
+            </geometry>
+        </collision>
+        <inertial>
+            <origin rpy="0 0 0" xyz="0 0 0" />
+            <mass value="0.68" />
+            <inertia ixx="0.1" ixy="0.0" ixz="0.0" iyy="0.1" iyz="0.0" izz="0.1" />
+        </inertial>
+    </link>
+    <!-- Joint from hand to left finger -->
+    <joint name="flexiv_xense_gripper_joint1" type="prismatic">
+        <parent link="flexiv_xense_gripper_base" />
+        <child link="flexiv_xense_gripper_left_finger" />
+        <origin rpy="0 0 0" xyz="0 0 0." />
+        <axis xyz="0 1 0" />
+        <limit effort="20" lower="0.0" upper="0.04" velocity="0.2" />
+    </joint>
+    <!-- Joint from hand to right finger -->
+    <joint name="flexiv_xense_gripper_joint2" type="prismatic">
+        <parent link="flexiv_xense_gripper_base" />
+        <child link="flexiv_xense_gripper_right_finger" />
+        <origin rpy="0 0 0" xyz="0 0 0.0" />
+        <axis xyz="0 -1 0" />
+        <limit effort="20" lower="0.0" upper="0.04" velocity="0.2" />
+        <mimic joint="flexiv_xense_gripper_joint1" />
+    </joint>
+    <!-- flexiv_xense_gripper link left finger -->
+    <link name="flexiv_xense_gripper_left_finger">
+        <visual>
+            <geometry>
+                <mesh filename="../meshes/flexiv_xense_gripper/flexiv_xense_gripper_left_finger.STL" />
+            </geometry>
+        </visual>
+        <collision>
+            <geometry>
+                <mesh filename="../meshes/flexiv_xense_gripper/flexiv_xense_gripper_left_finger.STL" />
+            </geometry>
+        </collision>
+        <inertial>
+            <origin rpy="0 0 0" xyz="0 0 0" />
+            <mass value="0.01" />
+            <inertia ixx="0.1" ixy="0.0" ixz="0.0" iyy="0.1" iyz="0.0" izz="0.1" />
+        </inertial>
+    </link>
+    <!-- flexiv_xense_gripper link right finger -->
+    <link name="flexiv_xense_gripper_right_finger">
+        <visual>
+            <origin rpy="0 0 0" xyz="0 0 0" />
+            <geometry>
+                <mesh filename="../meshes/flexiv_xense_gripper/flexiv_xense_gripper_right_finger.STL" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin rpy="0 0 0" xyz="0 0 0" />
+            <geometry>
+                <mesh filename="../meshes/flexiv_xense_gripper/flexiv_xense_gripper_right_finger.STL" />
+            </geometry>
+        </collision>
+        <inertial>
+            <origin rpy="0 0 0" xyz="0 0 0" />
+            <mass value="0.01" />
+            <inertia ixx="0.1" ixy="0.0" ixz="0.0" iyy="0.1" iyz="0.0" izz="0.1" />
+        </inertial>
+    </link>
+</robot>
