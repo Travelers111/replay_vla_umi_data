@@ -54,6 +54,61 @@ class UMIDataLoader:
             return None
 
 
+class UMIDataLoader_Qpos:
+    """Load and parse HDF5 qpos-format data from UMI robot collections."""
+
+    CAMERAS_ORDER = ["cam_high", "cam_left_wrist", "cam_right_wrist"]
+
+    def __init__(self, hdf5_path: str):
+        self.hdf5_path = Path(hdf5_path)
+        self.file = None
+        self.num_frames = None
+        self._compress_len = None
+
+    def __enter__(self):
+        self.file = h5py.File(self.hdf5_path, 'r')
+        self.num_frames = len(self.file['observations/qpos'])
+        self._compress_len = self.file['compress_len']  # shape (3, N-1), lazy reference
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        if self.file:
+            self.file.close()
+
+    def get_num_frames(self) -> int:
+        if self.file is None:
+            raise RuntimeError("HDF5 file not open. Use 'with' statement.")
+        return self.num_frames
+
+    def get_state(self, frame_idx: int, arm: str) -> np.ndarray:
+        """Returns state vector (10,): [x, y, z, rot_6d (6), gripper_raw]."""
+        if self.file is None:
+            raise RuntimeError("HDF5 file not open. Use 'with' statement.")
+        qpos = np.array(self.file['observations/qpos'][frame_idx], dtype=np.float64)
+        if arm == 'left':
+            return qpos[:10]
+        elif arm == 'right':
+            return qpos[10:20]
+        else:
+            raise ValueError(f"Unknown arm: {arm!r}. Expected 'left' or 'right'.")
+
+    def get_image(self, frame_idx: int, camera: str) -> Optional[np.ndarray]:
+        """Returns RGB image or None if unavailable."""
+        if self.file is None:
+            raise RuntimeError("HDF5 file not open. Use 'with' statement.")
+        try:
+            cam_idx = self.CAMERAS_ORDER.index(camera)
+            actual_len = int(self._compress_len[cam_idx, frame_idx])
+            if actual_len == 0:
+                return None
+            raw_row = self.file[f'observations/images/{camera}'][frame_idx]
+            jpeg_bytes = np.array(raw_row[:actual_len], dtype=np.uint8)
+            img = cv2.imdecode(jpeg_bytes, cv2.IMREAD_COLOR)
+            return cv2.cvtColor(img, cv2.COLOR_BGR2RGB) if img is not None else None
+        except Exception:
+            return None
+
+
 class GripperMeshLoader:
     """Load and compose gripper meshes from STL files."""
 

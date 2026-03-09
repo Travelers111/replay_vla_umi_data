@@ -11,6 +11,7 @@ import rerun.blueprint as rrb
 
 from utils.utils import (
     UMIDataLoader,
+    UMIDataLoader_Qpos,
     GripperMeshLoader,
     RobotModel,
     RobotMeshLoader,
@@ -33,17 +34,27 @@ TCP_OFFSET[:3, 3] = np.array([0, -0.055, 0.0101])  # Example TCP offset (5cm for
 TCP_OFFSET[:3, :3] = np.array([[0,1,0],[0,0,1],[1,0,0]])  
 
 
-def apply_tcp_offset_on_state(state: np.ndarray) -> np.ndarray:
+def apply_offset_on_state(state: np.ndarray , offset = np.ndarray) -> np.ndarray:
+    """ right multiply"""
     state_se3 = pose_9d_to_matrix(state[:9])
-    state_se3_tcp = state_se3 @ TCP_OFFSET
-    rot = state_se3_tcp[:3, :3]
-    trans = state_se3_tcp[:3, 3]
+    state_se3_applied = state_se3 @ offset 
+    rot = state_se3_applied[:3, :3]
+    trans = state_se3_applied[:3, 3]
     result = np.empty(10, dtype=np.float64)
     result[:3] = trans
     result[3:6] = rot[0]
     result[6:9] = rot[1]
     result[9] = state[9]
     return result
+
+def se3_to_state(se3: np.ndarray, gripper_angle: np.float64) -> np.ndarray:
+    result = np.empty(10, dtype=np.float64)
+    result[:3] = se3[:3, 3]
+    result[3:6] = se3[0, :3]
+    result[6:9] = se3[1, :3]
+    result[9] = gripper_angle
+    return result
+
 
 def create_blueprint() -> rrb.Blueprint:
     return rrb.Blueprint(
@@ -58,7 +69,7 @@ def create_blueprint() -> rrb.Blueprint:
     )
 
 
-def log_arm(arm: str, color_mesh, color_trail, state: np.ndarray,
+def log_gripper(arm: str, color_mesh, color_trail, state: np.ndarray,
             mesh_loader: GripperMeshLoader, trajectory: list):
     pos = state[:3]
     rot_matrix = rotation_6d_to_matrix(state[3:9])
@@ -113,6 +124,8 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
         hdf5_path = str(hdf5_files[0])
         hdf5_files_tcp_frame0 = sorted(Path(DEFAULT_DATA_DIR_TCP_FRAME0).glob("collection_*.hdf5"))
         hdf5_path_tcp_frame0 = str(hdf5_files_tcp_frame0[0])
+        # if hdf5_path != hdf5_path_tcp_frame0:
+        #     print("\ncollection not match!!\n")
 
     rr.script_setup(args, "umi_ik_visualization", default_blueprint=create_blueprint())
     if reset_ui:
@@ -134,7 +147,7 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
 
     trajectories = {arm: [] for arm, *_ in ARMS}
 
-    with UMIDataLoader(hdf5_path), UMIDataLoader(hdf5_path_tcp_frame0) as loader, loader_tcp:
+    with UMIDataLoader(hdf5_path) as loader, UMIDataLoader_Qpos(hdf5_path_tcp_frame0) as loader_tcp:
         num_frames = loader.get_num_frames()
         max_frames = min(args.max_frames or num_frames, num_frames)
         print(f"Frames: {num_frames}, processing: {max_frames}")
@@ -154,17 +167,34 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
             if frame_idx == 0:
                 log_world_origin()
 
-            left_state = apply_tcp_offset_on_state(loader.get_state(frame_idx, "left"))  ## offset to tcp coordinate
-            right_state = apply_tcp_offset_on_state(loader.get_state(frame_idx, "right"))
+            # left_state = apply_offset_on_state(loader.get_state(frame_idx, "left"), TCP_OFFSET)  ## offset to tcp coordinate
+            # right_state = apply_offset_on_state(loader.get_state(frame_idx, "right"), TCP_OFFSET)
 
-            # Log gripper meshes and trajectories
+            left_state_tcp0 = pose_9d_to_matrix(loader_tcp.get_state(frame_idx,"left")[:9])  ## se3 pose in tcp frame 0 coordinate
+            right_state_tcp0 = pose_9d_to_matrix(loader_tcp.get_state(frame_idx,"right")[:9])  ## se3 pose in tcp frame 0 coordinate
+            left_gripper = loader_tcp.get_state(frame_idx,"left")[-1]
+            right_gripper = loader_tcp.get_state(frame_idx,"right")[-1]
+
+            left_state = se3_to_state(se3= right0 @ left_state_tcp0, gripper_angle=left_gripper )
+            right_state = se3_to_state(se3= right0 @ right_state_tcp0, gripper_angle=right_gripper)
+
+             ## move gripper to same position of arx 
+            robot_match_pose = np.eye(4)
+            robot_match_pose[:3, 3] = np.array([0.1, 0.3, 0.2])
+            left_se3_match_base = robot_match_pose @ np.linalg.inv(gripper_base_new) @ right0 @ left_state_tcp0
+            right_se3_match_base = robot_match_pose @ np.linalg.inv(gripper_base_new) @ right0 @ right_state_tcp0
+            
+            left_state_match_base = se3_to_state(left_se3_match_base, left_gripper) 
+            right_state_match_base = se3_to_state(right_se3_match_base, right_gripper)
+
+            ## Log gripper meshes and trajectories
             for arm, color_mesh, color_trail in ARMS:
-                state = left_state if arm == "left" else right_state
-                log_arm(arm, color_mesh, color_trail, state, mesh_loader,
+                state = left_state_match_base if arm == "left" else right_state_match_base
+                log_gripper(arm, color_mesh, color_trail, state, mesh_loader,
                         trajectories[arm])
 
             # Solve IK for both arms
-            left_pose = pose_9d_to_matrix(left_state[:9]) 
+            left_pose = pose_9d_to_matrix(left_state[:9])   ## se3 
             right_pose = pose_9d_to_matrix(right_state[:9]) 
 
             left_joints, right_joints = get_two_arm_iks(
