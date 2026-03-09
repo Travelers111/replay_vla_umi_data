@@ -17,7 +17,12 @@ from utils.utils import (
     GripperMeshLoader,
     rotation_6d_to_matrix,
     matrix_to_quaternion,
+    pose_9d_to_matrix
 )
+
+TCP_OFFSET = np.eye(4)
+TCP_OFFSET[:3, 3] = np.array([0, -0.055, 0.0101])  # Example TCP offset (5cm forward)
+TCP_OFFSET[:3, :3] = np.array([[0,1,0],[0,0,1],[1,0,0]])  
 
 CAMERAS = ["cam_high", "cam_left_wrist", "cam_right_wrist"]
 ARMS = [
@@ -27,29 +32,21 @@ ARMS = [
 DEFAULT_MESH_DIR = "/home/jqh/code/rerun_code/umi/URDF_model/gripper_model/meshes/arx_umi"
 DEFAULT_DATA_DIR = "/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260212_compressed"
 
+def apply_tcp_offset_on_state(state: np.ndarray) -> np.ndarray:
+    state_se3 = pose_9d_to_matrix(state[:9])
+    state_se3_tcp = state_se3 @ TCP_OFFSET
+    rot = state_se3_tcp[:3, :3]
+    trans = state_se3_tcp[:3, 3]
+    result = np.empty(10, dtype=np.float64)
+    result[:3] = trans
+    result[3:6] = rot[0]
+    result[6:9] = rot[1]
+    result[9] = state[9]
+    return result
 
 def get_hdf5_files(data_dir: str) -> list:
     """Return sorted list of collection_*.hdf5 Paths in data_dir."""
     return sorted(Path(data_dir).glob("collection_*.hdf5"))
-
-
-# def navigate_hdf5_file(data_dir: str, current_file: str, direction: int = 1) -> Optional[str]:
-#     """Return the next (direction=1) or previous (direction=-1) HDF5 file path.
-
-#     Wraps around at the ends. Returns None if the directory has no HDF5 files.
-#     """
-#     files = get_hdf5_files(data_dir)
-#     if not files:
-#         return None
-#     try:
-#         idx = files.index(Path(current_file).resolve())
-#     except ValueError:
-#         names = [f.name for f in files]
-#         try:
-#             idx = names.index(Path(current_file).name)
-#         except ValueError:
-#             return str(files[0])
-#     return str(files[(idx + direction) % len(files)])
 
 
 def create_blueprint() -> rrb.Blueprint:
@@ -67,6 +64,7 @@ def create_blueprint() -> rrb.Blueprint:
 
 def log_arm(arm: str, color_mesh, color_trail, state: np.ndarray,
             mesh_loader: GripperMeshLoader, trajectory: list):
+
     pos = state[:3]
     rot_matrix = rotation_6d_to_matrix(state[3:9])
     w, x, y, z = matrix_to_quaternion(rot_matrix)
@@ -130,6 +128,7 @@ def log_all_frames(hdf5_path: str, args: argparse.Namespace,
 
             for arm, color_mesh, color_trail in ARMS:
                 state = loader.get_state(frame_idx, arm)
+                state= apply_tcp_offset_on_state(state)
                 log_arm(arm, color_mesh, color_trail, state, mesh_loader, trajectories[arm])
 
             log_cameras(loader, frame_idx)

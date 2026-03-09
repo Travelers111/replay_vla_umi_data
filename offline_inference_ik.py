@@ -253,8 +253,9 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
                 log_robot_mesh("world/pred/right_robot/mesh", right_verts, right_faces,
                                [220, 150, 150], right_ik_ok)
 
-                # Camera images from eval (one image per chunk, logged at each step)
-                log_cameras_eval(eval_loader, chunk_idx, tracker_loader)
+                # Camera images from eval (one per chunk, log only on first step)
+                if step_idx == 0:
+                    log_cameras_eval(eval_loader, chunk_idx, tracker_loader)
 
             print(f"  Chunk {chunk_idx + 1}/{max_chunks} done")
 
