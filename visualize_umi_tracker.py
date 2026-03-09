@@ -2,7 +2,9 @@
 """Visualize dual-arm UMI robot trajectory data from HDF5 files using Rerun."""
 
 import argparse
+import threading
 import time
+import tkinter as tk
 from pathlib import Path
 
 import numpy as np
@@ -24,6 +26,30 @@ ARMS = [
 ]
 DEFAULT_MESH_DIR = "/home/jqh/code/rerun_code/umi/URDF_model/gripper_model/meshes/arx_umi"
 DEFAULT_DATA_DIR = "/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260212_compressed"
+
+
+def get_hdf5_files(data_dir: str) -> list:
+    """Return sorted list of collection_*.hdf5 Paths in data_dir."""
+    return sorted(Path(data_dir).glob("collection_*.hdf5"))
+
+
+# def navigate_hdf5_file(data_dir: str, current_file: str, direction: int = 1) -> Optional[str]:
+#     """Return the next (direction=1) or previous (direction=-1) HDF5 file path.
+
+#     Wraps around at the ends. Returns None if the directory has no HDF5 files.
+#     """
+#     files = get_hdf5_files(data_dir)
+#     if not files:
+#         return None
+#     try:
+#         idx = files.index(Path(current_file).resolve())
+#     except ValueError:
+#         names = [f.name for f in files]
+#         try:
+#             idx = names.index(Path(current_file).name)
+#         except ValueError:
+#             return str(files[0])
+#     return str(files[(idx + direction) % len(files)])
 
 
 def create_blueprint() -> rrb.Blueprint:
@@ -75,29 +101,28 @@ def log_world_origin():
     ))
 
 
+def clear_rerun_world():
+    rr.set_time("frame", sequence=0)
+    rr.log("world", rr.Clear(recursive=True))
+    rr.log("cameras", rr.Clear(recursive=True))
 
-def main( args: argparse.Namespace, reset_ui:Optional[bool]=True):
-    #args = parse_args()
-    
-    if args.hdf5_file:
-        hdf5_path = args.hdf5_file
-    else:
-        hdf5_files = sorted(Path(DEFAULT_DATA_DIR).glob("collection_*.hdf5"))
-        hdf5_path = str(hdf5_files[0])
 
-    rr.script_setup(args, "umi_trajectory_visualization", default_blueprint=create_blueprint())
-    if reset_ui :  ## reset the ui to output of create_blueprint()
-        rr.send_blueprint(create_blueprint(), make_active=True, make_default=True)
-
-    mesh_loader = GripperMeshLoader(DEFAULT_MESH_DIR)
+def log_all_frames(hdf5_path: str, args: argparse.Namespace,
+                   mesh_loader: GripperMeshLoader,
+                   stop_event: threading.Event,
+                   status_callback):
+    clear_rerun_world()
     trajectories = {arm: [] for arm, *_ in ARMS}
 
     with UMIDataLoader(hdf5_path) as loader:
         num_frames = loader.get_num_frames()
         max_frames = min(args.max_frames or num_frames, num_frames)
-        print(f"Frames: {num_frames}, processing: {max_frames}")
+        status_callback(f"Loading {Path(hdf5_path).name} ({max_frames} frames)…")
 
         for frame_idx in range(max_frames):
+            if stop_event.is_set():
+                return
+
             rr.set_time("frame", sequence=frame_idx)
 
             if frame_idx == 0:
@@ -109,21 +134,118 @@ def main( args: argparse.Namespace, reset_ui:Optional[bool]=True):
 
             log_cameras(loader, frame_idx)
 
-            # time.sleep(0.5)
-
             if (frame_idx + 1) % 50 == 0:
-                print(f"  {frame_idx + 1}/{max_frames}")
+                status_callback(f"{Path(hdf5_path).name}: {frame_idx + 1}/{max_frames}")
 
-    rr.script_teardown(args)
+    status_callback(f"Done: {Path(hdf5_path).name}")
 
 
-if __name__ == "__main__":
-    
-    DEFAULT_DATA_DIR = "/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260212_compressed"
+class FileSelectorApp:
+    def __init__(self, root: tk.Tk, hdf5_files: list,
+                 args: argparse.Namespace, mesh_loader: GripperMeshLoader):
+        self.root = root
+        self.hdf5_files = hdf5_files
+        self.args = args
+        self.mesh_loader = mesh_loader
 
+        self._stop_event = threading.Event()
+        self._worker: Optional[threading.Thread] = None
+
+        root.title("UMI File Selector")
+        root.geometry("700x500")
+        root.protocol("WM_DELETE_WINDOW", self._on_close)
+
+        font = ("TkDefaultFont", 13)
+
+        self._current_file_var = tk.StringVar(value="Current file: (none)")
+        tk.Label(root, textvariable=self._current_file_var, anchor=tk.W,
+                 font=("TkDefaultFont", 13, "bold"), fg="#1a5276").pack(
+            fill=tk.X, padx=10, pady=(8, 2))
+
+        frame = tk.Frame(root)
+        frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=4)
+
+        scrollbar = tk.Scrollbar(frame, orient=tk.VERTICAL)
+        self._listbox = tk.Listbox(frame, yscrollcommand=scrollbar.set,
+                                   selectmode=tk.SINGLE, width=50, font=font)
+        scrollbar.config(command=self._listbox.yview)
+        self._listbox.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+
+        for f in hdf5_files:
+            self._listbox.insert(tk.END, f.name)
+
+        self._listbox.bind("<Double-Button-1>", lambda _e: self._on_file_selected())
+
+        btn = tk.Button(root, text="Load Selected", command=self._on_file_selected,
+                        font=font)
+        btn.pack(pady=(4, 4))
+
+        self._status_var = tk.StringVar(value="Ready")
+        tk.Label(root, textvariable=self._status_var, anchor=tk.W, font=font).pack(
+            fill=tk.X, padx=10, pady=(0, 6))
+
+    def _on_file_selected(self):
+        sel = self._listbox.curselection()
+        if not sel:
+            return
+        path = str(self.hdf5_files[sel[0]])
+        self._load_file(path)
+
+    def _load_file(self, path: str):
+        self._stop_event.set()
+        if self._worker is not None:
+            self._worker.join(timeout=2.0)
+
+        self._current_file_var.set(f"Current file: {Path(path).name}")
+        self._stop_event = threading.Event()
+        self._worker = threading.Thread(
+            target=self._worker_fn, args=(path,), daemon=True)
+        self._worker.start()
+
+    def _worker_fn(self, path: str):
+        log_all_frames(path, self.args, self.mesh_loader,
+                       self._stop_event, self._set_status)
+
+    def _set_status(self, msg: str):
+        self.root.after(0, self._status_var.set, msg)
+
+    def _on_close(self):
+        self._stop_event.set()
+        self.root.destroy()
+
+
+def main():
     parser = argparse.ArgumentParser(description="Visualize UMI robot trajectory data")
     rr.script_add_args(parser)
     parser.add_argument("--hdf5-file", type=str)
     parser.add_argument("--max-frames", type=int, default=None)
+    parser.add_argument("--data-dir", type=str, default=DEFAULT_DATA_DIR,
+                        help="Directory containing collection_*.hdf5 files")
+    parser.add_argument("--file-index", type=int, default=0,
+                        help="Index of the HDF5 file in data-dir to load")
+    args = parser.parse_args()
 
-    main(args =parser.parse_args(),reset_ui=False) 
+    rr.script_setup(args, "umi_trajectory_visualization", default_blueprint=create_blueprint())
+    rr.send_blueprint(create_blueprint(), make_active=True, make_default=True)
+
+    mesh_loader = GripperMeshLoader(DEFAULT_MESH_DIR)
+
+    hdf5_files = get_hdf5_files(args.data_dir)
+    if not hdf5_files:
+        raise FileNotFoundError(f"No collection_*.hdf5 files in {args.data_dir}")
+
+    root = tk.Tk()
+    app = FileSelectorApp(root, hdf5_files, args, mesh_loader)
+
+    if args.hdf5_file:
+        app._load_file(args.hdf5_file)
+    else:
+        app._load_file(str(hdf5_files[args.file_index]))
+
+    root.mainloop()
+    rr.script_teardown(args)
+
+
+if __name__ == "__main__":
+    main()
