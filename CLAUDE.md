@@ -10,28 +10,6 @@ This project visualizes dual-arm UMI (Universal Manipulation Interface) robot tr
 
 All scripts run inside the **Anaconda** environment named `rerun_env`:
 
-```bash
-conda run -n rerun_env python visualize_umi_data.py [args]
-```
-
-Key packages: `rerun-sdk`, `h5py`, `opencv-python`, `trimesh`, `numpy`
-
-## Running the Visualizer
-
-```bash
-# Quick test (5 frames)
-conda run -n rerun_env python visualize_umi_data.py --max-frames 5
-
-# Full episode (first file in default data dir)
-conda run -n rerun_env python visualize_umi_data.py
-
-# Custom file, auto-launch viewer
-conda run -n rerun_env python visualize_umi_data.py --hdf5-file /path/to/file.hdf5 --spawn
-
-# Custom mesh directory
-conda run -n rerun_env python visualize_umi_data.py --mesh-dir /path/to/meshes/arx_umi
-```
-
 Standard Rerun flags (`--save`, `--connect`, `--spawn`) are added via `rr.script_add_args()`.
 
 ## Data Paths

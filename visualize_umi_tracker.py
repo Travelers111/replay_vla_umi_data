@@ -89,7 +89,7 @@ def main( args: argparse.Namespace, reset_ui:Optional[bool]=True):
     if reset_ui :  ## reset the ui to output of create_blueprint()
         rr.send_blueprint(create_blueprint(), make_active=True, make_default=True)
 
-    mesh_loader = GripperMeshLoader(args.mesh_dir)
+    mesh_loader = GripperMeshLoader(DEFAULT_MESH_DIR)
     trajectories = {arm: [] for arm, *_ in ARMS}
 
     with UMIDataLoader(hdf5_path) as loader:
@@ -124,7 +124,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Visualize UMI robot trajectory data")
     rr.script_add_args(parser)
     parser.add_argument("--hdf5-file", type=str)
-    parser.add_argument("--mesh-dir", type=str, default=DEFAULT_MESH_DIR)
     parser.add_argument("--max-frames", type=int, default=None)
 
     main(args =parser.parse_args(),reset_ui=False) 
