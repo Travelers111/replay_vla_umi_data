@@ -93,6 +93,20 @@ class UMIDataLoader_Qpos:
         else:
             raise ValueError(f"Unknown arm: {arm!r}. Expected 'left' or 'right'.")
 
+    def get_tracker_state(self, frame_idx: int, arm: str) -> Optional[np.ndarray]:
+        """Returns tracker coordinate state vector (10,) or None if unavailable."""
+        if self.file is None:
+            raise RuntimeError("HDF5 file not open. Use 'with' statement.")
+        if 'tracker_coordinate/observations/qpos' not in self.file:
+            return None
+        qpos = np.array(self.file['tracker_coordinate/observations/qpos'][frame_idx], dtype=np.float64)
+        if arm == 'left':
+            return qpos[:10]
+        elif arm == 'right':
+            return qpos[10:20]
+        else:
+            raise ValueError(f"Unknown arm: {arm!r}. Expected 'left' or 'right'.")
+
     def get_image(self, frame_idx: int, camera: str) -> Optional[np.ndarray]:
         """Returns RGB image or None if unavailable."""
         if self.file is None:

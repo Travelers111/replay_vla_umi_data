@@ -30,7 +30,7 @@ ARMS = [
     ("right", [255, 200, 200, 255], [255, 0, 0]),
 ]
 DEFAULT_MESH_DIR = "/home/jqh/code/rerun_code/umi/URDF_model/gripper_model/meshes/arx_umi"
-DEFAULT_DATA_DIR = "/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260212_compressed"
+
 
 def apply_tcp_offset_on_state(state: np.ndarray) -> np.ndarray:
     state_se3 = pose_9d_to_matrix(state[:9])
@@ -215,6 +215,9 @@ class FileSelectorApp:
 
 
 def main():
+
+    DEFAULT_DATA_DIR = "/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260211_compressed"
+
     parser = argparse.ArgumentParser(description="Visualize UMI robot trajectory data")
     rr.script_add_args(parser)
     parser.add_argument("--hdf5-file", type=str)

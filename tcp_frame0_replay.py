@@ -59,11 +59,12 @@ def se3_to_state(se3: np.ndarray, gripper_angle: np.float64) -> np.ndarray:
 def create_blueprint() -> rrb.Blueprint:
     return rrb.Blueprint(
         rrb.Vertical(
+            rrb.TextDocumentView(name="File Info", origin="/file_info"),
             rrb.Spatial3DView(name="Robot Workspace", origin="/world"),
             rrb.Horizontal(*[
                 rrb.Spatial2DView(name=cam, origin=f"/cameras/{cam}") for cam in CAMERAS
             ]),
-            row_shares=[3, 2],
+            row_shares=[1, 5, 3],
         ),
         rrb.TimePanel(state="expanded"),
     )
@@ -108,6 +109,22 @@ def log_cameras(loader: UMIDataLoader, frame_idx: int):
             rr.log(f"cameras/{cam}", rr.Image(img))
 
 
+def log_tracker_arrows(arm: str, state: np.ndarray, arrow_length: float = 0.05):
+    pos = state[:3]
+    rot_matrix = rotation_6d_to_matrix(state[3:9])
+
+    # robot_match_pose @ np.linalg.inv(gripper_base_new) @ right0 @ tracker_offset 
+
+    x_vec = rot_matrix @ np.array([arrow_length, 0, 0])
+    y_vec = rot_matrix @ np.array([0, arrow_length, 0])
+    z_vec = rot_matrix @ np.array([0, 0, arrow_length])
+    rr.log(f"world/{arm}_tracker/arrows", rr.Arrows3D(
+        origins=[pos, pos, pos],
+        vectors=[x_vec, y_vec, z_vec],
+        colors=[[255, 0, 0], [0, 255, 0], [0, 0, 255]],
+    ))
+
+
 def log_world_origin():
     rr.log("world/origin", rr.Arrows3D(
         origins=[[0, 0, 0]] * 3,
@@ -121,15 +138,21 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
         hdf5_path = args.hdf5_file
     else:
         hdf5_files = sorted(Path(DEFAULT_DATA_DIR_TRACKER).glob("collection_*.hdf5"))
-        hdf5_path = str(hdf5_files[0])
+        hdf5_path = str(hdf5_files[args.file_index])
         hdf5_files_tcp_frame0 = sorted(Path(DEFAULT_DATA_DIR_TCP_FRAME0).glob("collection_*.hdf5"))
-        hdf5_path_tcp_frame0 = str(hdf5_files_tcp_frame0[0])
-        # if hdf5_path != hdf5_path_tcp_frame0:
-        #     print("\ncollection not match!!\n")
+        hdf5_path_tcp_frame0 = str(hdf5_files_tcp_frame0[args.file_index])
+        
 
     rr.script_setup(args, "umi_ik_visualization", default_blueprint=create_blueprint())
     if reset_ui:
         rr.send_blueprint(create_blueprint(), make_active=True, make_default=True)
+
+    # Log file name prominently in the UI
+    display_name = Path(hdf5_path).stem
+    rr.log("file_info", rr.TextDocument(
+        f"# {display_name}\n\n`{hdf5_path}`",
+        media_type=rr.MediaType.MARKDOWN,
+    ), static=True)
 
     print("Loading gripper meshes...")
     mesh_loader = GripperMeshLoader(DEFAULT_MESH_DIR)
@@ -148,15 +171,20 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
     trajectories = {arm: [] for arm, *_ in ARMS}
 
     with UMIDataLoader(hdf5_path) as loader, UMIDataLoader_Qpos(hdf5_path_tcp_frame0) as loader_tcp:
-        num_frames = loader.get_num_frames()
+        num_frames = loader_tcp.get_num_frames()
         max_frames = min(args.max_frames or num_frames, num_frames)
         print(f"Frames: {num_frames}, processing: {max_frames}")
 
         # Compute coordinate frame from frame 0 gripper pair
-        left0 = pose_9d_to_matrix(loader.get_state(0, "left")[:9]) @ TCP_OFFSET  
+        left0 = pose_9d_to_matrix(loader.get_state(0, "left")[:9]) @ TCP_OFFSET
         right0 = pose_9d_to_matrix(loader.get_state(0, "right")[:9]) @ TCP_OFFSET
 
         gripper_base_new = create_new_base_gripper(left0, right0)
+
+        has_tracker_coord = (args.tracker_coordinate 
+                             and loader_tcp.get_tracker_state(0, "left") is not None)
+        if has_tracker_coord:
+            print("Tracker coordinate data found — will visualize tracker arrows.")
 
         prev_left_joints: Optional[np.ndarray] = None
         prev_right_joints: Optional[np.ndarray] = None
@@ -192,6 +220,16 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
                 state = left_state_match_base if arm == "left" else right_state_match_base
                 log_gripper(arm, color_mesh, color_trail, state, mesh_loader,
                         trajectories[arm])
+
+            # Log tracker coordinate arrows (transformed to match base)
+            if has_tracker_coord:
+                for arm, *_ in ARMS:
+                    tracker_state = loader_tcp.get_tracker_state(frame_idx, arm)
+                    if tracker_state is not None:
+                        tracker_se3 = pose_9d_to_matrix(tracker_state[:9])
+                        tracker_transformed = robot_match_pose @ np.linalg.inv(gripper_base_new) @ right0 @ tracker_se3
+                        transformed_state = se3_to_state(tracker_transformed, tracker_state[9])
+                        log_tracker_arrows(arm, transformed_state)
 
             # Solve IK for both arms
             left_pose = pose_9d_to_matrix(left_state[:9])   ## se3 
@@ -252,12 +290,16 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
 if __name__ == "__main__":
 
     DEFAULT_DATA_DIR_TRACKER = "/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260212_compressed"
-    DEFAULT_DATA_DIR_TCP_FRAME0 = "/home/jqh/data/nas/compressed_data/umi/final/folding_skirt_sz_20260212_compressed"
+    DEFAULT_DATA_DIR_TCP_FRAME0 = str(Path(DEFAULT_DATA_DIR_TRACKER).parent / "final" / Path(DEFAULT_DATA_DIR_TRACKER).name)
 
     parser = argparse.ArgumentParser(
         description="Visualize UMI robot trajectory with IK-driven arm rendering")
     rr.script_add_args(parser)
     parser.add_argument("--hdf5-file", type=str)
     parser.add_argument("--max-frames", type=int, default=1000)
+    parser.add_argument("--tracker-coordinate",action='store_true', default=True)
+    parser.add_argument("--file-index", type=int, default=0,
+                        help="Index of the HDF5 file in data-dir to load")
 
-    main(args=parser.parse_args(), reset_ui=True)
+
+    main(args=parser.parse_args(), reset_ui=False)
