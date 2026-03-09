@@ -8,6 +8,7 @@ import cv2
 import trimesh
 import xml.etree.ElementTree as ET
 import os
+import pickle
 from pathlib import Path
 from typing import Tuple, Optional
 import pinocchio as pin
@@ -106,6 +107,42 @@ class UMIDataLoader_Qpos:
             img = cv2.imdecode(jpeg_bytes, cv2.IMREAD_COLOR)
             return cv2.cvtColor(img, cv2.COLOR_BGR2RGB) if img is not None else None
         except Exception:
+            return None
+
+
+class EvalDataLoader:
+    """Load eval trajectory pairs and images from pkl files."""
+
+    def __init__(self, episode_dir: str):
+        episode_dir = Path(episode_dir)
+        with open(episode_dir / "trajectory_pairs.pkl", "rb") as f:
+            traj_data = pickle.load(f)
+        self.pairs = traj_data["pairs"]
+        with open(episode_dir / "images.pkl", "rb") as f:
+            self.images = pickle.load(f)
+
+    def get_num_frames(self) -> int:
+        return len(self.pairs)
+
+    def get_gt_state(self, frame_idx: int, arm: str) -> np.ndarray:
+        """Returns (10,) GT state for the given arm at frame_idx."""
+        chunk = self.pairs[frame_idx]["ground_truth_chunk"][0]  # (20,)
+        if arm == "left":
+            return chunk[:10].astype(np.float64)
+        return chunk[10:20].astype(np.float64)
+
+    def get_pred_state(self, frame_idx: int, arm: str) -> np.ndarray:
+        """Returns (10,) predicted state for the given arm at frame_idx."""
+        chunk = self.pairs[frame_idx]["predicted_chunk"][0]  # (20,)
+        if arm == "left":
+            return chunk[:10].astype(np.float64)
+        return chunk[10:20].astype(np.float64)
+
+    def get_image(self, frame_idx: int, camera: str) -> Optional[np.ndarray]:
+        """Returns (H, W, 3) uint8 image or None."""
+        try:
+            return self.images[camera][frame_idx]
+        except (KeyError, IndexError):
             return None
 
 
