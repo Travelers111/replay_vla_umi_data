@@ -152,108 +152,111 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
     left_robot_base[:3, 3] = np.array([0., 0.6, 0.])
     right_robot_base = np.eye(4)
 
-    gt_trajectories = {"left": [], "right": []}
-    pred_trajectories = {"left": [], "right": []}
-
     with UMIDataLoader(hdf5_path) as tracker_loader:
         # Compute coordinate frame from tracker frame 0
         left0 = pose_9d_to_matrix(tracker_loader.get_state(0, "left")[:9]) @ TCP_OFFSET
         right0 = pose_9d_to_matrix(tracker_loader.get_state(0, "right")[:9]) @ TCP_OFFSET
         gripper_base_new = create_new_base_gripper(left0, right0)
 
-        num_frames = eval_loader.get_num_frames()
-        max_frames = min(args.max_frames or num_frames, num_frames)
-        print(f"Eval frames: {num_frames}, processing: {max_frames}")
+        chunk_size = eval_loader.get_chunk_size()
+        num_chunks = eval_loader.get_num_frames()
+        max_chunks = min(args.max_chunks or num_chunks, num_chunks)
+        print(f"Eval chunks: {num_chunks}, processing: {max_chunks} "
+              f"(chunk_size={chunk_size}, total frames={max_chunks * chunk_size})")
 
         robot_match_pose = np.eye(4)
         robot_match_pose[:3, 3] = np.array([0.1, 0.3, 0.2])
         inv_gripper_base = np.linalg.inv(gripper_base_new)
 
-        prev_left_joints: Optional[np.ndarray] = None
-        prev_right_joints: Optional[np.ndarray] = None
+        seq = 0  # global Rerun timeline counter
 
-        for frame_idx in range(max_frames):
-            rr.set_time("frame", sequence=frame_idx)
+        for chunk_idx in range(max_chunks):
+            # Reset trajectories and IK state at the start of each chunk
+            gt_trajectories = {"left": [], "right": []}
+            pred_trajectories = {"left": [], "right": []}
+            prev_left_joints: Optional[np.ndarray] = None
+            prev_right_joints: Optional[np.ndarray] = None
 
-            if frame_idx == 0:
-                log_world_origin()
+            for step_idx in range(chunk_size):
+                rr.set_time("frame", sequence=seq)
+                seq += 1
 
-            # --- GT visualization (gripper meshes + trails) ---
-            for arm, color_mesh, color_trail in GT_ARMS:
-                gt_state_10d = eval_loader.get_gt_state(frame_idx, arm)
-                gt_se3 = pose_9d_to_matrix(gt_state_10d[:9])
-                gt_gripper = gt_state_10d[9]
-                gt_se3_match = robot_match_pose @ inv_gripper_base @ right0 @ gt_se3
-                gt_state_match = se3_to_state(gt_se3_match, gt_gripper)
-                log_gripper("gt", arm, color_mesh, color_trail, gt_state_match,
-                            mesh_loader, gt_trajectories[arm])
+                if chunk_idx == 0 and step_idx == 0:
+                    log_world_origin()
 
-            # --- Predicted visualization (IK robot + trails) ---
-            pred_states = {}
-            for arm, color_mesh, color_trail in PRED_ARMS:
-                pred_state_10d = eval_loader.get_pred_state(frame_idx, arm)
-                pred_se3 = pose_9d_to_matrix(pred_state_10d[:9])
-                pred_gripper = pred_state_10d[9]
-                pred_se3_world = right0 @ pred_se3
-                pred_se3_match = robot_match_pose @ inv_gripper_base @ pred_se3_world
-                pred_state_match = se3_to_state(pred_se3_match, pred_gripper)
-                pred_states[arm] = (pred_state_match, pred_se3_world)
-                log_pred_trajectory(arm, color_trail, pred_state_match[:3],
-                                    pred_trajectories[arm])
+                # --- GT visualization (gripper meshes + trails) ---
+                for arm, color_mesh, color_trail in GT_ARMS:
+                    gt_state_10d = eval_loader.get_gt_state(chunk_idx, arm, step_idx)
+                    gt_se3 = pose_9d_to_matrix(gt_state_10d[:9])
+                    gt_gripper = gt_state_10d[9]
+                    gt_se3_match = robot_match_pose @ inv_gripper_base @ right0 @ gt_se3
+                    gt_state_match = se3_to_state(gt_se3_match, gt_gripper)
+                    log_gripper("gt", arm, color_mesh, color_trail, gt_state_match,
+                                mesh_loader, gt_trajectories[arm])
 
-            # Solve IK for predicted poses (world-frame SE3, before match-base transform)
-            left_pred_state = pred_states["left"][0]
-            right_pred_state = pred_states["right"][0]
-            left_pose = pred_states["left"][1]   # pred_se3_world
-            right_pose = pred_states["right"][1]  # pred_se3_world
+                # --- Predicted visualization (IK robot + trails) ---
+                pred_states = {}
+                for arm, color_mesh, color_trail in PRED_ARMS:
+                    pred_state_10d = eval_loader.get_pred_state(chunk_idx, arm, step_idx)
+                    pred_se3 = pose_9d_to_matrix(pred_state_10d[:9])
+                    pred_gripper = pred_state_10d[9]
+                    pred_se3_world = right0 @ pred_se3
+                    pred_se3_match = robot_match_pose @ inv_gripper_base @ pred_se3_world
+                    pred_state_match = se3_to_state(pred_se3_match, pred_gripper)
+                    pred_states[arm] = (pred_state_match, pred_se3_world)
+                    log_pred_trajectory(arm, color_trail, pred_state_match[:3],
+                                        pred_trajectories[arm])
 
-            left_joints, right_joints = get_two_arm_iks(
-                robot_ik, gripper_base_new, left_pose, right_pose,
-                prev_left_joints, prev_right_joints,
-            )
+                # Solve IK for predicted poses (world-frame SE3, before match-base transform)
+                left_pred_state = pred_states["left"][0]
+                right_pred_state = pred_states["right"][0]
+                left_pose = pred_states["left"][1]   # pred_se3_world
+                right_pose = pred_states["right"][1]  # pred_se3_world
 
-            left_ik_ok = left_joints is not None
-            right_ik_ok = right_joints is not None
+                left_joints, right_joints = get_two_arm_iks(
+                    robot_ik, gripper_base_new, left_pose, right_pose,
+                    prev_left_joints, prev_right_joints,
+                )
 
-            if not left_ik_ok:
-                left_joints = (prev_left_joints if prev_left_joints is not None
-                               else np.zeros(robot_ik.dof))
-            if not right_ik_ok:
-                right_joints = (prev_right_joints if prev_right_joints is not None
-                                else np.zeros(robot_ik.dof))
+                left_ik_ok = left_joints is not None
+                right_ik_ok = right_joints is not None
 
-            if left_ik_ok:
-                prev_left_joints = left_joints
-            if right_ik_ok:
-                prev_right_joints = right_joints
+                if not left_ik_ok:
+                    left_joints = (prev_left_joints if prev_left_joints is not None
+                                   else np.zeros(robot_ik.dof))
+                if not right_ik_ok:
+                    right_joints = (prev_right_joints if prev_right_joints is not None
+                                    else np.zeros(robot_ik.dof))
 
-            # Build joint dicts with predicted gripper angles
-            left_grip_raw = float(left_pred_state[9])
-            right_grip_raw = float(right_pred_state[9])
-            left_joint_dict = {f"joint{i+1}": float(left_joints[i]) for i in range(6)}
-            left_joint_dict["joint7"] = left_grip_raw / 1000. / 2.
-            left_joint_dict["joint8"] = left_grip_raw / 1000. / 2.
-            right_joint_dict = {f"joint{i+1}": float(right_joints[i]) for i in range(6)}
-            right_joint_dict["joint7"] = right_grip_raw / 1000. / 2.
-            right_joint_dict["joint8"] = right_grip_raw / 1000. / 2.
+                if left_ik_ok:
+                    prev_left_joints = left_joints
+                if right_ik_ok:
+                    prev_right_joints = right_joints
 
-            left_verts, left_faces = left_loader.get_robot_mesh(
-                left_robot_base, left_joint_dict)
-            right_verts, right_faces = right_loader.get_robot_mesh(
-                right_robot_base, right_joint_dict)
+                # Build joint dicts with predicted gripper angles
+                left_grip_raw = float(left_pred_state[9])
+                right_grip_raw = float(right_pred_state[9])
+                left_joint_dict = {f"joint{i+1}": float(left_joints[i]) for i in range(6)}
+                left_joint_dict["joint7"] = left_grip_raw / 1000. / 2.
+                left_joint_dict["joint8"] = left_grip_raw / 1000. / 2.
+                right_joint_dict = {f"joint{i+1}": float(right_joints[i]) for i in range(6)}
+                right_joint_dict["joint7"] = right_grip_raw / 1000. / 2.
+                right_joint_dict["joint8"] = right_grip_raw / 1000. / 2.
 
-            log_robot_mesh("world/pred/left_robot/mesh", left_verts, left_faces,
-                           [150, 150, 220], left_ik_ok)
-            log_robot_mesh("world/pred/right_robot/mesh", right_verts, right_faces,
-                           [220, 150, 150], right_ik_ok)
+                left_verts, left_faces = left_loader.get_robot_mesh(
+                    left_robot_base, left_joint_dict)
+                right_verts, right_faces = right_loader.get_robot_mesh(
+                    right_robot_base, right_joint_dict)
 
-            # Camera images from eval (fallback to tracker)
-            log_cameras_eval(eval_loader, frame_idx, tracker_loader)
+                log_robot_mesh("world/pred/left_robot/mesh", left_verts, left_faces,
+                               [150, 150, 220], left_ik_ok)
+                log_robot_mesh("world/pred/right_robot/mesh", right_verts, right_faces,
+                               [220, 150, 150], right_ik_ok)
 
-            if (frame_idx + 1) % 10 == 0:
-                print(f"  {frame_idx + 1}/{max_frames} "
-                      f"(IK: L={'ok' if left_ik_ok else 'fail'}, "
-                      f"R={'ok' if right_ik_ok else 'fail'})")
+                # Camera images from eval (one image per chunk, logged at each step)
+                log_cameras_eval(eval_loader, chunk_idx, tracker_loader)
+
+            print(f"  Chunk {chunk_idx + 1}/{max_chunks} done")
 
     rr.script_teardown(args)
 
@@ -267,6 +270,6 @@ if __name__ == "__main__":
     rr.script_add_args(parser)
     parser.add_argument("--hdf5-file", type=str, help="Tracker HDF5 for frame 0 reference")
     parser.add_argument("--eval-dir", type=str, help="Path to eval episode directory with pkl files")
-    parser.add_argument("--max-frames", type=int, default=2000)
+    parser.add_argument("--max-chunks", type=int, default=1000)
 
     main(args=parser.parse_args(), reset_ui=True)

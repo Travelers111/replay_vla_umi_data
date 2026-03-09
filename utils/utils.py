@@ -124,16 +124,19 @@ class EvalDataLoader:
     def get_num_frames(self) -> int:
         return len(self.pairs)
 
-    def get_gt_state(self, frame_idx: int, arm: str) -> np.ndarray:
+    def get_chunk_size(self) -> int:
+        return self.pairs[0]["ground_truth_chunk"].shape[0]
+
+    def get_gt_state(self, frame_idx: int, arm: str, step_idx: int = 0) -> np.ndarray:
         """Returns (10,) GT state for the given arm at frame_idx."""
-        chunk = self.pairs[frame_idx]["ground_truth_chunk"][0]  # (20,)
+        chunk = self.pairs[frame_idx]["ground_truth_chunk"][step_idx]  # (20,)
         if arm == "left":
             return chunk[:10].astype(np.float64)
         return chunk[10:20].astype(np.float64)
 
-    def get_pred_state(self, frame_idx: int, arm: str) -> np.ndarray:
+    def get_pred_state(self, frame_idx: int, arm: str, step_idx: int = 0) -> np.ndarray:
         """Returns (10,) predicted state for the given arm at frame_idx."""
-        chunk = self.pairs[frame_idx]["predicted_chunk"][0]  # (20,)
+        chunk = self.pairs[frame_idx]["predicted_chunk"][step_idx]  # (20,)
         if arm == "left":
             return chunk[:10].astype(np.float64)
         return chunk[10:20].astype(np.float64)
