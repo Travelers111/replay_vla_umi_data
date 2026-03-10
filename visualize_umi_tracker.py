@@ -19,6 +19,7 @@ from utils.utils import (
     matrix_to_quaternion,
     pose_9d_to_matrix
 )
+from tcp_frame0_replay import log_arrows
 
 TCP_OFFSET = np.eye(4)
 TCP_OFFSET[:3, 3] = np.array([0, -0.055, 0.0101])  # Example TCP offset (5cm forward)
@@ -128,7 +129,9 @@ def log_all_frames(hdf5_path: str, args: argparse.Namespace,
 
             for arm, color_mesh, color_trail in ARMS:
                 state = loader.get_state(frame_idx, arm)
-                state= apply_tcp_offset_on_state(state)
+                log_arrows(arm, state ,arrow_name='tracker', arrow_length= 0.02)          ## tacker coordinate arrow 
+                state= apply_tcp_offset_on_state(state)  ## tcp pose  
+                log_arrows(arm, state ,arrow_name='tcp')    ## tcp pose coordinate arrow  
                 log_arm(arm, color_mesh, color_trail, state, mesh_loader, trajectories[arm])
 
             log_cameras(loader, frame_idx)
@@ -229,7 +232,7 @@ def main():
     args = parser.parse_args()
 
     rr.script_setup(args, "umi_trajectory_visualization", default_blueprint=create_blueprint())
-    rr.send_blueprint(create_blueprint(), make_active=True, make_default=True)
+    #rr.send_blueprint(create_blueprint(), make_active=True, make_default=True)
 
     mesh_loader = GripperMeshLoader(DEFAULT_MESH_DIR)
 

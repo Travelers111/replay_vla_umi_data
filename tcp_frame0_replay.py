@@ -109,7 +109,7 @@ def log_cameras(loader: UMIDataLoader, frame_idx: int):
             rr.log(f"cameras/{cam}", rr.Image(img))
 
 
-def log_tracker_arrows(arm: str, state: np.ndarray, arrow_length: float = 0.05):
+def log_arrows(arm: str, state: np.ndarray, arrow_name: str ,arrow_length: float = 0.05):
     pos = state[:3]
     rot_matrix = rotation_6d_to_matrix(state[3:9])
 
@@ -118,7 +118,7 @@ def log_tracker_arrows(arm: str, state: np.ndarray, arrow_length: float = 0.05):
     x_vec = rot_matrix @ np.array([arrow_length, 0, 0])
     y_vec = rot_matrix @ np.array([0, arrow_length, 0])
     z_vec = rot_matrix @ np.array([0, 0, arrow_length])
-    rr.log(f"world/{arm}_tracker/arrows", rr.Arrows3D(
+    rr.log(f"world/{arm}_{arrow_name}/arrows", rr.Arrows3D(
         origins=[pos, pos, pos],
         vectors=[x_vec, y_vec, z_vec],
         colors=[[255, 0, 0], [0, 255, 0], [0, 0, 255]],
@@ -229,7 +229,7 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
                         tracker_se3 = pose_9d_to_matrix(tracker_state[:9])
                         tracker_transformed = robot_match_pose @ np.linalg.inv(gripper_base_new) @ right0 @ tracker_se3
                         transformed_state = se3_to_state(tracker_transformed, tracker_state[9])
-                        log_tracker_arrows(arm, transformed_state)
+                        log_arrows(arm, transformed_state,arrow_name='tracker')
 
             # Solve IK for both arms
             left_pose = pose_9d_to_matrix(left_state[:9])   ## se3 
