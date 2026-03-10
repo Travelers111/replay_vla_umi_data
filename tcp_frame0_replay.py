@@ -181,6 +181,9 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
         right0 = pose_9d_to_matrix(loader.get_state(0, "right")[:9]) @ TCP_OFFSET
 
         gripper_base_new = create_new_base_gripper(left0, right0)
+        
+        import pdb 
+        pdb.set_trace()
 
         has_tracker_coord = (args.tracker_coordinate 
                              and loader_tcp.get_tracker_state(0, "left") is not None)
@@ -290,7 +293,7 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
 
 if __name__ == "__main__":
 
-    DEFAULT_DATA_DIR_TRACKER = "/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260212_compressed"
+    DEFAULT_DATA_DIR_TRACKER = "/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260228_compressed"
     DEFAULT_DATA_DIR_TCP_FRAME0 = str(Path(DEFAULT_DATA_DIR_TRACKER).parent / "final" / Path(DEFAULT_DATA_DIR_TRACKER).name)
 
     parser = argparse.ArgumentParser(
