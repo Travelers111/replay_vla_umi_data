@@ -17,7 +17,7 @@ from utils.utils import (
     GripperMeshLoader,
     rotation_6d_to_matrix,
     matrix_to_quaternion,
-    pose_9d_to_matrix
+    pose_9d_to_matrix,
 )
 from tcp_frame0_replay import log_arrows
 
@@ -74,10 +74,10 @@ def log_arm(arm: str, color_mesh, color_trail, state: np.ndarray,
     rr.log(f"world/{arm}_arm/gripper",
            rr.Transform3D(translation=pos, rotation=rr.Quaternion(xyzw=(x, y, z, w))))
 
-    vertices, faces = mesh_loader.get_gripper_mesh(gripper_angle)
+    vertices, faces, normals = mesh_loader.get_gripper_mesh(gripper_angle)
     vertex_colors = np.tile(color_mesh, (len(vertices), 1)).astype(np.uint8)
     rr.log(f"world/{arm}_arm/gripper/mesh",
-           rr.Mesh3D(vertex_positions=vertices, triangle_indices=faces, vertex_colors=vertex_colors))
+           rr.Mesh3D(vertex_positions=vertices, triangle_indices=faces, vertex_colors=vertex_colors,vertex_normals=normals))
 
     trajectory.append(pos.copy())
     if len(trajectory) > 1:

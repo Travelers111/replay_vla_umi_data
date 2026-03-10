@@ -193,8 +193,8 @@ class GripperMeshLoader:
         self.finger_left_mesh = trimesh.load(str(self.mesh_dir / "umi_home_finger_left.STL"))
         self.finger_right_mesh = trimesh.load(str(self.mesh_dir / "umi_home_finger_right.STL"))
 
-    def get_gripper_mesh(self, gripper_angle: float) -> Tuple[np.ndarray, np.ndarray]:
-        """Returns (vertices, faces) for the composed gripper at the given angle (meters)."""
+    def get_gripper_mesh(self, gripper_angle: float) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Returns (vertices, faces, vertex_normals) for the composed gripper at the given angle (meters)."""
         gripper_angle = np.clip(float(gripper_angle), 0, 0.044)
 
         left_tf = np.eye(4)
@@ -212,7 +212,10 @@ class GripperMeshLoader:
 
         combined = trimesh.util.concatenate([self.base_mesh, left_finger, right_finger])
         vertices = (self.base_rotation @ combined.vertices.T).T
-        return vertices.astype(np.float32), combined.faces.astype(np.uint32)
+        verts = vertices.astype(np.float32)
+        faces = combined.faces.astype(np.uint32)
+        normals = compute_vertex_normals(verts, faces)
+        return verts, faces, normals
 
 
 def rotation_6d_to_matrix(rot_6d: np.ndarray) -> np.ndarray:
@@ -333,8 +336,8 @@ class RobotMeshLoader:
         self.urdf = yourdfpy.URDF.load(urdf_path)
 
     def get_robot_mesh(self, pose: np.ndarray,
-                       joints: dict) -> Tuple[np.ndarray, np.ndarray]:
-        """Return (vertices, faces) for robot at given pose and joint config."""
+                       joints: dict) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Return (vertices, faces, vertex_normals) for robot at given pose and joint config."""
         self.urdf.update_cfg(joints)
         mesh = self.urdf.scene.to_mesh()
         vertices = np.array(mesh.vertices, dtype=np.float32)
@@ -342,7 +345,9 @@ class RobotMeshLoader:
         R = pose[:3, :3]
         t = pose[:3, 3]
         vertices = (R @ vertices.T).T + t
-        return vertices.astype(np.float32), faces
+        verts = vertices.astype(np.float32)
+        normals = compute_vertex_normals(verts, faces)
+        return verts, faces, normals
 
 
 def create_new_base_gripper(left_pose: np.ndarray,
@@ -401,3 +406,27 @@ def get_two_arm_iks(
 
     return (left_joints if left_success else None,
             right_joints if right_success else None)
+
+
+def compute_vertex_normals(vertices, faces):
+    """根据面片计算每个顶点的法线"""
+    vertices = np.asarray(vertices, dtype=np.float64)
+    faces = np.asarray(faces, dtype=np.int32)
+
+    # 计算每个面的法线
+    v0 = vertices[faces[:, 0]]
+    v1 = vertices[faces[:, 1]]
+    v2 = vertices[faces[:, 2]]
+    face_normals = np.cross(v1 - v0, v2 - v0)
+
+    # 累加到每个顶点
+    vertex_normals = np.zeros_like(vertices)
+    for i in range(3):
+        np.add.at(vertex_normals, faces[:, i], face_normals)
+
+    # 归一化
+    norms = np.linalg.norm(vertex_normals, axis=1, keepdims=True)
+    norms[norms == 0] = 1.0
+    vertex_normals /= norms
+
+    return vertex_normals.astype(np.float32)

@@ -29,7 +29,6 @@ from tcp_frame0_replay import (
     log_cameras,
     log_gripper,
     log_robot_mesh,
-    log_tracker_arrows,
     log_world_origin
 )
 
@@ -225,15 +224,15 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
             right_joint_dict["joint8"] = right_grip_raw / 1000. / 2.
 
             # Get robot meshes and log to Rerun
-            left_verts, left_faces = left_loader.get_robot_mesh(
+            left_verts, left_faces, left_normals = left_loader.get_robot_mesh(
                 left_robot_base, left_joint_dict)
-            right_verts, right_faces = right_loader.get_robot_mesh(
+            right_verts, right_faces, right_normals = right_loader.get_robot_mesh(
                 right_robot_base, right_joint_dict)
 
             log_robot_mesh("world/left_robot/mesh", left_verts, left_faces,
-                           [150, 150, 220], left_ik_ok)
+                           [150, 150, 220], left_ik_ok, left_normals)
             log_robot_mesh("world/right_robot/mesh", right_verts, right_faces,
-                           [220, 150, 150], right_ik_ok)
+                           [220, 150, 150], right_ik_ok, right_normals)
 
             log_cameras(loader, frame_idx)
 

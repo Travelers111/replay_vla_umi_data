@@ -76,11 +76,11 @@ def log_gripper(prefix: str, arm: str, color_mesh, color_trail, state: np.ndarra
     rr.log(f"world/{prefix}/{arm}_arm/gripper",
            rr.Transform3D(translation=pos, rotation=rr.Quaternion(xyzw=(x, y, z, w))))
 
-    vertices, faces = mesh_loader.get_gripper_mesh(gripper_angle)
+    vertices, faces, normals = mesh_loader.get_gripper_mesh(gripper_angle)
     vertex_colors = np.tile(color_mesh, (len(vertices), 1)).astype(np.uint8)
     rr.log(f"world/{prefix}/{arm}_arm/gripper/mesh",
            rr.Mesh3D(vertex_positions=vertices, triangle_indices=faces,
-                     vertex_colors=vertex_colors))
+                     vertex_colors=vertex_colors, vertex_normals=normals))
 
     trajectory.append(pos.copy())
     if len(trajectory) > 1:
@@ -96,13 +96,14 @@ def log_pred_trajectory(arm: str, color_trail, pos: np.ndarray, trajectory: list
 
 
 def log_robot_mesh(entity_path: str, vertices: np.ndarray, faces: np.ndarray,
-                   color_rgb: list, ik_success: bool):
+                   color_rgb: list, ik_success: bool,
+                   normals: np.ndarray = None):
     alpha = 255 if ik_success else 80
     r, g, b = color_rgb
     vertex_colors = np.tile([r, g, b, alpha], (len(vertices), 1)).astype(np.uint8)
     rr.log(entity_path,
            rr.Mesh3D(vertex_positions=vertices, triangle_indices=faces,
-                     vertex_colors=vertex_colors))
+                     vertex_colors=vertex_colors, vertex_normals=normals))
 
 
 def log_cameras_eval(eval_loader: EvalDataLoader, frame_idx: int,
@@ -243,15 +244,15 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
                 right_joint_dict["joint7"] = right_grip_raw / 1000. / 2.
                 right_joint_dict["joint8"] = right_grip_raw / 1000. / 2.
 
-                left_verts, left_faces = left_loader.get_robot_mesh(
+                left_verts, left_faces, left_normals = left_loader.get_robot_mesh(
                     left_robot_base, left_joint_dict)
-                right_verts, right_faces = right_loader.get_robot_mesh(
+                right_verts, right_faces, right_normals = right_loader.get_robot_mesh(
                     right_robot_base, right_joint_dict)
 
                 log_robot_mesh("world/pred/left_robot/mesh", left_verts, left_faces,
-                               [150, 150, 220], left_ik_ok)
+                               [150, 150, 220], left_ik_ok, left_normals)
                 log_robot_mesh("world/pred/right_robot/mesh", right_verts, right_faces,
-                               [220, 150, 150], right_ik_ok)
+                               [220, 150, 150], right_ik_ok, right_normals)
 
                 # Camera images from eval (one per chunk, log only on first step)
                 if step_idx == 0:
