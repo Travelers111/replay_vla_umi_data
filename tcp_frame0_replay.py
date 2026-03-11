@@ -199,9 +199,6 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
             if frame_idx == 0:
                 log_world_origin()
 
-            # left_state = apply_offset_on_state(loader.get_state(frame_idx, "left"), TCP_OFFSET)  ## offset to tcp coordinate
-            # right_state = apply_offset_on_state(loader.get_state(frame_idx, "right"), TCP_OFFSET)
-
             left_state_tcp0 = pose_9d_to_matrix(loader_tcp.get_state(frame_idx,"left")[:9])  ## se3 pose in tcp frame 0 coordinate
             right_state_tcp0 = pose_9d_to_matrix(loader_tcp.get_state(frame_idx,"right")[:9])  ## se3 pose in tcp frame 0 coordinate
             left_gripper = loader_tcp.get_state(frame_idx,"left")[-1]

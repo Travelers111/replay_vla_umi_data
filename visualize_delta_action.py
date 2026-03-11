@@ -156,27 +156,18 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
             all_actions = f['action'][:]  # (N, 20)
 
         # # Build T_frame0 from state/frame0
-        # frame0_state = np.concatenate([pos_origin, rot_origin_6d])  # (9,)
-        # T_frame0 = pose_9d_to_matrix(frame0_state)  @ TCP_OFFSET  # (4, 4)
+        frame0_state = np.concatenate([pos_origin, rot_origin_6d])  # (9,)
+        T_frame0 = pose_9d_to_matrix(frame0_state)  @ TCP_OFFSET  # (4, 4)
 
         # # Initial poses in tcp_frame0 coords
         T_left = pose_9d_to_matrix(loader.get_state(0, "left")[:9])
         T_right = pose_9d_to_matrix(loader.get_state(0, "right")[:9])
 
-        # # gripper_base_new from frame0-transformed initial poses (only use of T_frame0)
-        # gripper_base_new = create_new_base_gripper(
-        #     T_frame0 @ T_left, T_frame0 @ T_right
-        # )
-        # import pdb 
-        # pdb.set_trace()
-
-        left0 = pose_9d_to_matrix(loader_origin.get_state(0, "left")[:9]) @ TCP_OFFSET
-        right0 = pose_9d_to_matrix(loader_origin.get_state(0, "right")[:9]) @ TCP_OFFSET
-
-        gripper_base_new = create_new_base_gripper(left0, right0)
-
-        # import pdb 
-        # pdb.set_trace()
+        # gripper_base_new from frame0-transformed initial poses (only use of T_frame0)
+        gripper_base_new = create_new_base_gripper(
+            T_frame0 @ T_left, T_frame0 @ T_right
+        )
+       
 
         robot_match_pose = np.eye(4)
         robot_match_pose[:3, 3] = np.array([0.1, 0.3, 0.2])
@@ -203,8 +194,8 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
             right_gripper = loader.get_state(frame_idx, "right")[9]
 
             # World-frame poses (for IK and gripper_base_new alignment)
-            T_left_world = right0 @ T_left  ## T_frame0 @ T_left
-            T_right_world = right0 @ T_right ## T_frame0 @ T_right
+            T_left_world =  T_frame0 @ T_left
+            T_right_world =  T_frame0 @ T_right
 
             # States for IK input
             left_state = se3_to_state(T_left_world, left_gripper)

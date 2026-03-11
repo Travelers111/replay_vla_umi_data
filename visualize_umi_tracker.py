@@ -236,19 +236,18 @@ def main():
 
     mesh_loader = GripperMeshLoader(DEFAULT_MESH_DIR)
 
-    hdf5_files = get_hdf5_files(args.data_dir)
-    if not hdf5_files:
-        raise FileNotFoundError(f"No collection_*.hdf5 files in {args.data_dir}")
-
-    root = tk.Tk()
-    app = FileSelectorApp(root, hdf5_files, args, mesh_loader)
-
-    if args.hdf5_file:
-        app._load_file(args.hdf5_file)
-    else:
+    if args.hdf5_file:  ## single file — no UI needed
+        stop_event = threading.Event()
+        log_all_frames(args.hdf5_file, args, mesh_loader, stop_event, print)
+    else:               ## load folder — show file selector UI
+        hdf5_files = get_hdf5_files(args.data_dir)
+        if not hdf5_files:
+            raise FileNotFoundError(f"No collection_*.hdf5 files in {args.data_dir}")
+        root = tk.Tk()
+        app = FileSelectorApp(root, hdf5_files, args, mesh_loader)
         app._load_file(str(hdf5_files[args.file_index]))
+        root.mainloop()
 
-    root.mainloop()
     rr.script_teardown(args)
 
 
