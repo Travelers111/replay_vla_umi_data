@@ -219,7 +219,8 @@ class FileSelectorApp:
 
 def main():
 
-    DEFAULT_DATA_DIR = "/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260211_compressed"
+    # DEFAULT_DATA_DIR = "/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260226_compressed"
+    DEFAULT_DATA_DIR = "/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260228_compressed"
 
     parser = argparse.ArgumentParser(description="Visualize UMI robot trajectory data")
     rr.script_add_args(parser)
