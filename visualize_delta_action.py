@@ -189,6 +189,8 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
                 T_left = T_left @ T_delta_left
                 T_right = T_right @ T_delta_right
 
+            print(f"\nDelta Action: Left {se3_to_state(T_delta_left)},\n Right {se3_to_state(T_delta_right)}\n")
+
             # Gripper values from qpos (absolute scalar)
             left_gripper = loader.get_state(frame_idx, "left")[9]
             right_gripper = loader.get_state(frame_idx, "right")[9]

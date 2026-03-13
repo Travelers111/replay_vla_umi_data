@@ -192,6 +192,8 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
             right_state_tcp0 = pose_9d_to_matrix(loader_tcp.get_state(frame_idx,"right")[:9])  ## se3 pose in tcp frame 0 coordinate
             left_gripper = loader_tcp.get_state(frame_idx,"left")[-1]
             right_gripper = loader_tcp.get_state(frame_idx,"right")[-1]
+            # if frame_idx <= 20:
+            #     print(f"left state in tcp0: {left_state_tcp0}")
 
             left_state = se3_to_state(se3=right0 @ left_state_tcp0, gripper_angle=left_gripper)
             right_state = se3_to_state(se3=right0 @ right_state_tcp0, gripper_angle=right_gripper)
@@ -204,6 +206,8 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
             
             left_state_match_base = se3_to_state(left_se3_match_base, left_gripper) 
             right_state_match_base = se3_to_state(right_se3_match_base, right_gripper)
+
+            
 
             ## Log gripper meshes and trajectories
             for arm, color_mesh, color_trail in ARMS:
@@ -279,7 +283,8 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
 
 if __name__ == "__main__":
 
-    DEFAULT_DATA_DIR = "/home/jqh/data/nas/compressed_data/umi/final/folding_skirt_sz_20260228_compressed"
+    DEFAULT_DATA_DIR = '/home/jqh/data/nas-extend/compressed_data/umi/new_init_pose_debug'\
+    # DEFAULT_DATA_DIR = "/home/jqh/data/nas/compressed_data/umi/final/folding_skirt_sz_20260302_compressed"
 
     parser = argparse.ArgumentParser(
         description="Visualize UMI robot trajectory with IK-driven arm rendering")

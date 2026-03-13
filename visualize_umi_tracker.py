@@ -152,6 +152,7 @@ class FileSelectorApp:
 
         self._stop_event = threading.Event()
         self._worker: Optional[threading.Thread] = None
+        self._loaded_index: Optional[int] = None
 
         root.title("UMI File Selector")
         root.geometry("700x500")
@@ -187,18 +188,27 @@ class FileSelectorApp:
         tk.Label(root, textvariable=self._status_var, anchor=tk.W, font=font).pack(
             fill=tk.X, padx=10, pady=(0, 6))
 
+    def _update_listbox_highlight(self, new_idx: int):
+        if self._loaded_index is not None:
+            self._listbox.itemconfig(self._loaded_index, bg='', fg='')
+        self._listbox.itemconfig(new_idx, bg='#1a5276', fg='white')
+        self._loaded_index = new_idx
+
     def _on_file_selected(self):
         sel = self._listbox.curselection()
         if not sel:
             return
         path = str(self.hdf5_files[sel[0]])
-        self._load_file(path)
+        self._load_file(path, sel[0])
 
-    def _load_file(self, path: str):
+    def _load_file(self, path: str, index: Optional[int] = None):
         self._stop_event.set()
         if self._worker is not None:
             self._worker.join(timeout=2.0)
 
+        clear_rerun_world()
+        if index is not None:
+            self._update_listbox_highlight(index)
         self._current_file_var.set(f"Current file: {Path(path).name}")
         self._stop_event = threading.Event()
         self._worker = threading.Thread(
@@ -219,8 +229,8 @@ class FileSelectorApp:
 
 def main():
 
-    # DEFAULT_DATA_DIR = "/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260226_compressed"
-    DEFAULT_DATA_DIR = "/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260228_compressed"
+    # DEFAULT_DATA_DIR = "/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260227_compressed"
+    DEFAULT_DATA_DIR = "/home/jqh/data/nas-extend/compressed_data/umi/folding_skirt_sz_20260311_compressed"
 
     parser = argparse.ArgumentParser(description="Visualize UMI robot trajectory data")
     rr.script_add_args(parser)
@@ -246,7 +256,7 @@ def main():
             raise FileNotFoundError(f"No collection_*.hdf5 files in {args.data_dir}")
         root = tk.Tk()
         app = FileSelectorApp(root, hdf5_files, args, mesh_loader)
-        app._load_file(str(hdf5_files[args.file_index]))
+        app._load_file(str(hdf5_files[args.file_index]), args.file_index)
         root.mainloop()
 
     rr.script_teardown(args)

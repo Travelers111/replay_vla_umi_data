@@ -23,7 +23,6 @@ from utils.utils import (
 )
 
 from tcp_frame0_replay import (
-    apply_offset_on_state,
     se3_to_state,
     create_blueprint,
     log_cameras,
@@ -44,29 +43,29 @@ DEFAULT_ROBOT_URDF = "URDF_model/arx_description/urdf/R5a_raw.urdf"
 # TCP_OFFSET[:3, :3] = np.array([[0,1,0],[0,0,1],[1,0,0]])  
 
 LEFT_BASE = np.array([[1,0,0,0],
-                      [0,1,0,-0.3],
+                      [0,1,0,-0.60],
                       [0,0,1,0],
                       [0,0,0,1]],dtype=np.float64)
 
 RIGHT_BASE = np.array([[1,0,0,0],
-                      [0,1,0,0.3],
+                      [0,1,0,0.0],
                       [0,0,1,0],
                       [0,0,0,1]],dtype=np.float64)
 
-GRIPPER_BASE = np.array([[1,0,0,0],
-                       [0,1,0,0.3],
-                       [0,0,1,0],
+GRIPPER_BASE = np.array([[1,0,0,0.15],
+                       [0,1,0,0.0],
+                       [0,0,1,0.15],
                        [0,0,0,1]],dtype=np.float64)
 
-LEFT_BIOS = np.array([[1,0,0,0],
-                      [0,1,0,-0.1],
-                      [0,0,1,0],
-                      [0,0,0,1]],dtype=np.float64)
+# LEFT_BIOS = np.array([[1,0,0,0],
+#                       [0,1,0,-0.1],
+#                       [0,0,1,0],
+#                       [0,0,0,1]],dtype=np.float64)
 
-RIGHT_BIOS = np.array([[1,0,0,0],
-                      [0,1,0,0.1],
-                      [0,0,1,0],
-                      [0,0,0,1]],dtype=np.float64)
+# RIGHT_BIOS = np.array([[1,0,0,0],
+#                       [0,1,0,0.1],
+#                       [0,0,1,0],
+#                       [0,0,0,1]],dtype=np.float64)
 
 
 def get_two_arm_iks(
@@ -163,11 +162,13 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
             left_state_se3 = pose_9d_to_matrix(loader.get_state(frame_idx,"left")[:9])  ## se3 pose 
             right_state_se3 = pose_9d_to_matrix(loader.get_state(frame_idx,"right")[:9])  ## se3 pose 
             ## 0.8 to 0.6 
-            left_state_se3 = LEFT_BIOS @ left_state_se3
-            right_state_se3 = RIGHT_BIOS @ right_state_se3
+            left_state_se3 = left_state_se3
+            right_state_se3 = right_state_se3
 
-            left_gripper = loader.get_state(frame_idx,"left")[-1]
-            right_gripper = loader.get_state(frame_idx,"right")[-1]
+            left_gripper = loader.get_state(frame_idx,"left")[-1] * 82 /5.
+            right_gripper = loader.get_state(frame_idx,"right")[-1] * 82 /5.
+            # print(f"left_gripper{left_gripper}; right_gripper{right_gripper}") 
+
 
             left_state = se3_to_state(se3= gripper_base_new @ left_state_se3, gripper_angle=left_gripper )
             right_state = se3_to_state(se3= gripper_base_new @ right_state_se3, gripper_angle=right_gripper)
@@ -175,8 +176,8 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
             #  ## move gripper to same position of arx 
             # robot_match_pose = np.eye(4)
             # robot_match_pose[:3, 3] = np.array([0.1, 0.3, 0.2])
-            left_se3_match_base = LEFT_BASE @ left_state_se3   ## in left base coordinate
-            right_se3_match_base = RIGHT_BASE  @ right_state_se3  ## in right base coordinate 
+            left_se3_match_base = LEFT_BASE @ gripper_base_new @ left_state_se3   ## in left base coordinate
+            right_se3_match_base = RIGHT_BASE  @ gripper_base_new @ right_state_se3  ## in right base coordinate 
             
             left_state_match_base = se3_to_state(left_se3_match_base, left_gripper) 
             right_state_match_base = se3_to_state(right_se3_match_base, right_gripper)
@@ -246,7 +247,7 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
 
 if __name__ == "__main__":
 
-    DEFAULT_DATA_DIR_TRACKER = "/home/jqh/data/vrdata_for_test/end_pose"
+    DEFAULT_DATA_DIR_TRACKER = "/home/jqh/data/vrdata_for_test/endpose_debuged"
     # DEFAULT_DATA_DIR_TCP_FRAME0 = str(Path(DEFAULT_DATA_DIR_TRACKER).parent / "final" / Path(DEFAULT_DATA_DIR_TRACKER).name)
 
     parser = argparse.ArgumentParser(
