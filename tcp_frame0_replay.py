@@ -15,11 +15,13 @@ from utils.utils import (
     GripperMeshLoader,
     RobotModel,
     RobotMeshLoader,
+    get_two_arm_iks,
+)
+from utils.transform_3d import (
     rotation_6d_to_matrix,
     matrix_to_quaternion,
     pose_9d_to_matrix,
     create_new_base_gripper,
-    get_two_arm_iks,
 )
 
 CAMERAS = ["cam_high", "cam_left_wrist", "cam_right_wrist"]
