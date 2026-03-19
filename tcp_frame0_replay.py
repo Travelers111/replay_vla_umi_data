@@ -12,7 +12,7 @@ import rerun.blueprint as rrb
 
 from utils.utils import (
     UMIDataLoader_Qpos,
-    GripperMeshLoader,
+    GripperURDFLoader,
     RobotModel,
     RobotMeshLoader,
     get_two_arm_iks,
@@ -29,7 +29,7 @@ ARMS = [
     ("left",  [200, 200, 255, 255], [0, 0, 255]),
     ("right", [255, 200, 200, 255], [255, 0, 0]),
 ]
-DEFAULT_MESH_DIR = "/home/jqh/code/rerun_code/umi/URDF_model/gripper_model/meshes/arx_umi"
+DEFAULT_URDF_PATH = "/home/jqh/code/rerun_code/umi/URDF_model/gripper_model/urdf/arx_umi.urdf"
 DEFAULT_ROBOT_URDF = "URDF_model/arx_description/urdf/R5a_raw.urdf"
 TCP_OFFSET = np.eye(4)
 TCP_OFFSET[:3, 3] = np.array([0, -0.055, 0.0101])  # Example TCP offset (5cm forward)
@@ -60,7 +60,7 @@ def create_blueprint() -> rrb.Blueprint:
 
 
 def log_gripper(arm: str, color_mesh, color_trail, state: np.ndarray,
-            mesh_loader: GripperMeshLoader, trajectory: list):
+            urdf_loader: GripperURDFLoader, trajectory: list):
     pos = state[:3]
     rot_matrix = rotation_6d_to_matrix(state[3:9])
     w, x, y, z = matrix_to_quaternion(rot_matrix)
@@ -69,11 +69,7 @@ def log_gripper(arm: str, color_mesh, color_trail, state: np.ndarray,
     rr.log(f"world/{arm}_arm/gripper",
            rr.Transform3D(translation=pos, rotation=rr.Quaternion(xyzw=(x, y, z, w))))
 
-    vertices, faces, normals = mesh_loader.get_gripper_mesh(gripper_angle)
-    vertex_colors = np.tile(color_mesh, (len(vertices), 1)).astype(np.uint8)
-    rr.log(f"world/{arm}_arm/gripper/mesh",
-           rr.Mesh3D(vertex_positions=vertices, triangle_indices=faces,
-                     vertex_colors=vertex_colors, vertex_normals=normals))
+    urdf_loader.log_joint_transforms(f"world/{arm}_arm/gripper", gripper_angle)
 
     trajectory.append(pos.copy())
     if len(trajectory) > 1:
@@ -141,8 +137,10 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
         media_type=rr.MediaType.MARKDOWN,
     ), static=True)
 
-    print("Loading gripper meshes...")
-    mesh_loader = GripperMeshLoader(DEFAULT_MESH_DIR)
+    print("Loading gripper URDF...")
+    urdf_loader = GripperURDFLoader(DEFAULT_URDF_PATH)
+    for arm, *_ in ARMS:
+        urdf_loader.log_static_meshes(f"world/{arm}_arm/gripper")
 
     print("Loading robot URDF and IK model...")
     robot_urdf = DEFAULT_ROBOT_URDF
@@ -214,7 +212,7 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
             ## Log gripper meshes and trajectories
             for arm, color_mesh, color_trail in ARMS:
                 state = left_state_match_base if arm == "left" else right_state_match_base
-                log_gripper(arm, color_mesh, color_trail, state, mesh_loader,
+                log_gripper(arm, color_mesh, color_trail, state, urdf_loader,
                         trajectories[arm])
 
             # Log tracker coordinate arrows (transformed to match base)

@@ -12,6 +12,7 @@ import pickle
 from pathlib import Path
 from typing import Tuple, Optional
 import pinocchio as pin
+import rerun as rr
 
 from utils.transform_3d import compute_vertex_normals
 
@@ -218,6 +219,44 @@ class GripperMeshLoader:
         faces = combined.faces.astype(np.uint32)
         normals = compute_vertex_normals(verts, faces)
         return verts, faces, normals
+
+
+class GripperURDFLoader:
+    """Gripper loader — static meshes + per-frame prismatic joint transforms.
+
+    Loads STL meshes once and logs them as static Mesh3D entities.
+    Per-frame, only updates the two finger Transform3D translations.
+    Supports multiple instances (left/right arm) without frame-name collisions.
+    """
+
+    def __init__(self, urdf_path: str):
+        mesh_dir = Path(urdf_path).parent.parent / "meshes" / "arx_umi"
+        self._base_mesh = trimesh.load(str(mesh_dir / "umi_arx_gripper_base.STL"))
+        self._left_finger_mesh = trimesh.load(str(mesh_dir / "umi_home_finger_left.STL"))
+        self._right_finger_mesh = trimesh.load(str(mesh_dir / "umi_home_finger_right.STL"))
+
+    def _log_mesh(self, entity_path: str, mesh: trimesh.Trimesh):
+        verts = mesh.vertices.astype(np.float32)
+        faces = mesh.faces.astype(np.uint32)
+        normals = compute_vertex_normals(verts, faces)
+        rr.log(entity_path,
+               rr.Mesh3D(vertex_positions=verts, triangle_indices=faces,
+                         vertex_normals=normals),
+               static=True)
+
+    def log_static_meshes(self, entity_path_prefix: str):
+        """Log gripper meshes once as static entities."""
+        self._log_mesh(f"{entity_path_prefix}/base", self._base_mesh)
+        self._log_mesh(f"{entity_path_prefix}/left_finger/mesh", self._left_finger_mesh)
+        self._log_mesh(f"{entity_path_prefix}/right_finger/mesh", self._right_finger_mesh)
+
+    def log_joint_transforms(self, entity_path_prefix: str, gripper_angle: float):
+        """Update the two prismatic finger joint translations."""
+        gripper_angle = float(np.clip(gripper_angle, 0, 0.044))
+        rr.log(f"{entity_path_prefix}/left_finger",
+               rr.Transform3D(translation=[0.08657, gripper_angle, 0.0]))
+        rr.log(f"{entity_path_prefix}/right_finger",
+               rr.Transform3D(translation=[0.08657, -gripper_angle, 0.0]))
 
 
 class RobotModel:

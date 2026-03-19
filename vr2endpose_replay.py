@@ -13,7 +13,7 @@ from typing import Tuple, Optional
 from utils.utils import (
     UMIDataLoader,
     UMIDataLoader_Qpos,
-    GripperMeshLoader,
+    GripperURDFLoader,
     RobotModel,
     RobotMeshLoader,
     rotation_6d_to_matrix,
@@ -36,7 +36,7 @@ ARMS = [
     ("left",  [200, 200, 255, 255], [0, 0, 255]),
     ("right", [255, 200, 200, 255], [255, 0, 0]),
 ]
-DEFAULT_MESH_DIR = "/home/jqh/code/rerun_code/umi/URDF_model/gripper_model/meshes/arx_umi"
+DEFAULT_URDF_PATH = "/home/jqh/code/rerun_code/umi/URDF_model/gripper_model/urdf/arx_umi.urdf"
 DEFAULT_ROBOT_URDF = "URDF_model/arx_description/urdf/R5a_raw.urdf"
 # TCP_OFFSET = np.eye(4)
 # TCP_OFFSET[:3, 3] = np.array([0, -0.055, 0.0101])  # Example TCP offset (5cm forward)
@@ -123,8 +123,10 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
         media_type=rr.MediaType.MARKDOWN,
     ), static=True)
 
-    print("Loading gripper meshes...")
-    mesh_loader = GripperMeshLoader(DEFAULT_MESH_DIR)
+    print("Loading gripper URDF...")
+    urdf_loader = GripperURDFLoader(DEFAULT_URDF_PATH)
+    for arm, *_ in ARMS:
+        urdf_loader.log_static_meshes(f"world/{arm}_arm/gripper")
 
     print("Loading robot URDF and IK model...")
     robot_urdf = DEFAULT_ROBOT_URDF
@@ -185,7 +187,7 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
             ## Log gripper meshes and trajectories
             for arm, color_mesh, color_trail in ARMS:
                 state = left_state if arm == "left" else right_state
-                log_gripper(arm, color_mesh, color_trail, state, mesh_loader,
+                log_gripper(arm, color_mesh, color_trail, state, urdf_loader,
                         trajectories[arm])
 
 

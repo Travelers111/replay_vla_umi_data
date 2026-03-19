@@ -10,7 +10,7 @@ import rerun as rr
 import rerun.blueprint as rrb
 import tkinter as tk
 
-from utils.utils import UMIDataLoader, GripperMeshLoader
+from utils.utils import UMIDataLoader, GripperURDFLoader
 from utils.transform_3d import rotation_6d_to_matrix, matrix_to_quaternion, pose_9d_to_matrix
 from tcp_frame0_replay import log_arrows
 
@@ -23,7 +23,7 @@ ARMS = [
     ("left",  [200, 200, 255, 255], [0, 0, 255]),
     ("right", [255, 200, 200, 255], [255, 0, 0]),
 ]
-DEFAULT_MESH_DIR = "/home/jqh/code/rerun_code/umi/URDF_model/gripper_model/meshes/arx_umi"
+DEFAULT_URDF_PATH = "/home/jqh/code/rerun_code/umi/URDF_model/gripper_model/urdf/arx_umi.urdf"
 
 
 def get_hdf5_files(data_dir: str) -> list:
@@ -34,8 +34,8 @@ def get_hdf5_files(data_dir: str) -> list:
 class UMITrackerVisualizer:
     """Wraps all frame-logging logic for UMI tracker visualization."""
 
-    def __init__(self, mesh_loader: GripperMeshLoader, args: argparse.Namespace):
-        self.mesh_loader = mesh_loader
+    def __init__(self, urdf_loader: GripperURDFLoader, args: argparse.Namespace):
+        self.urdf_loader = urdf_loader
         self.args = args
 
     def create_blueprint(self) -> rrb.Blueprint:
@@ -62,6 +62,11 @@ class UMITrackerVisualizer:
         result[9] = state[9]
         return result
 
+    def log_static_grippers(self):
+        """Load URDF meshes once for each arm."""
+        for arm, *_ in ARMS:
+            self.urdf_loader.log_static_meshes(f"world/{arm}_arm/gripper")
+
     def log_arm(self, arm: str, color_mesh, color_trail,
                 state: np.ndarray, trajectory: list):
         pos = state[:3]
@@ -72,11 +77,7 @@ class UMITrackerVisualizer:
         rr.log(f"world/{arm}_arm/gripper",
                rr.Transform3D(translation=pos, rotation=rr.Quaternion(xyzw=(x, y, z, w))))
 
-        vertices, faces, normals = self.mesh_loader.get_gripper_mesh(gripper_angle)
-        vertex_colors = np.tile(color_mesh, (len(vertices), 1)).astype(np.uint8)
-        rr.log(f"world/{arm}_arm/gripper/mesh",
-               rr.Mesh3D(vertex_positions=vertices, triangle_indices=faces,
-                         vertex_colors=vertex_colors, vertex_normals=normals))
+        self.urdf_loader.log_joint_transforms(f"world/{arm}_arm/gripper", gripper_angle)
 
         trajectory.append(pos.copy())
         if len(trajectory) > 1:
@@ -104,6 +105,7 @@ class UMITrackerVisualizer:
     def log_all_frames(self, hdf5_path: str, stop_event: threading.Event,
                        status_callback):
         self.clear_rerun_world()
+        self.log_static_grippers()
         trajectories = {arm: [] for arm, *_ in ARMS}
 
         with UMIDataLoader(hdf5_path) as loader:

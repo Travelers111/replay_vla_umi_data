@@ -7,8 +7,8 @@ import tkinter as tk
 
 import rerun as rr
 
-from utils.utils import GripperMeshLoader
-from utils.vis_rerun import DEFAULT_MESH_DIR, UMITrackerVisualizer, FileSelectorApp, get_hdf5_files
+from utils.utils import GripperURDFLoader
+from utils.vis_rerun import DEFAULT_URDF_PATH, UMITrackerVisualizer, FileSelectorApp, get_hdf5_files
 
 
 def main():
@@ -24,8 +24,8 @@ def main():
                         help="Index of the HDF5 file in data-dir to load")
     args = parser.parse_args()
 
-    mesh_loader = GripperMeshLoader(DEFAULT_MESH_DIR)
-    visualizer = UMITrackerVisualizer(mesh_loader, args)
+    urdf_loader = GripperURDFLoader(DEFAULT_URDF_PATH)
+    visualizer = UMITrackerVisualizer(urdf_loader, args)
 
     rr.script_setup(args, "umi_trajectory_visualization",
                     default_blueprint=visualizer.create_blueprint())
