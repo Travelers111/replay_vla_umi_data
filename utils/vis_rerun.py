@@ -10,7 +10,7 @@ import rerun as rr
 import rerun.blueprint as rrb
 import tkinter as tk
 
-from utils.utils import UMIDataLoader, GripperURDFLoader
+from utils.utils import UMIDataLoader, URDFRobotLoader
 from utils.transform_3d import rotation_6d_to_matrix, matrix_to_quaternion, pose_9d_to_matrix
 from tcp_frame0_replay import log_arrows
 
@@ -34,7 +34,7 @@ def get_hdf5_files(data_dir: str) -> list:
 class UMITrackerVisualizer:
     """Wraps all frame-logging logic for UMI tracker visualization."""
 
-    def __init__(self, urdf_loader: GripperURDFLoader, args: argparse.Namespace):
+    def __init__(self, urdf_loader: URDFRobotLoader, args: argparse.Namespace):
         self.urdf_loader = urdf_loader
         self.args = args
 
@@ -63,21 +63,31 @@ class UMITrackerVisualizer:
         return result
 
     def log_static_grippers(self):
-        """Load URDF meshes once for each arm."""
-        for arm, *_ in ARMS:
-            self.urdf_loader.log_static_meshes(f"world/{arm}_arm/gripper")
+        """Load URDF meshes once for each arm with distinct colors."""
+        for arm, color_mesh, _ in ARMS:
+            self.urdf_loader.log_static_meshes(f"world/{arm}_arm/gripper",
+                                               albedo_factor=color_mesh)
 
     def log_arm(self, arm: str, color_mesh, color_trail,
                 state: np.ndarray, trajectory: list):
         pos = state[:3]
         rot_matrix = rotation_6d_to_matrix(state[3:9])
-        w, x, y, z = matrix_to_quaternion(rot_matrix)
         gripper_angle = state[9] * 0.044 / 82.0
 
-        rr.log(f"world/{arm}_arm/gripper",
-               rr.Transform3D(translation=pos, rotation=rr.Quaternion(xyzw=(x, y, z, w))))
+        # Compose tracking pose with base_transform
+        tracking_se3 = np.eye(4)
+        tracking_se3[:3, :3] = rot_matrix
+        tracking_se3[:3, 3] = pos
+        composed = tracking_se3 @ self.urdf_loader.base_transform
+        w, x, y, z = matrix_to_quaternion(composed[:3, :3])
 
-        self.urdf_loader.log_joint_transforms(f"world/{arm}_arm/gripper", gripper_angle)
+        rr.log(f"world/{arm}_arm/gripper",
+               rr.Transform3D(translation=composed[:3, 3],
+                              rotation=rr.Quaternion(xyzw=(x, y, z, w))))
+
+        self.urdf_loader.log_joint_transforms(
+            f"world/{arm}_arm/gripper",
+            {"arx_umi_left_joint": gripper_angle})
 
         trajectory.append(pos.copy())
         if len(trajectory) > 1:

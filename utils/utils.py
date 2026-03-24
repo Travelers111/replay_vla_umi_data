@@ -333,6 +333,95 @@ class GripperURDFLoader:
                rr.Transform3D(translation=[0.08657, -gripper_angle, 0.0]))
 
 
+class URDFRobotLoader:
+    """Generic URDF-based robot loader for Rerun visualization.
+
+    Parses any URDF file, loads meshes as Asset3D with optional color tinting,
+    and provides per-frame joint transform updates via UrdfJoint.compute_transform().
+
+    Supports arbitrary joint chains (fixed, prismatic, revolute), mimic joints
+    (auto-computed), per-instance color tinting, and a composable base_transform.
+    """
+
+    def __init__(self, urdf_path: str):
+        from rerun.urdf import UrdfTree
+        self._urdf_path = Path(urdf_path)
+        self._urdf_dir = self._urdf_path.parent
+        self.base_transform = np.eye(4)
+
+        # Parse URDF XML for mesh paths and mimic joints
+        xml_tree = ET.parse(str(self._urdf_path))
+        xml_root = xml_tree.getroot()
+
+        self._link_meshes: dict[str, Path] = {}
+        for link_elem in xml_root.findall('link'):
+            link_name = link_elem.get('name')
+            visual = link_elem.find('visual')
+            if visual is not None:
+                mesh_elem = visual.find('geometry/mesh')
+                if mesh_elem is not None:
+                    rel_path = mesh_elem.get('filename')
+                    self._link_meshes[link_name] = (self._urdf_dir / rel_path).resolve()
+
+        self._mimic_map: dict[str, tuple] = {}  # joint_name -> (primary, mult, offset)
+        for joint_elem in xml_root.findall('joint'):
+            mimic_elem = joint_elem.find('mimic')
+            if mimic_elem is not None:
+                self._mimic_map[joint_elem.get('name')] = (
+                    mimic_elem.get('joint'),
+                    float(mimic_elem.get('multiplier', '1.0')),
+                    float(mimic_elem.get('offset', '0.0')),
+                )
+
+        # Parse with rerun UrdfTree for joint structure and compute_transform
+        self._tree = UrdfTree.from_file_path(str(self._urdf_path))
+
+        self._fixed_joints = []
+        self._actuated_joints = []
+        self._mimic_joints = []
+        for joint in self._tree.joints():
+            if joint.name in self._mimic_map:
+                self._mimic_joints.append(joint)
+            elif joint.joint_type == 'fixed':
+                self._fixed_joints.append(joint)
+            else:
+                self._actuated_joints.append(joint)
+
+    def log_static_meshes(self, entity_path_prefix: str,
+                          albedo_factor: Optional[list] = None):
+        """Log all visual meshes and fixed joint transforms as static entities."""
+        # Fixed joints: log static transforms
+        for joint in self._fixed_joints:
+            rr.log(f"{entity_path_prefix}/{joint.child_link}",
+                   joint.compute_transform(0.0), static=True)
+
+        # Actuated + mimic joints: log initial transforms (q=0)
+        for joint in self._actuated_joints + self._mimic_joints:
+            rr.log(f"{entity_path_prefix}/{joint.child_link}",
+                   joint.compute_transform(0.0), static=True)
+
+        # Meshes: log as Asset3D
+        for link_name, mesh_path in self._link_meshes.items():
+            rr.log(f"{entity_path_prefix}/{link_name}/mesh",
+                   rr.Asset3D(path=str(mesh_path), albedo_factor=albedo_factor),
+                   static=True)
+
+    def log_joint_transforms(self, entity_path_prefix: str,
+                             joint_values: dict):
+        """Update actuated joint transforms. Mimic joints auto-computed."""
+        all_values = dict(joint_values)
+        for mimic_name, (primary, mult, offset) in self._mimic_map.items():
+            if primary in all_values and mimic_name not in all_values:
+                all_values[mimic_name] = mult * all_values[primary] + offset
+
+        for joint in self._actuated_joints + self._mimic_joints:
+            if joint.name in all_values:
+                q = float(np.clip(all_values[joint.name],
+                                  joint.limit_lower, joint.limit_upper))
+                rr.log(f"{entity_path_prefix}/{joint.child_link}",
+                       joint.compute_transform(q))
+
+
 class RobotModel:
     """Pinocchio-based IK solver for a robot arm."""
 
