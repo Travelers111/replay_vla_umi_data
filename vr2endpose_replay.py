@@ -13,9 +13,9 @@ from typing import Tuple, Optional
 from utils.utils import (
     UMIDataLoader,
     UMIDataLoader_Qpos,
-    GripperURDFLoader,
+    URDFRobotLoader,
     RobotModel,
-    RobotMeshLoader)
+)
 from utils.transform_3d import (
     rotation_6d_to_matrix,
     matrix_to_quaternion,
@@ -28,8 +28,7 @@ from tcp_frame0_replay import (
     create_blueprint,
     log_cameras,
     log_gripper,
-    log_robot_mesh,
-    log_world_origin
+    log_world_origin,
 )
 
 CAMERAS = ["cam_high", "cam_left_wrist", "cam_right_wrist"]
@@ -125,20 +124,18 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
     ), static=True)
 
     print("Loading gripper URDF...")
-    urdf_loader = GripperURDFLoader(DEFAULT_URDF_PATH)
-    for arm, *_ in ARMS:
-        urdf_loader.log_static_meshes(f"world/{arm}_arm/gripper")
+    gripper_loader = URDFRobotLoader(DEFAULT_URDF_PATH)
+    for arm, color_mesh, *_ in ARMS:
+        gripper_loader.log_static_meshes(f"world/{arm}_arm/gripper", albedo_factor=color_mesh)
 
     print("Loading robot URDF and IK model...")
     robot_urdf = DEFAULT_ROBOT_URDF
     robot_ik = RobotModel(robot_urdf, link_id=6, dof=6)
-    left_loader = RobotMeshLoader(robot_urdf)
-    right_loader = RobotMeshLoader(robot_urdf)
-
-    # Robot base poses (side-by-side for visibility)
-    left_robot_base = np.eye(4)
-    left_robot_base[:3, 3] = np.array([0., 0.6, 0.])
-    right_robot_base = np.eye(4)  # at origin
+    left_robot_loader = URDFRobotLoader(robot_urdf)
+    right_robot_loader = URDFRobotLoader(robot_urdf)
+    left_robot_loader.log_static_meshes("world/left_robot", albedo_factor=[150, 150, 220, 255])
+    right_robot_loader.log_static_meshes("world/right_robot", albedo_factor=[220, 150, 150, 255])
+    rr.log("world/left_robot", rr.Transform3D(translation=[0., 0.6, 0.]), static=True)
 
     trajectories = {arm: [] for arm, *_ in ARMS}
 
@@ -188,7 +185,7 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
             ## Log gripper meshes and trajectories
             for arm, color_mesh, color_trail in ARMS:
                 state = left_state if arm == "left" else right_state
-                log_gripper(arm, color_mesh, color_trail, state, urdf_loader,
+                log_gripper(arm, color_mesh, color_trail, state, gripper_loader,
                         trajectories[arm])
 
 
@@ -227,16 +224,9 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
             right_joint_dict["joint7"] = right_grip_raw / 1000. / 2.
             right_joint_dict["joint8"] = right_grip_raw / 1000. / 2.
 
-            # Get robot meshes and log to Rerun
-            left_verts, left_faces, left_normals = left_loader.get_robot_mesh(
-                left_robot_base, left_joint_dict)
-            right_verts, right_faces, right_normals = right_loader.get_robot_mesh(
-                right_robot_base, right_joint_dict)
-
-            log_robot_mesh("world/left_robot/mesh", left_verts, left_faces,
-                           [150, 150, 220], left_ik_ok, left_normals)
-            log_robot_mesh("world/right_robot/mesh", right_verts, right_faces,
-                           [220, 150, 150], right_ik_ok, right_normals)
+            # Update robot arm joint transforms
+            left_robot_loader.log_joint_transforms("world/left_robot", left_joint_dict)
+            right_robot_loader.log_joint_transforms("world/right_robot", right_joint_dict)
 
             log_cameras(loader, frame_idx)
 

@@ -12,9 +12,8 @@ import rerun.blueprint as rrb
 from utils.utils import (
     UMIDataLoader,
     EvalDataLoader,
-    GripperURDFLoader,
+    URDFRobotLoader,
     RobotModel,
-    RobotMeshLoader,
     rotation_6d_to_matrix,
     matrix_to_quaternion,
     pose_9d_to_matrix,
@@ -67,7 +66,7 @@ def create_blueprint() -> rrb.Blueprint:
 
 
 def log_gripper(prefix: str, arm: str, color_mesh, color_trail, state: np.ndarray,
-                urdf_loader: GripperURDFLoader, trajectory: list):
+                urdf_loader: URDFRobotLoader, trajectory: list):
     pos = state[:3]
     rot_matrix = rotation_6d_to_matrix(state[3:9])
     w, x, y, z = matrix_to_quaternion(rot_matrix)
@@ -76,7 +75,8 @@ def log_gripper(prefix: str, arm: str, color_mesh, color_trail, state: np.ndarra
     rr.log(f"world/{prefix}/{arm}_arm/gripper",
            rr.Transform3D(translation=pos, rotation=rr.Quaternion(xyzw=(x, y, z, w))))
 
-    urdf_loader.log_joint_transforms(f"world/{prefix}/{arm}_arm/gripper", gripper_angle)
+    urdf_loader.log_joint_transforms(f"world/{prefix}/{arm}_arm/gripper",
+                                     {"arx_umi_left_joint": gripper_angle})
 
     trajectory.append(pos.copy())
     if len(trajectory) > 1:
@@ -89,17 +89,6 @@ def log_pred_trajectory(arm: str, color_trail, pos: np.ndarray, trajectory: list
     if len(trajectory) > 1:
         rr.log(f"world/pred/{arm}_arm/trajectory",
                rr.Points3D(np.array(trajectory), colors=color_trail))
-
-
-def log_robot_mesh(entity_path: str, vertices: np.ndarray, faces: np.ndarray,
-                   color_rgb: list, ik_success: bool,
-                   normals: np.ndarray = None):
-    alpha = 255 if ik_success else 80
-    r, g, b = color_rgb
-    vertex_colors = np.tile([r, g, b, alpha], (len(vertices), 1)).astype(np.uint8)
-    rr.log(entity_path,
-           rr.Mesh3D(vertex_positions=vertices, triangle_indices=faces,
-                     vertex_colors=vertex_colors, vertex_normals=normals))
 
 
 def log_cameras_eval(eval_loader: EvalDataLoader, frame_idx: int,
@@ -136,20 +125,18 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
     eval_loader = EvalDataLoader(eval_dir)
 
     print("Loading gripper URDF...")
-    urdf_loader = GripperURDFLoader(DEFAULT_URDF_PATH)
-    for arm, *_ in GT_ARMS:
-        urdf_loader.log_static_meshes(f"world/gt/{arm}_arm/gripper")
+    gripper_loader = URDFRobotLoader(DEFAULT_URDF_PATH)
+    for arm, color_mesh, *_ in GT_ARMS:
+        gripper_loader.log_static_meshes(f"world/gt/{arm}_arm/gripper", albedo_factor=color_mesh)
 
     print("Loading robot URDF and IK model...")
     robot_urdf = DEFAULT_ROBOT_URDF
     robot_ik = RobotModel(robot_urdf, link_id=6, dof=6)
-    left_loader = RobotMeshLoader(robot_urdf)
-    right_loader = RobotMeshLoader(robot_urdf)
-
-    # Robot base poses (side-by-side for visibility)
-    left_robot_base = np.eye(4)
-    left_robot_base[:3, 3] = np.array([0., 0.6, 0.])
-    right_robot_base = np.eye(4)
+    left_robot_loader = URDFRobotLoader(robot_urdf)
+    right_robot_loader = URDFRobotLoader(robot_urdf)
+    left_robot_loader.log_static_meshes("world/pred/left_robot", albedo_factor=[150, 150, 220, 255])
+    right_robot_loader.log_static_meshes("world/pred/right_robot", albedo_factor=[220, 150, 150, 255])
+    rr.log("world/pred/left_robot", rr.Transform3D(translation=[0., 0.6, 0.]), static=True)
 
     with UMIDataLoader(hdf5_path) as tracker_loader:
         # Compute coordinate frame from tracker frame 0
@@ -191,7 +178,7 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
                     gt_se3_match = robot_match_pose @ inv_gripper_base @ right0 @ gt_se3
                     gt_state_match = se3_to_state(gt_se3_match, gt_gripper)
                     log_gripper("gt", arm, color_mesh, color_trail, gt_state_match,
-                                urdf_loader, gt_trajectories[arm])
+                                gripper_loader, gt_trajectories[arm])
 
                 # --- Predicted visualization (IK robot + trails) ---
                 pred_states = {}
@@ -242,15 +229,9 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
                 right_joint_dict["joint7"] = right_grip_raw / 1000. / 2.
                 right_joint_dict["joint8"] = right_grip_raw / 1000. / 2.
 
-                left_verts, left_faces, left_normals = left_loader.get_robot_mesh(
-                    left_robot_base, left_joint_dict)
-                right_verts, right_faces, right_normals = right_loader.get_robot_mesh(
-                    right_robot_base, right_joint_dict)
-
-                log_robot_mesh("world/pred/left_robot/mesh", left_verts, left_faces,
-                               [150, 150, 220], left_ik_ok, left_normals)
-                log_robot_mesh("world/pred/right_robot/mesh", right_verts, right_faces,
-                               [220, 150, 150], right_ik_ok, right_normals)
+                # Update robot arm joint transforms
+                left_robot_loader.log_joint_transforms("world/pred/left_robot", left_joint_dict)
+                right_robot_loader.log_joint_transforms("world/pred/right_robot", right_joint_dict)
 
                 # Camera images from eval (one per chunk, log only on first step)
                 if step_idx == 0:

@@ -2,6 +2,7 @@
 Utility classes and functions for UMI robot data visualization.
 """
 
+import math
 import h5py
 import numpy as np
 import cv2
@@ -295,52 +296,17 @@ class GripperMeshLoader:
         return verts, faces, normals
 
 
-class GripperURDFLoader:
-    """Gripper loader — static meshes + per-frame prismatic joint transforms.
-
-    Loads STL meshes once and logs them as static Mesh3D entities.
-    Per-frame, only updates the two finger Transform3D translations.
-    Supports multiple instances (left/right arm) without frame-name collisions.
-    """
-
-    def __init__(self, urdf_path: str):
-        mesh_dir = Path(urdf_path).parent.parent / "meshes" / "arx_umi"
-        self._base_mesh = trimesh.load(str(mesh_dir / "umi_arx_gripper_base.STL"))
-        self._left_finger_mesh = trimesh.load(str(mesh_dir / "umi_home_finger_left.STL"))
-        self._right_finger_mesh = trimesh.load(str(mesh_dir / "umi_home_finger_right.STL"))
-
-    def _log_mesh(self, entity_path: str, mesh: trimesh.Trimesh):
-        verts = mesh.vertices.astype(np.float32)
-        faces = mesh.faces.astype(np.uint32)
-        normals = compute_vertex_normals(verts, faces)
-        rr.log(entity_path,
-               rr.Mesh3D(vertex_positions=verts, triangle_indices=faces,
-                         vertex_normals=normals),
-               static=True)
-
-    def log_static_meshes(self, entity_path_prefix: str):
-        """Log gripper meshes once as static entities."""
-        self._log_mesh(f"{entity_path_prefix}/base", self._base_mesh)
-        self._log_mesh(f"{entity_path_prefix}/left_finger/mesh", self._left_finger_mesh)
-        self._log_mesh(f"{entity_path_prefix}/right_finger/mesh", self._right_finger_mesh)
-
-    def log_joint_transforms(self, entity_path_prefix: str, gripper_angle: float):
-        """Update the two prismatic finger joint translations."""
-        gripper_angle = float(np.clip(gripper_angle, 0, 0.044))
-        rr.log(f"{entity_path_prefix}/left_finger",
-               rr.Transform3D(translation=[0.08657, gripper_angle, 0.0]))
-        rr.log(f"{entity_path_prefix}/right_finger",
-               rr.Transform3D(translation=[0.08657, -gripper_angle, 0.0]))
-
-
 class URDFRobotLoader:
     """Generic URDF-based robot loader for Rerun visualization.
 
-    Parses any URDF file, loads meshes as Asset3D with optional color tinting,
-    and provides per-frame joint transform updates via UrdfJoint.compute_transform().
+    Parses any URDF file, builds a nested entity-path hierarchy that mirrors
+    the URDF kinematic tree, and logs transforms WITHOUT parent_frame/child_frame
+    so that Rerun relies purely on entity-path nesting for transform inheritance.
 
     Supports arbitrary joint chains (fixed, prismatic, revolute), mimic joints
     (auto-computed), per-instance color tinting, and a composable base_transform.
+    Multiple instances of the same URDF (e.g. left/right arm) are safe because
+    entity paths are distinct and no global frame names are emitted.
     """
 
     def __init__(self, urdf_path: str):
@@ -373,7 +339,7 @@ class URDFRobotLoader:
                     float(mimic_elem.get('offset', '0.0')),
                 )
 
-        # Parse with rerun UrdfTree for joint structure and compute_transform
+        # Parse with rerun UrdfTree for joint structure
         self._tree = UrdfTree.from_file_path(str(self._urdf_path))
 
         self._fixed_joints = []
@@ -387,22 +353,102 @@ class URDFRobotLoader:
             else:
                 self._actuated_joints.append(joint)
 
+        # Build link_name -> relative entity path by walking the kinematic tree
+        self._link_paths = self._build_link_paths()
+
+    def _build_link_paths(self) -> dict[str, str]:
+        """Walk URDF kinematic tree to build link_name -> nested entity path."""
+        root_name = self._tree.root_link().name
+        children_map: dict[str, list[str]] = {}
+        for joint in self._tree.joints():
+            children_map.setdefault(joint.parent_link, []).append(joint.child_link)
+
+        link_paths: dict[str, str] = {root_name: ""}
+        queue = [root_name]
+        while queue:
+            current = queue.pop(0)
+            for child in children_map.get(current, []):
+                parent_path = link_paths[current]
+                link_paths[child] = f"{parent_path}/{child}" if parent_path else child
+                queue.append(child)
+        return link_paths
+
+    @staticmethod
+    def _rpy_to_xyzw(roll: float, pitch: float, yaw: float) -> tuple:
+        """Convert RPY euler angles to quaternion (x, y, z, w)."""
+        cr, sr = math.cos(roll * 0.5), math.sin(roll * 0.5)
+        cp, sp = math.cos(pitch * 0.5), math.sin(pitch * 0.5)
+        cy, sy = math.cos(yaw * 0.5), math.sin(yaw * 0.5)
+        return (
+            sr * cp * cy - cr * sp * sy,
+            cr * sp * cy + sr * cp * sy,
+            cr * cp * sy - sr * sp * cy,
+            cr * cp * cy + sr * sp * sy,
+        )
+
+    @staticmethod
+    def _qmul(q1: tuple, q2: tuple) -> tuple:
+        """Multiply two (x, y, z, w) quaternions."""
+        x1, y1, z1, w1 = q1
+        x2, y2, z2, w2 = q2
+        return (
+            w1*x2 + x1*w2 + y1*z2 - z1*y2,
+            w1*y2 - x1*z2 + y1*w2 + z1*x2,
+            w1*z2 + x1*y2 - y1*x2 + z1*w2,
+            w1*w2 - x1*x2 - y1*y2 - z1*z2,
+        )
+
+    def _log_joint_transform(self, entity_path: str, joint,
+                             q: float = 0.0, static: bool = False):
+        """Compute and log a joint transform without parent_frame/child_frame."""
+        jtype = joint.joint_type
+        ox, oy, oz = joint.origin_xyz
+        roll, pitch, yaw = joint.origin_rpy
+        has_rot = (roll != 0.0 or pitch != 0.0 or yaw != 0.0)
+
+        if jtype == 'fixed':
+            quat = rr.Quaternion(xyzw=self._rpy_to_xyzw(roll, pitch, yaw)) if has_rot else None
+            rr.log(entity_path,
+                   rr.Transform3D(translation=(ox, oy, oz), rotation=quat),
+                   static=static)
+
+        elif jtype == 'prismatic':
+            q = float(np.clip(q, joint.limit_lower, joint.limit_upper))
+            ax, ay, az = joint.axis
+            trans = (ox + ax * q, oy + ay * q, oz + az * q)
+            quat = rr.Quaternion(xyzw=self._rpy_to_xyzw(roll, pitch, yaw)) if has_rot else None
+            rr.log(entity_path,
+                   rr.Transform3D(translation=trans, rotation=quat),
+                   static=static)
+
+        elif jtype in ('revolute', 'continuous'):
+            if jtype == 'revolute':
+                q = float(np.clip(q, joint.limit_lower, joint.limit_upper))
+            q_origin = self._rpy_to_xyzw(roll, pitch, yaw)
+            half = q / 2.0
+            sh, ch = math.sin(half), math.cos(half)
+            ax, ay, az = joint.axis
+            q_dyn = (ax * sh, ay * sh, az * sh, ch)
+            combined = self._qmul(q_origin, q_dyn)
+            rr.log(entity_path,
+                   rr.Transform3D(translation=(ox, oy, oz),
+                                  rotation=rr.Quaternion(xyzw=combined)),
+                   static=static)
+
     def log_static_meshes(self, entity_path_prefix: str,
                           albedo_factor: Optional[list] = None):
         """Log all visual meshes and fixed joint transforms as static entities."""
-        # Fixed joints: log static transforms
+        # Only fixed joints get static transforms; actuated/mimic joints are
+        # handled by log_joint_transforms() so that temporal updates take effect.
         for joint in self._fixed_joints:
-            rr.log(f"{entity_path_prefix}/{joint.child_link}",
-                   joint.compute_transform(0.0), static=True)
+            path = f"{entity_path_prefix}/{self._link_paths[joint.child_link]}"
+            self._log_joint_transform(path, joint, q=0.0, static=True)
 
-        # Actuated + mimic joints: log initial transforms (q=0)
-        for joint in self._actuated_joints + self._mimic_joints:
-            rr.log(f"{entity_path_prefix}/{joint.child_link}",
-                   joint.compute_transform(0.0), static=True)
-
-        # Meshes: log as Asset3D
+        # Meshes: log as Asset3D under each link's nested path
         for link_name, mesh_path in self._link_meshes.items():
-            rr.log(f"{entity_path_prefix}/{link_name}/mesh",
+            if link_name not in self._link_paths:
+                continue
+            rr.log(f"{entity_path_prefix}/{self._link_paths[link_name]}/mesh",
                    rr.Asset3D(path=str(mesh_path), albedo_factor=albedo_factor),
                    static=True)
 
@@ -416,10 +462,9 @@ class URDFRobotLoader:
 
         for joint in self._actuated_joints + self._mimic_joints:
             if joint.name in all_values:
-                q = float(np.clip(all_values[joint.name],
-                                  joint.limit_lower, joint.limit_upper))
-                rr.log(f"{entity_path_prefix}/{joint.child_link}",
-                       joint.compute_transform(q))
+                q = all_values[joint.name]
+                path = f"{entity_path_prefix}/{self._link_paths[joint.child_link]}"
+                self._log_joint_transform(path, joint, q=q)
 
 
 class RobotModel:
@@ -484,7 +529,10 @@ class RobotModel:
 
 
 class RobotMeshLoader:
-    """Load and render robot arm meshes from a URDF using yourdfpy."""
+    """Load and render robot arm meshes from a URDF using yourdfpy.
+
+    Legacy loader kept for Docs/ test scripts. Prefer URDFRobotLoader for new code.
+    """
 
     def __init__(self, urdf_path: str):
         import yourdfpy
