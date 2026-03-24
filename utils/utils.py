@@ -166,6 +166,80 @@ class EvalDataLoader:
             return None
 
 
+class ImageOnlyDataLoader:
+    """Load camera images from HDF5 files, auto-detecting frame count.
+
+    Supports multiple HDF5 layouts (state/6d_rot, observations/qpos, raw image-only).
+    Falls back to the first available camera dataset to determine num_frames.
+    """
+
+    CAMERAS = ["cam_high", "cam_left_wrist", "cam_right_wrist"]
+    _FRAME_COUNT_KEYS = [
+        "state/6d_rot/left",
+        "observations/qpos",
+    ]
+
+    def __init__(self, hdf5_path: str):
+        self.hdf5_path = Path(hdf5_path)
+        self.file = None
+        self.num_frames = None
+        self._compress_len = None  # present in qpos-format files
+
+    def __enter__(self):
+        self.file = h5py.File(self.hdf5_path, 'r')
+        self.num_frames = self._detect_num_frames()
+        if 'compress_len' in self.file:
+            self._compress_len = self.file['compress_len']
+        return self
+
+    def _detect_num_frames(self) -> int:
+        for key in self._FRAME_COUNT_KEYS:
+            if key in self.file:
+                return len(self.file[key])
+        # Fall back to first available camera dataset
+        for cam in self.CAMERAS:
+            key = f'observations/images/{cam}'
+            if key in self.file:
+                return len(self.file[key])
+        raise RuntimeError(
+            f"Cannot determine num_frames: none of the expected keys found in {self.hdf5_path}. "
+            f"Keys present: {list(self.file.keys())}"
+        )
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        if self.file:
+            self.file.close()
+
+    def get_num_frames(self) -> int:
+        if self.file is None:
+            raise RuntimeError("HDF5 file not open. Use 'with' statement.")
+        return self.num_frames
+
+    def get_image(self, frame_idx: int, camera: str) -> Optional[np.ndarray]:
+        """Returns RGB image or None if unavailable."""
+        if self.file is None:
+            raise RuntimeError("HDF5 file not open. Use 'with' statement.")
+        try:
+            key = f'observations/images/{camera}'
+            if key not in self.file:
+                return None
+            raw_row = self.file[key][frame_idx]
+            # Handle compress_len padding (qpos-format files)
+            if self._compress_len is not None:
+                try:
+                    cam_idx = self.CAMERAS.index(camera)
+                    actual_len = int(self._compress_len[cam_idx, frame_idx])
+                    raw_row = raw_row[:actual_len]
+                except (ValueError, IndexError):
+                    pass
+            if len(raw_row) == 0:
+                return None
+            img = cv2.imdecode(np.frombuffer(raw_row, dtype=np.uint8), cv2.IMREAD_COLOR)
+            return cv2.cvtColor(img, cv2.COLOR_BGR2RGB) if img is not None else None
+        except Exception:
+            return None
+
+
 class GripperMeshLoader:
     """Load and compose gripper meshes from STL files."""
 

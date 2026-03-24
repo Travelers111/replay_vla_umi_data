@@ -15,7 +15,8 @@ from utils.utils import (
     UMIDataLoader_Qpos,
     GripperURDFLoader,
     RobotModel,
-    RobotMeshLoader,
+    RobotMeshLoader)
+from utils.transform_3d import (
     rotation_6d_to_matrix,
     matrix_to_quaternion,
     pose_9d_to_matrix,
@@ -249,7 +250,7 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
 
 if __name__ == "__main__":
 
-    DEFAULT_DATA_DIR_TRACKER = "/home/jqh/data/vrdata_for_test/endpose_debuged"
+    DEFAULT_DATA_DIR_TRACKER = "/home/jqh/data/vrdata_for_test/ltt/endpose"
     # DEFAULT_DATA_DIR_TCP_FRAME0 = str(Path(DEFAULT_DATA_DIR_TRACKER).parent / "final" / Path(DEFAULT_DATA_DIR_TRACKER).name)
 
     parser = argparse.ArgumentParser(
