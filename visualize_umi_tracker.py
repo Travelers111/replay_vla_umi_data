@@ -12,8 +12,9 @@ from utils.vis_rerun import DEFAULT_URDF_PATH, UMITrackerVisualizer, FileSelecto
 
 
 def main():
-    DEFAULT_DATA_DIR = "/home/jqh/data/nas-extend/compressed_data/umi/folding_skirt_sz_20260302_compressed"
+    # DEFAULT_DATA_DIR = "/home/jqh/data/nas-extend/compressed_data/umi/folding_skirt_sz_20260302_compressed"
     # DEFAULT_DATA_DIR = "/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260228_compressed"
+    DEFAULT_DATA_DIR = "./rm-check-accuracy"
 
     parser = argparse.ArgumentParser(description="Visualize UMI robot trajectory data")
     rr.script_add_args(parser)

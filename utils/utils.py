@@ -50,10 +50,13 @@ class UMIDataLoader:
         if self.file is None:
             raise RuntimeError("HDF5 file not open. Use 'with' statement.")
         try:
-            jpeg_data = self.file[f'observations/images/{camera}'][frame_idx]
-            if len(jpeg_data) == 0:
+            raw = self.file[f'observations/images/{camera}'][frame_idx]
+            if raw.ndim == 3:
+                # Raw uncompressed image (H, W, 3) — already RGB uint8
+                return np.array(raw)
+            if len(raw) == 0:
                 return None
-            img = cv2.imdecode(np.frombuffer(jpeg_data, dtype=np.uint8), cv2.IMREAD_COLOR)
+            img = cv2.imdecode(np.frombuffer(raw, dtype=np.uint8), cv2.IMREAD_COLOR)
             return cv2.cvtColor(img, cv2.COLOR_BGR2RGB) if img is not None else None
         except Exception:
             return None
