@@ -31,6 +31,7 @@ ARMS = [
 DEFAULT_URDF_PATH = "/home/jqh/code/rerun_code/umi/URDF_model/gripper_model/urdf/arx_umi.urdf"
 DEFAULT_ROBOT_URDF = "URDF_model/arx_description/urdf/R5a_raw.urdf"
 DEFAULT_RM65_URDF = "URDF_model/RM65/urdf/RM65-B/urdf/RM65-B_raw.urdf"
+DEFAULT_RM65_VIS_URDF = "URDF_model/RM65/urdf/RM65-B/urdf/RM65-B_with_gripper.urdf"
 TCP_OFFSET = np.eye(4)
 TCP_OFFSET[:3, 3] = np.array([0, -0.055, 0.0101])  # Example TCP offset (5cm forward)
 TCP_OFFSET[:3, :3] = np.array([[0,1,0],[0,0,1],[1,0,0]])
@@ -40,11 +41,11 @@ _UPSIDE_DOWN_ROT = np.array([[1, 0, 0], [0, -1, 0], [0, 0, -1]])
 
 RM65_RIGHT_BASE = np.eye(4)
 RM65_RIGHT_BASE[:3, :3] = _UPSIDE_DOWN_ROT
-RM65_RIGHT_BASE[:3, 3] = [-0.05, 0., 0.75]
+RM65_RIGHT_BASE[:3, 3] = [-0.00, 0., 0.75]
 
 RM65_LEFT_BASE = np.eye(4)
 RM65_LEFT_BASE[:3, :3] = _UPSIDE_DOWN_ROT
-RM65_LEFT_BASE[:3, 3] = [-0.05, 0.6, 0.75]
+RM65_LEFT_BASE[:3, 3] = [-0.00, 0.6, 0.75]
 
 INV_RM65_RIGHT_BASE = np.linalg.inv(RM65_RIGHT_BASE)
 INV_RM65_LEFT_BASE = np.linalg.inv(RM65_LEFT_BASE)
@@ -95,15 +96,15 @@ def log_gripper(arm: str, color_mesh, color_trail, state: np.ndarray,
     w, x, y, z = matrix_to_quaternion(rot_matrix)
     gripper_angle = state[9] / 1000. / 2.
 
-    rr.log(f"world/{arm}_arm/gripper",
+    rr.log(f"world/{arm}_gripper/gripper",
            rr.Transform3D(translation=pos, rotation=rr.Quaternion(xyzw=(x, y, z, w))))
 
-    urdf_loader.log_joint_transforms(f"world/{arm}_arm/gripper",
+    urdf_loader.log_joint_transforms(f"world/{arm}_gripper/gripper",
                                      {"arx_umi_left_joint": gripper_angle})
 
     trajectory.append(pos.copy())
     if len(trajectory) > 1:
-        rr.log(f"world/{arm}_arm/trajectory",
+        rr.log(f"world/{arm}_gripper/trajectory",
                rr.Points3D(np.array(trajectory), colors=color_trail))
 
 
@@ -159,7 +160,7 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
     print("Loading gripper URDF...")
     gripper_loader = URDFRobotLoader(DEFAULT_URDF_PATH)
     for arm, color_mesh, *_ in ARMS:
-        gripper_loader.log_static_meshes(f"world/{arm}_arm/gripper", albedo_factor=color_mesh)
+        gripper_loader.log_static_meshes(f"world/{arm}_gripper/gripper", albedo_factor=color_mesh)
 
     print("Loading robot URDF and IK model...")
     robot_urdf = DEFAULT_ROBOT_URDF
@@ -172,8 +173,8 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
 
     print("Loading RM65 URDF and IK model...")
     rm65_ik = RobotModel(DEFAULT_RM65_URDF, link_id=6, dof=6)
-    rm65_left_loader = URDFRobotLoader(DEFAULT_RM65_URDF)
-    rm65_right_loader = URDFRobotLoader(DEFAULT_RM65_URDF)
+    rm65_left_loader = URDFRobotLoader(DEFAULT_RM65_VIS_URDF)
+    rm65_right_loader = URDFRobotLoader(DEFAULT_RM65_VIS_URDF)
     rm65_left_loader.log_static_meshes("world/rm65_left_robot", albedo_factor=[150, 220, 150, 255])
     rm65_right_loader.log_static_meshes("world/rm65_right_robot", albedo_factor=[220, 180, 150, 255])
     rr.log("world/rm65_right_robot", _se3_to_rr_transform(RM65_RIGHT_BASE), static=True)
@@ -312,6 +313,12 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
 
             rm65_left_jd = {f"joint_{i+1}": float(rm65_left_joints_new[i]) for i in range(6)}
             rm65_right_jd = {f"joint_{i+1}": float(rm65_right_joints_new[i]) for i in range(6)}
+            left_grip_angle = left_grip_raw / 1000. / 2.
+            right_grip_angle = right_grip_raw / 1000. / 2.
+            rm65_left_jd["r5a_umi_left_joint"] = left_grip_angle
+            rm65_left_jd["r5a_umi_right_joint"] = left_grip_angle
+            rm65_right_jd["r5a_umi_left_joint"] = right_grip_angle
+            rm65_right_jd["r5a_umi_right_joint"] = right_grip_angle
             rm65_left_loader.log_joint_transforms("world/rm65_left_robot", rm65_left_jd)
             rm65_right_loader.log_joint_transforms("world/rm65_right_robot", rm65_right_jd)
 
