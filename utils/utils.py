@@ -553,6 +553,38 @@ class RobotMeshLoader:
         return verts, faces, normals
 
 
+# def get_two_arm_iks(
+#     robot_model: RobotModel,
+#     gripper_base_new: np.ndarray,
+#     left_pose: np.ndarray,
+#     right_pose: np.ndarray,
+#     prev_left: Optional[np.ndarray] = None,
+#     prev_right: Optional[np.ndarray] = None,
+# ) -> Tuple[Optional[np.ndarray], Optional[np.ndarray]]:
+#     """Solve IK for both arms independently. Returns (left_joints, right_joints).
+
+#     Each element is None on IK failure; caller should fall back to prev joints.
+#     """
+#     robot_match_pose = np.eye(4)
+#     robot_match_pose[:3, 3] = np.array([0.15, 0.3, 0.2])
+
+#     inv_base = np.linalg.inv(gripper_base_new)
+#     new_left = inv_base @ left_pose
+#     new_right = inv_base @ right_pose
+
+#     right_target = robot_match_pose @ new_right
+
+#     left_robot_pose = np.eye(4)
+#     left_robot_pose[:3, 3] = np.array([0., 0.6, 0.])
+#     left_target = np.linalg.inv(left_robot_pose) @ robot_match_pose @ new_left
+
+
+#     right_joints, right_success = robot_model.ik(right_target, rest_pose=prev_right)
+#     left_joints, left_success = robot_model.ik(left_target, rest_pose=prev_left)
+
+#     return (left_joints if left_success else None,
+#             right_joints if right_success else None)
+
 def get_two_arm_iks(
     robot_model: RobotModel,
     gripper_base_new: np.ndarray,
@@ -565,24 +597,12 @@ def get_two_arm_iks(
 
     Each element is None on IK failure; caller should fall back to prev joints.
     """
-    robot_match_pose = np.eye(4)
-    robot_match_pose[:3, 3] = np.array([0.15, 0.3, 0.2])
 
-    inv_base = np.linalg.inv(gripper_base_new)
-    new_left = inv_base @ left_pose
-    new_right = inv_base @ right_pose
-
-    right_target = robot_match_pose @ new_right
-
-    left_robot_pose = np.eye(4)
-    left_robot_pose[:3, 3] = np.array([0., 0.6, 0.])
-    left_target = np.linalg.inv(left_robot_pose) @ robot_match_pose @ new_left
-
+    right_target= right_pose
+    left_target = left_pose
 
     right_joints, right_success = robot_model.ik(right_target, rest_pose=prev_right)
     left_joints, left_success = robot_model.ik(left_target, rest_pose=prev_left)
 
     return (left_joints if left_success else None,
             right_joints if right_success else None)
-
-

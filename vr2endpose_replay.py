@@ -80,18 +80,6 @@ def get_two_arm_iks(
 
     Each element is None on IK failure; caller should fall back to prev joints.
     """
-    # robot_match_pose = np.eye(4)
-    # robot_match_pose[:3, 3] = np.array([0.1, 0.3, 0.2])
-
-    # inv_base = np.linalg.inv(gripper_base_new)
-    # new_left = inv_base @ left_pose
-    # new_right = inv_base @ right_pose
-
-    # right_target = robot_match_pose @ new_right
-
-    # left_robot_pose = np.eye(4)
-    # left_robot_pose[:3, 3] = np.array([0., 0.6, 0.])
-    # left_target = np.linalg.inv(left_robot_pose) @ robot_match_pose @ new_left
 
     right_target= right_pose
     left_target = left_pose

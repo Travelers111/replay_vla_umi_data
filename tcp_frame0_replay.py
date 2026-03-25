@@ -34,6 +34,10 @@ TCP_OFFSET = np.eye(4)
 TCP_OFFSET[:3, 3] = np.array([0, -0.055, 0.0101])  # Example TCP offset (5cm forward)
 TCP_OFFSET[:3, :3] = np.array([[0,1,0],[0,0,1],[1,0,0]])  
 
+LEFT_BASE = np.array([[1,0,0,0],
+                      [0,1,0,-0.60],
+                      [0,0,1,0],
+                      [0,0,0,1]],dtype=np.float64)
 
 def se3_to_state(se3: np.ndarray, gripper_angle: np.float64) -> np.ndarray:
     result = np.empty(10, dtype=np.float64)
@@ -188,13 +192,11 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
              ## move gripper to same position of arx
             robot_match_pose = np.eye(4)
             robot_match_pose[:3, 3] = np.array([0.15, 0.3, 0.2])  ## np.array([0.1, 0.3, 0.2]) 
-            left_se3_match_base = robot_match_pose @ np.linalg.inv(gripper_base_new) @ right0 @ left_state_tcp0
+            left_se3_match_base =  robot_match_pose @ np.linalg.inv(gripper_base_new) @ right0 @ left_state_tcp0
             right_se3_match_base = robot_match_pose @ np.linalg.inv(gripper_base_new) @ right0 @ right_state_tcp0
             
             left_state_match_base = se3_to_state(left_se3_match_base, left_gripper) 
             right_state_match_base = se3_to_state(right_se3_match_base, right_gripper)
-
-            
 
             ## Log gripper meshes and trajectories
             for arm, color_mesh, color_trail in ARMS:
@@ -212,9 +214,9 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
                         transformed_state = se3_to_state(tracker_transformed, tracker_state[9])
                         log_arrows(arm, transformed_state,arrow_name='tracker')
 
-            # Solve IK for both arms
-            left_pose = pose_9d_to_matrix(left_state[:9])   ## se3 
-            right_pose = pose_9d_to_matrix(right_state[:9]) 
+            ## Solve IK for both arms
+            left_pose = LEFT_BASE @ left_se3_match_base   ## se3 
+            right_pose = right_se3_match_base
 
             left_joints, right_joints = get_two_arm_iks(
                 robot_ik, gripper_base_new, left_pose, right_pose,
