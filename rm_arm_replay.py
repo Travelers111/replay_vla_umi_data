@@ -30,8 +30,8 @@ ARMS = [
 ]
 DEFAULT_URDF_PATH = "/home/jqh/code/rerun_code/umi/URDF_model/gripper_model/urdf/arx_umi.urdf"
 DEFAULT_ROBOT_URDF = "URDF_model/arx_description/urdf/R5a_raw.urdf"
-DEFAULT_RM65_URDF = "URDF_model/RM65/urdf/RM65-B/urdf/RM65-B_raw.urdf"
-DEFAULT_RM65_VIS_URDF = "URDF_model/RM65/urdf/RM65-B/urdf/RM65-B_with_gripper.urdf"
+DEFAULT_RM65_URDF = "URDF_model/RM65/urdf/RM65-6F/urdf/RM65-6F_raw.urdf"
+DEFAULT_RM65_VIS_URDF = "URDF_model/RM65/urdf/RM65-6F/urdf/RM65-6F_with_gripper.urdf"
 TCP_OFFSET = np.eye(4)
 TCP_OFFSET[:3, 3] = np.array([0, -0.055, 0.0101])  # Example TCP offset (5cm forward)
 TCP_OFFSET[:3, :3] = np.array([[0,1,0],[0,0,1],[1,0,0]])
@@ -140,6 +140,12 @@ def log_world_origin():
 
 
 def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
+    global RM65_RIGHT_BASE, INV_RM65_RIGHT_BASE
+    if args.rm65_base:
+        RM65_RIGHT_BASE = np.load(args.rm65_base)
+        INV_RM65_RIGHT_BASE = np.linalg.inv(RM65_RIGHT_BASE)
+        print(f"Loaded RM65 right base pose from {args.rm65_base}")
+
     if args.hdf5_file:
         hdf5_path_tcp_frame0 = args.hdf5_file
     else:
@@ -338,7 +344,7 @@ if __name__ == "__main__":
 
     DEFAULT_DATA_DIR = '/home/jqh/data/nas-extend/compressed_data/umi/new_init_pose_debug'\
     # DEFAULT_DATA_DIR = "/home/jqh/data/nas/compressed_data/umi/final/folding_skirt_sz_20260302_compressed"
-
+  
     parser = argparse.ArgumentParser(
         description="Visualize UMI robot trajectory with IK-driven arm rendering")
     rr.script_add_args(parser)
@@ -347,6 +353,7 @@ if __name__ == "__main__":
     parser.add_argument("--tracker-coordinate",action='store_true', default=True)
     parser.add_argument("--file-index", type=int, default=0,
                         help="Index of the HDF5 file in data-dir to load")
+    parser.add_argument("--rm65-base", type=str, default=None,
+                        help="Path to optimized SE(3) .npy file for RM65 right arm base pose")
 
-
-    main(args=parser.parse_args(), reset_ui=False)
+    main(args=parser.parse_args(), reset_ui=True)
