@@ -11,7 +11,7 @@ import rerun.blueprint as rrb
 from utils.utils import ImageOnlyDataLoader
 
 CAMERAS = ["cam_high", "cam_left_wrist", "cam_right_wrist"]
-DEFAULT_DATA_DIR = "/home/jqh/data/vrdata_for_test/ltt/joint_angles"
+DEFAULT_DATA_DIR = '/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260228_compressed' #"/home/jqh/data/vrdata_for_test/ltt/joint_angles"
 
 
 def create_blueprint():

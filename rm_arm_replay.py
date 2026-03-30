@@ -36,17 +36,21 @@ TCP_OFFSET = np.eye(4)
 TCP_OFFSET[:3, 3] = np.array([0, -0.055, 0.0101])  # Example TCP offset (5cm forward)
 TCP_OFFSET[:3, :3] = np.array([[0,1,0],[0,0,1],[1,0,0]])
 
-# RM65 arm base poses — edit only here to reposition
-_UPSIDE_DOWN_ROT = np.array([[1, 0, 0], [0, -1, 0], [0, 0, -1]])
+# RM65 arm base poses — define RIGHT, LEFT is mirrored about y = _MIRROR_Y
+_MIRROR_Y = 0.3
+
+def _mirror_se3_y(se3: np.ndarray, y_plane: float = _MIRROR_Y) -> np.ndarray:
+    """Mirror an SE3 pose about the plane y=y_plane."""
+    M = np.diag([1.0, -1.0, 1.0])
+    result = se3.copy()
+    result[:3, :3] = M @ se3[:3, :3] @ M
+    result[1, 3] = 2 * y_plane - se3[1, 3]
+    return result
 
 RM65_RIGHT_BASE = np.eye(4)
-RM65_RIGHT_BASE[:3, :3] = _UPSIDE_DOWN_ROT
-RM65_RIGHT_BASE[:3, 3] = [-0.00, 0., 0.75]
+RM65_RIGHT_BASE[:3, 3] = [0.00, 0.20, -0.08]
 
-RM65_LEFT_BASE = np.eye(4)
-RM65_LEFT_BASE[:3, :3] = _UPSIDE_DOWN_ROT
-RM65_LEFT_BASE[:3, 3] = [-0.00, 0.6, 0.75]
-
+RM65_LEFT_BASE = _mirror_se3_y(RM65_RIGHT_BASE)
 INV_RM65_RIGHT_BASE = np.linalg.inv(RM65_RIGHT_BASE)
 INV_RM65_LEFT_BASE = np.linalg.inv(RM65_LEFT_BASE)
 
@@ -140,11 +144,14 @@ def log_world_origin():
 
 
 def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
-    global RM65_RIGHT_BASE, INV_RM65_RIGHT_BASE
+    global RM65_RIGHT_BASE, INV_RM65_RIGHT_BASE, RM65_LEFT_BASE, INV_RM65_LEFT_BASE
     if args.rm65_base:
         RM65_RIGHT_BASE = np.load(args.rm65_base)
         INV_RM65_RIGHT_BASE = np.linalg.inv(RM65_RIGHT_BASE)
+        RM65_LEFT_BASE = _mirror_se3_y(RM65_RIGHT_BASE)
+        INV_RM65_LEFT_BASE = np.linalg.inv(RM65_LEFT_BASE)
         print(f"Loaded RM65 right base pose from {args.rm65_base}")
+        print(f"\nRM65_RIGHT_BASE:{RM65_RIGHT_BASE}")
 
     if args.hdf5_file:
         hdf5_path_tcp_frame0 = args.hdf5_file
@@ -216,6 +223,15 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
         prev_right_joints: Optional[np.ndarray] = None
         prev_rm65_left_joints: Optional[np.ndarray] = None
         prev_rm65_right_joints: Optional[np.ndarray] = None
+
+        # Load optimized q trajectories for IK initial guesses
+        opt_left_q: Optional[np.ndarray] = None
+        opt_right_q: Optional[np.ndarray] = None
+        if args.q_trajectory_dir:
+            q_dir = Path(args.q_trajectory_dir)
+            opt_left_q = np.load(q_dir / "left_q_trajectory.npy")
+            opt_right_q = np.load(q_dir / "right_q_trajectory.npy")
+            print(f"Loaded optimized q trajectories: left {opt_left_q.shape}, right {opt_right_q.shape}")
 
         for frame_idx in range(max_frames):
             rr.set_time("frame", sequence=frame_idx)
@@ -301,10 +317,16 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
             rm65_right_target = INV_RM65_RIGHT_BASE @ right_se3_match_base @ EE_OFFSET
             rm65_left_target = INV_RM65_LEFT_BASE @ left_se3_match_base   @ EE_OFFSET
 
+            # Use optimized q trajectory as rest pose if available, else fall back to previous
+            rm65_left_rest = (opt_left_q[frame_idx] if opt_left_q is not None and frame_idx < len(opt_left_q)
+                              else prev_rm65_left_joints)
+            rm65_right_rest = (opt_right_q[frame_idx] if opt_right_q is not None and frame_idx < len(opt_right_q)
+                               else prev_rm65_right_joints)
+
             rm65_left_joints_new, rm65_left_ok = rm65_ik.ik(
-                rm65_left_target, rest_pose=prev_rm65_left_joints)
+                rm65_left_target, rest_pose=rm65_left_rest)
             rm65_right_joints_new, rm65_right_ok = rm65_ik.ik(
-                rm65_right_target, rest_pose=prev_rm65_right_joints)
+                rm65_right_target, rest_pose=rm65_right_rest)
 
             if not rm65_left_ok:
                 rm65_left_joints_new = (prev_rm65_left_joints if prev_rm65_left_joints is not None
@@ -355,5 +377,7 @@ if __name__ == "__main__":
                         help="Index of the HDF5 file in data-dir to load")
     parser.add_argument("--rm65-base", type=str, default=None,
                         help="Path to optimized SE(3) .npy file for RM65 right arm base pose")
+    parser.add_argument("--q-trajectory-dir", type=str, default=None,
+                        help="Directory containing left_q_trajectory.npy and right_q_trajectory.npy for IK initial guesses")
 
     main(args=parser.parse_args(), reset_ui=True)

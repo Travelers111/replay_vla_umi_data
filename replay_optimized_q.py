@@ -33,9 +33,9 @@ def create_blueprint() -> rrb.Blueprint:
 def main():
     parser = argparse.ArgumentParser(description="Replay optimized q_trajectory on RM65 arm")
     rr.script_add_args(parser)
-    parser.add_argument("--base-se3", type=str, default= '/home/jqh/code/rerun_code/PoseOptimization/results/optimized_base_se3.npy',
+    parser.add_argument("--base-se3", type=str, default= '/home/jqh/code/rerun_code/PoseOptimization/results/20260326_212048/best/optimized_base_se3.npy',
                         help="Path to optimized_base_se3.npy (4x4 SE3 matrix)")
-    parser.add_argument("--q-trajectory", type=str, default='/home/jqh/code/rerun_code/PoseOptimization/results/q_trajectory.npy' ,
+    parser.add_argument("--q-trajectory", type=str, default='/home/jqh/code/rerun_code/PoseOptimization/results/20260326_212048/best/right_q_trajectory.npy' ,
                         help="Path to q_trajectory.npy (N x 6 joint angles)")
     args = parser.parse_args()
 

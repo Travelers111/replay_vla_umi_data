@@ -265,7 +265,7 @@ def main(args: argparse.Namespace, reset_ui: Optional[bool] = True):
 
 if __name__ == "__main__":
 
-    DEFAULT_DATA_DIR = '/home/jqh/data/nas-extend/compressed_data/umi/new_init_pose_debug'\
+    DEFAULT_DATA_DIR = '/home/jqh/data/nas-extend/compressed_data/umi/new_init_pose_debug'
     # DEFAULT_DATA_DIR = "/home/jqh/data/nas/compressed_data/umi/final/folding_skirt_sz_20260302_compressed"
 
     parser = argparse.ArgumentParser(
@@ -278,4 +278,4 @@ if __name__ == "__main__":
                         help="Index of the HDF5 file in data-dir to load")
 
 
-    main(args=parser.parse_args(), reset_ui=False)
+    main(args=parser.parse_args(), reset_ui=True)
