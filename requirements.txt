@@ -1,0 +1,4 @@
+numpy
+opencv-python
+h5py
+rerun-sdk

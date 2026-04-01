@@ -11,7 +11,7 @@ import rerun as rr
 import rerun.blueprint as rrb
 import tkinter as tk
 
-from utils.utils import UMIDataLoader, FtumiMotorDataLoader, URDFRobotLoader
+from utils.utils import UMIDataLoader, FtumiMotorDataLoader, URDFRobotLoader, detect_hdf5_format
 from utils.transform_3d import rotation_6d_to_matrix, matrix_to_quaternion, pose_9d_to_matrix
 
 DEFAULT_URDF_PATH = "/home/jqh/code/rerun_code/ftumi/URDF_model/urdf/ftumi_motor.urdf"
@@ -46,11 +46,6 @@ FTUMI_CONFIG = {
     'gripper_scale': 1.0 / 2000.0,  # cur_width mm -> half-width meters
     'color_channel': 'bgr',
 }
-
-# Back-compat aliases
-CAMERAS = UMI_CONFIG['cameras']
-ARMS = UMI_CONFIG['arms']
-TCP_OFFSET = _UMI_TCP_OFFSET
 
 
 def log_arrows(arm: str, state: np.ndarray, arrow_name: str, arrow_length: float = 0.05):
@@ -165,7 +160,6 @@ class UMITrackerVisualizer:
 
     def _open_loader(self, hdf5_path: str):
         """Return the appropriate data loader context manager for this config."""
-        from utils.utils import detect_hdf5_format
         fmt = detect_hdf5_format(hdf5_path)
         if fmt == 'ftumi_motor':
             return FtumiMotorDataLoader(hdf5_path)

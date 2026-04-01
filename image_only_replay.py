@@ -14,9 +14,6 @@ from utils.vis_rerun import UMI_CONFIG, FTUMI_CONFIG
 
 DEFAULT_DATA_DIR = '/home/jqh/code/rerun_code/ftumi/demo12'
 
-UMI_CAMERAS = ["cam_high", "cam_left_wrist", "cam_right_wrist"]
-FTUMI_CAMERAS = ["cam_high", "cam_fisheye", "cam_xense_left", "cam_xense_right"]
-
 
 def create_blueprint(cameras):
     return rrb.Blueprint(
@@ -36,12 +33,12 @@ def main(args: argparse.Namespace):
     fmt = detect_hdf5_format(hdf5_path)
     is_ftumi = (fmt == 'ftumi_motor')
     config = FTUMI_CONFIG if is_ftumi else UMI_CONFIG
-    cameras = FTUMI_CAMERAS if is_ftumi else UMI_CAMERAS
+    cameras = config['cameras']
     color_channel = config.get('color_channel', 'rgb')
 
-    rr.script_setup(args, "image_only_replay", default_blueprint=create_blueprint(cameras))
-    rr.send_blueprint(create_blueprint(cameras))
-
+    bp = create_blueprint(cameras)
+    rr.script_setup(args, "image_only_replay", default_blueprint=bp)
+    rr.send_blueprint(bp)
 
     # Use FtumiMotorDataLoader for timestamp-based interpolation, otherwise ImageOnlyDataLoader
     loader_ctx = FtumiMotorDataLoader(hdf5_path) if is_ftumi else ImageOnlyDataLoader(hdf5_path)
