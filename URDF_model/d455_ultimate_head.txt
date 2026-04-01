@@ -1,0 +1,7 @@
+ultimate_2_tcp = np.array([[1,0,0,11.5/1000,],
+			[0,-np.cos(np.pi/4), np.cos(np.pi/4), -10.2/1000],
+			[0,-np.cos(np.pi/4), -np.cos(np.pi/4.),-59.08/1000],
+			[0,0,0,1]])
+
+eg:
+tcp_pose = ultimate_pose @ ultimate_2_tcp

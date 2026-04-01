@@ -1,5 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<robot name="r5a" xmlns:xacro="http://www.ros.org/wiki/xacro">
-	<xacro:include filename="$(find arx_description)/urdf/R5a_macro.xacro"/>
-	<xacro:r5a prefix=""/>
-</robot>

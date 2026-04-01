@@ -5,22 +5,24 @@ import argparse
 import hashlib
 from pathlib import Path
 
+import cv2
 import rerun as rr
 import rerun.blueprint as rrb
 
-from utils.utils import ImageOnlyDataLoader
+from utils.utils import ImageOnlyDataLoader, FtumiMotorDataLoader, detect_hdf5_format
+from utils.vis_rerun import UMI_CONFIG, FTUMI_CONFIG
 
-CAMERAS = ["cam_high", "cam_left_wrist", "cam_right_wrist"]
-DEFAULT_DATA_DIR = '/home/jqh/data/nas/compressed_data/umi/folding_skirt_sz_20260228_compressed' #"/home/jqh/data/vrdata_for_test/ltt/joint_angles"
+DEFAULT_DATA_DIR = '/home/jqh/code/rerun_code/ftumi/demo12'
+
+UMI_CAMERAS = ["cam_high", "cam_left_wrist", "cam_right_wrist"]
+FTUMI_CAMERAS = ["cam_high", "cam_fisheye", "cam_xense_left", "cam_xense_right"]
 
 
-def create_blueprint():
+def create_blueprint(cameras):
     return rrb.Blueprint(
-        rrb.Horizontal(
-            rrb.Spatial2DView(name="cam_high", origin="cameras/cam_high"),
-            rrb.Spatial2DView(name="cam_left_wrist", origin="cameras/cam_left_wrist"),
-            rrb.Spatial2DView(name="cam_right_wrist", origin="cameras/cam_right_wrist"),
-        )
+        rrb.Horizontal(*[
+            rrb.Spatial2DView(name=cam, origin=f"cameras/{cam}") for cam in cameras
+        ])
     )
 
 
@@ -31,22 +33,35 @@ def main(args: argparse.Namespace):
         hdf5_files = sorted(Path(DEFAULT_DATA_DIR).glob("collection_*.hdf5"))
         hdf5_path = str(hdf5_files[args.file_index])
 
-    rr.script_setup(args, "image_only_replay", default_blueprint=create_blueprint())
+    fmt = detect_hdf5_format(hdf5_path)
+    is_ftumi = (fmt == 'ftumi_motor')
+    config = FTUMI_CONFIG if is_ftumi else UMI_CONFIG
+    cameras = FTUMI_CAMERAS if is_ftumi else UMI_CAMERAS
+    color_channel = config.get('color_channel', 'rgb')
 
-    with ImageOnlyDataLoader(hdf5_path) as loader:
+    rr.script_setup(args, "image_only_replay", default_blueprint=create_blueprint(cameras))
+    rr.send_blueprint(create_blueprint(cameras))
+
+
+    # Use FtumiMotorDataLoader for timestamp-based interpolation, otherwise ImageOnlyDataLoader
+    loader_ctx = FtumiMotorDataLoader(hdf5_path) if is_ftumi else ImageOnlyDataLoader(hdf5_path)
+
+    with loader_ctx as loader:
         num_frames = loader.get_num_frames()
         max_frames = min(args.max_frames or num_frames, num_frames)
         print(f"File: {hdf5_path}")
+        print(f"Format: {fmt}")
+        print(f"Color channel: {color_channel}")
         print(f"Frames: {num_frames}, processing: {max_frames}")
 
-        prev_hash = {cam: None for cam in CAMERAS}
-        repeated = {cam: 0 for cam in CAMERAS}
-        total = {cam: 0 for cam in CAMERAS}
+        prev_hash = {cam: None for cam in cameras}
+        repeated = {cam: 0 for cam in cameras}
+        total = {cam: 0 for cam in cameras}
 
         for frame_idx in range(max_frames):
             rr.set_time("frame", sequence=frame_idx)
 
-            for cam in CAMERAS:
+            for cam in cameras:
                 img = loader.get_image(frame_idx, cam)
                 if img is not None:
                     total[cam] += 1
@@ -54,16 +69,18 @@ def main(args: argparse.Namespace):
                     if h == prev_hash[cam]:
                         repeated[cam] += 1
                     prev_hash[cam] = h
+                    if color_channel == 'bgr':
+                        img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
                     rr.log(f"cameras/{cam}", rr.Image(img))
 
             if (frame_idx + 1) % 50 == 0:
                 print(f"  {frame_idx + 1}/{max_frames}")
 
     print("\n=== Same Image Detection ===")
-    print(f"{'Camera':<16}| {'Total':>5} | {'Repeated':>8} | {'Unique':>6}")
-    for cam in CAMERAS:
+    print(f"{'Camera':<20}| {'Total':>5} | {'Repeated':>8} | {'Unique':>6}")
+    for cam in cameras:
         unique = total[cam] - repeated[cam]
-        print(f"{cam:<16}| {total[cam]:>5} | {repeated[cam]:>8} | {unique:>6}")
+        print(f"{cam:<20}| {total[cam]:>5} | {repeated[cam]:>8} | {unique:>6}")
 
     rr.script_teardown(args)
 

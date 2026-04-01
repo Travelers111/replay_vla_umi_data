@@ -5,25 +5,66 @@ import threading
 from pathlib import Path
 from typing import Optional
 
+import cv2
 import numpy as np
 import rerun as rr
 import rerun.blueprint as rrb
 import tkinter as tk
 
-from utils.utils import UMIDataLoader, URDFRobotLoader
+from utils.utils import UMIDataLoader, FtumiMotorDataLoader, URDFRobotLoader
 from utils.transform_3d import rotation_6d_to_matrix, matrix_to_quaternion, pose_9d_to_matrix
-from tcp_frame0_replay import log_arrows
 
-TCP_OFFSET = np.eye(4)
-TCP_OFFSET[:3, 3] = np.array([0, -0.055, 0.0101])
-TCP_OFFSET[:3, :3] = np.array([[0, 1, 0], [0, 0, 1], [1, 0, 0]])
+DEFAULT_URDF_PATH = "/home/jqh/code/rerun_code/ftumi/URDF_model/urdf/ftumi_motor.urdf"
 
-CAMERAS = ["cam_high", "cam_left_wrist", "cam_right_wrist"]
-ARMS = [
-    ("left",  [200, 200, 255, 255], [0, 0, 255]),
-    ("right", [255, 200, 200, 255], [255, 0, 0]),
-]
-DEFAULT_URDF_PATH = "/home/jqh/code/rerun_code/umi/URDF_model/gripper_model/urdf/arx_umi.urdf"
+# --- Format-specific configurations ---
+
+_UMI_TCP_OFFSET = np.eye(4)
+_UMI_TCP_OFFSET[:3, 3] = np.array([0, -0.055, 0.0101])
+_UMI_TCP_OFFSET[:3, :3] = np.array([[0, 1, 0], [0, 0, 1], [1, 0, 0]])
+
+_FTUMI_TCP_OFFSET = np.eye(4)
+_FTUMI_TCP_OFFSET[:3, 3] = np.array([0, -0.060, 0.0953])
+_FTUMI_TCP_OFFSET[:3, :3] = np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]]).T
+
+UMI_CONFIG = {
+    'cameras': ["cam_high", "cam_left_wrist", "cam_right_wrist"],
+    'arms': [
+        ("left",  [200, 200, 255, 255], [0, 0, 255]),
+        ("right", [255, 200, 200, 255], [255, 0, 0]),
+    ],
+    'tcp_offset': _UMI_TCP_OFFSET,
+    'gripper_scale': 0.044 / 82.0,
+    'color_channel': 'rgb',
+}
+
+FTUMI_CONFIG = {
+    'cameras': ["cam_high", "cam_fisheye", "cam_xense_left", "cam_xense_right"],
+    'arms': [
+        ("right", [255, 200, 200, 255], [255, 0, 0]),
+    ],
+    'tcp_offset': _FTUMI_TCP_OFFSET,
+    'gripper_scale': 1.0 / 2000.0,  # cur_width mm -> half-width meters
+    'color_channel': 'bgr',
+}
+
+# Back-compat aliases
+CAMERAS = UMI_CONFIG['cameras']
+ARMS = UMI_CONFIG['arms']
+TCP_OFFSET = _UMI_TCP_OFFSET
+
+
+def log_arrows(arm: str, state: np.ndarray, arrow_name: str, arrow_length: float = 0.05):
+    """Log RGB coordinate arrows at the given 10D state pose."""
+    pos = state[:3]
+    rot_matrix = rotation_6d_to_matrix(state[3:9])
+    x_vec = rot_matrix @ np.array([arrow_length, 0, 0])
+    y_vec = rot_matrix @ np.array([0, arrow_length, 0])
+    z_vec = rot_matrix @ np.array([0, 0, arrow_length])
+    rr.log(f"world/{arm}_{arrow_name}/arrows", rr.Arrows3D(
+        origins=[pos, pos, pos],
+        vectors=[x_vec, y_vec, z_vec],
+        colors=[[255, 0, 0], [0, 255, 0], [0, 0, 255]],
+    ))
 
 
 def get_hdf5_files(data_dir: str) -> list:
@@ -34,16 +75,24 @@ def get_hdf5_files(data_dir: str) -> list:
 class UMITrackerVisualizer:
     """Wraps all frame-logging logic for UMI tracker visualization."""
 
-    def __init__(self, urdf_loader: URDFRobotLoader, args: argparse.Namespace):
+    def __init__(self, urdf_loader: URDFRobotLoader, args: argparse.Namespace,
+                 config: Optional[dict] = None):
         self.urdf_loader = urdf_loader
         self.args = args
+        cfg = config or UMI_CONFIG
+        self.cameras = cfg['cameras']
+        self.arms = cfg['arms']
+        self.tcp_offset = cfg['tcp_offset']
+        self.gripper_scale = cfg['gripper_scale']
+        self.color_channel = cfg.get('color_channel', 'rgb')
 
     def create_blueprint(self) -> rrb.Blueprint:
         return rrb.Blueprint(
             rrb.Vertical(
                 rrb.Spatial3DView(name="Robot Workspace", origin="/world"),
                 rrb.Horizontal(*[
-                    rrb.Spatial2DView(name=cam, origin=f"/cameras/{cam}") for cam in CAMERAS
+                    rrb.Spatial2DView(name=cam, origin=f"/cameras/{cam}")
+                    for cam in self.cameras
                 ]),
                 row_shares=[3, 2],
             ),
@@ -52,7 +101,7 @@ class UMITrackerVisualizer:
 
     def apply_tcp_offset_on_state(self, state: np.ndarray) -> np.ndarray:
         state_se3 = pose_9d_to_matrix(state[:9])
-        state_se3_tcp = state_se3 @ TCP_OFFSET
+        state_se3_tcp = state_se3 @ self.tcp_offset
         rot = state_se3_tcp[:3, :3]
         trans = state_se3_tcp[:3, 3]
         result = np.empty(10, dtype=np.float64)
@@ -64,7 +113,7 @@ class UMITrackerVisualizer:
 
     def log_static_grippers(self):
         """Load URDF meshes once for each arm with distinct colors."""
-        for arm, color_mesh, _ in ARMS:
+        for arm, color_mesh, _ in self.arms:
             self.urdf_loader.log_static_meshes(f"world/{arm}_arm/gripper",
                                                albedo_factor=color_mesh)
 
@@ -72,7 +121,7 @@ class UMITrackerVisualizer:
                 state: np.ndarray, trajectory: list):
         pos = state[:3]
         rot_matrix = rotation_6d_to_matrix(state[3:9])
-        gripper_angle = state[9] * 0.044 / 82.0
+        gripper_angle = state[9] * self.gripper_scale
 
         # Compose tracking pose with base_transform
         tracking_se3 = np.eye(4)
@@ -87,17 +136,19 @@ class UMITrackerVisualizer:
 
         self.urdf_loader.log_joint_transforms(
             f"world/{arm}_arm/gripper",
-            {"arx_umi_left_joint": gripper_angle})
+            {"ftumi_motor_joint1": gripper_angle})
 
         trajectory.append(pos.copy())
         if len(trajectory) > 1:
             rr.log(f"world/{arm}_arm/trajectory",
                    rr.Points3D(np.array(trajectory), colors=color_trail))
 
-    def log_cameras(self, loader: UMIDataLoader, frame_idx: int):
-        for cam in CAMERAS:
+    def log_cameras(self, loader, frame_idx: int):
+        for cam in self.cameras:
             img = loader.get_image(frame_idx, cam)
             if img is not None:
+                if self.color_channel == 'bgr':
+                    img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
                 rr.log(f"cameras/{cam}", rr.Image(img))
 
     def log_world_origin(self):
@@ -112,13 +163,21 @@ class UMITrackerVisualizer:
         rr.log("world", rr.Clear(recursive=True))
         rr.log("cameras", rr.Clear(recursive=True))
 
+    def _open_loader(self, hdf5_path: str):
+        """Return the appropriate data loader context manager for this config."""
+        from utils.utils import detect_hdf5_format
+        fmt = detect_hdf5_format(hdf5_path)
+        if fmt == 'ftumi_motor':
+            return FtumiMotorDataLoader(hdf5_path)
+        return UMIDataLoader(hdf5_path)
+
     def log_all_frames(self, hdf5_path: str, stop_event: threading.Event,
                        status_callback):
         self.clear_rerun_world()
         self.log_static_grippers()
-        trajectories = {arm: [] for arm, *_ in ARMS}
+        trajectories = {arm: [] for arm, *_ in self.arms}
 
-        with UMIDataLoader(hdf5_path) as loader:
+        with self._open_loader(hdf5_path) as loader:
             num_frames = loader.get_num_frames()
             max_frames = min(self.args.max_frames or num_frames, num_frames)
             status_callback(f"Loading {Path(hdf5_path).name} ({max_frames} frames)…")
@@ -132,12 +191,14 @@ class UMITrackerVisualizer:
                 if frame_idx == 0:
                     self.log_world_origin()
 
-                for arm, color_mesh, color_trail in ARMS:
+                for arm, color_mesh, color_trail in self.arms:
                     state = loader.get_state(frame_idx, arm)
+                    if state is None:
+                        continue
                     log_arrows(arm, state, arrow_name='tracker', arrow_length=0.02)
-                    state = self.apply_tcp_offset_on_state(state)
-                    log_arrows(arm, state, arrow_name='tcp')
-                    self.log_arm(arm, color_mesh, color_trail, state, trajectories[arm])
+                    state_tcp = self.apply_tcp_offset_on_state(state)
+                    log_arrows(arm, state_tcp, arrow_name='tcp')
+                    self.log_arm(arm, color_mesh, color_trail, state_tcp, trajectories[arm])
 
                 self.log_cameras(loader, frame_idx)
 
@@ -168,6 +229,10 @@ class FileSelectorApp:
         tk.Label(root, textvariable=self._current_file_var, anchor=tk.W,
                  font=("TkDefaultFont", 13, "bold"), fg="#1a5276").pack(
             fill=tk.X, padx=10, pady=(8, 2))
+
+        color_ch = visualizer.color_channel.upper()
+        tk.Label(root, text=f"Color channel: {color_ch}", anchor=tk.W,
+                 font=font, fg="#666").pack(fill=tk.X, padx=10, pady=(0, 2))
 
         frame = tk.Frame(root)
         frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=4)

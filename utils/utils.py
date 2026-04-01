@@ -17,6 +17,123 @@ import rerun as rr
 
 from utils.transform_3d import compute_vertex_normals
 
+
+def detect_hdf5_format(hdf5_path: str) -> str:
+    """Detect the data format of an HDF5 file.
+
+    Returns 'ftumi_motor', 'umi', or 'umi_qpos'.
+    """
+    with h5py.File(hdf5_path, 'r') as f:
+        if 'state/tracker/right_rot6d' in f:
+            return 'ftumi_motor'
+        elif 'state/6d_rot/left' in f:
+            return 'umi'
+        elif 'observations/qpos' in f:
+            return 'umi_qpos'
+    raise ValueError(f"Unknown HDF5 format: {hdf5_path}")
+
+
+class FtumiMotorDataLoader:
+    """Load HDF5 data in ftumi_motor format with per-sensor timestamps.
+
+    Sensors record at independent rates. This loader uses cam_high
+    timestamps as the primary timeline and finds the nearest sample
+    from each other sensor for every cam_high frame.
+    """
+
+    CAMERAS = ["cam_high", "cam_fisheye", "cam_xense_left", "cam_xense_right"]
+
+    def __init__(self, hdf5_path: str):
+        self.hdf5_path = Path(hdf5_path)
+        self.file = None
+        self.num_frames = None
+        self._cam_ts = None
+        self._nearest = {}  # sensor_key -> array of nearest indices
+
+    def __enter__(self):
+        self.file = h5py.File(self.hdf5_path, 'r')
+        self._cam_ts = self.file['observations/timestamps/cam_high'][:]
+        self.num_frames = len(self._cam_ts)
+        self._build_nearest_indices()
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        if self.file:
+            self.file.close()
+
+    @staticmethod
+    def _find_nearest(target_ts: np.ndarray, source_ts: np.ndarray) -> np.ndarray:
+        """For each target timestamp, find the index of the nearest value in source_ts."""
+        idx = np.searchsorted(source_ts, target_ts)
+        idx = np.clip(idx, 0, len(source_ts) - 1)
+        prev = np.clip(idx - 1, 0, len(source_ts) - 1)
+        use_prev = np.abs(source_ts[prev] - target_ts) <= np.abs(source_ts[idx] - target_ts)
+        return np.where(use_prev, prev, idx)
+
+    def _build_nearest_indices(self):
+        ts_grp = self.file['observations/timestamps']
+        for key in ts_grp:
+            if key == 'cam_high':
+                continue
+            self._nearest[key] = self._find_nearest(self._cam_ts, ts_grp[key][:])
+
+    def get_num_frames(self) -> int:
+        if self.file is None:
+            raise RuntimeError("HDF5 file not open. Use 'with' statement.")
+        return self.num_frames
+
+    def get_state(self, frame_idx: int, arm: str) -> Optional[np.ndarray]:
+        """Return 10D state [x, y, z, rot6d(6), gripper_width_mm] or None.
+
+        arm='right': right tracker (gripper) with gripper cur_width.
+        arm='head':  head tracker (camera mount), gripper=0.
+        Any other arm returns None.
+        """
+        if self.file is None:
+            raise RuntimeError("HDF5 file not open. Use 'with' statement.")
+
+        if arm == 'right':
+            ts_key, data_key = 'tracker_right', 'state/tracker/right_rot6d'
+        elif arm == 'head':
+            ts_key, data_key = 'tracker_head', 'state/tracker/head_rot6d'
+        else:
+            return None
+
+        if ts_key not in self._nearest:
+            return None
+
+        tracker_idx = int(self._nearest[ts_key][frame_idx])
+        rot6d = np.array(self.file[data_key][tracker_idx], dtype=np.float64)
+
+        gripper_val = 0.0
+        if arm == 'right' and 'gripper' in self._nearest:
+            gripper_idx = int(self._nearest['gripper'][frame_idx])
+            gripper_val = float(self.file['state/gripper/cur_width'][gripper_idx])
+
+        state = np.empty(10, dtype=np.float64)
+        state[:9] = rot6d
+        state[9] = gripper_val
+        return state
+
+    def get_image(self, frame_idx: int, camera: str) -> Optional[np.ndarray]:
+        """Return RGB image or None."""
+        if self.file is None:
+            raise RuntimeError("HDF5 file not open. Use 'with' statement.")
+        try:
+            key = f'observations/images/{camera}'
+            if key not in self.file:
+                return None
+            if camera == 'cam_high':
+                return np.array(self.file[key][frame_idx])
+            ts_key = camera
+            if ts_key in self._nearest:
+                idx = int(self._nearest[ts_key][frame_idx])
+                return np.array(self.file[key][idx])
+            return np.array(self.file[key][frame_idx])
+        except Exception:
+            return None
+
+
 class UMIDataLoader:
     """Load and parse HDF5 data from UMI robot collections."""
 
@@ -181,6 +298,7 @@ class ImageOnlyDataLoader:
     _FRAME_COUNT_KEYS = [
         "state/6d_rot/left",
         "observations/qpos",
+        "observations/timestamps/cam_high",
     ]
 
     def __init__(self, hdf5_path: str):
@@ -228,6 +346,9 @@ class ImageOnlyDataLoader:
             if key not in self.file:
                 return None
             raw_row = self.file[key][frame_idx]
+            # Raw uncompressed image (H, W, 3) — already RGB uint8
+            if raw_row.ndim == 3:
+                return np.array(raw_row)
             # Handle compress_len padding (qpos-format files)
             if self._compress_len is not None:
                 try:
