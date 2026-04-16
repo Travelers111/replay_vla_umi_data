@@ -24,7 +24,7 @@ from utils.vis_rerun import (
 # UMI_CONFIG    — dual-arm UMI format (legacy)
 # ============================================================
 
-DEFAULT_DATA_DIR = "/home/jqh/code/rerun_code/ftumi/demo12"
+DEFAULT_DATA_DIR ="/media/wenhai/eai-16/wiping_tape_0416_a/demo0"
 
 
 def _config_for_path(hdf5_path: str) -> dict:
@@ -43,6 +43,9 @@ def main():
                         help="Directory containing collection_*.hdf5 files")
     parser.add_argument("--file-index", type=int, default=0,
                         help="Index of the HDF5 file in data-dir to load")
+    parser.add_argument("--wrench-type", type=str, default="calib",
+                        choices=["raw", "calib"],
+                        help="Wrench type: 'raw' (default) or 'calib' (gravity-compensated)")
     args = parser.parse_args()
 
     # Detect format from the first file to configure the visualizer

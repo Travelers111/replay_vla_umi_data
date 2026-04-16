@@ -1,2 +1,6 @@
 *hdf5 
 *.pyc
+Docs/*
+.vscode 
+.claude
+__pycache__

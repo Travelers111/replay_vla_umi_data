@@ -35,8 +35,9 @@ class FtumiMotorDataLoader:
     from each other sensor for every cam_high frame.
     """
 
-    def __init__(self, hdf5_path: str):
+    def __init__(self, hdf5_path: str, wrench_type: str = 'raw'):
         self.hdf5_path = Path(hdf5_path)
+        self.wrench_type = wrench_type
         self.file = None
         self.num_frames = None
         self._cam_ts = None
@@ -47,6 +48,11 @@ class FtumiMotorDataLoader:
         self._cam_ts = self.file['observations/timestamps/cam_high'][:]
         self.num_frames = len(self._cam_ts)
         self._build_nearest_indices()
+        if self.wrench_type == 'calib' and 'calib/wrench' in self.file:
+            self._calib_m = float(self.file['calib/wrench/m'][()])
+            self._calib_c = self.file['calib/wrench/c'][:]
+            self._calib_f0 = self.file['calib/wrench/f0'][:]
+            self._calib_t0 = self.file['calib/wrench/t0'][:]
         return self
 
     def __exit__(self, exc_type, exc_val, exc_tb):
@@ -106,6 +112,29 @@ class FtumiMotorDataLoader:
         state[:9] = rot6d
         state[9] = gripper_val
         return state
+
+    def get_wrench(self, frame_idx: int, sensor_rotation: Optional[np.ndarray] = None) -> Optional[np.ndarray]:
+        """Return 6D wrench [fx, fy, fz, tx, ty, tz] or None if unavailable.
+
+        When wrench_type='calib' and sensor_rotation is provided, applies gravity
+        compensation using calibration parameters from calib/wrench/.
+        """
+        if self.file is None:
+            raise RuntimeError("HDF5 file not open. Use 'with' statement.")
+        if 'wrench' not in self._nearest or 'state/wrench/raw' not in self.file:
+            return None
+        wrench_idx = int(self._nearest['wrench'][frame_idx])
+        wrench = np.array(self.file['state/wrench/raw'][wrench_idx], dtype=np.float64)
+
+        if self.wrench_type == 'calib' and sensor_rotation is not None and hasattr(self, '_calib_m'):
+            g_world = np.array([[0.0], [0.0], [-9.8]])
+            gravity = (sensor_rotation.T @ g_world).flatten() * self._calib_m
+            f_tare = self._calib_f0 + gravity
+            t_tare = self._calib_t0 + np.cross(self._calib_c, gravity)
+            wrench = (wrench*10 - np.concatenate([f_tare, t_tare]))*0.1
+            # import pdb 
+            # pdb.set_trace()
+        return wrench
 
     def get_image(self, frame_idx: int, camera: str) -> Optional[np.ndarray]:
         """Return RGB image or None."""

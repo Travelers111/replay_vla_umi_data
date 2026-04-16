@@ -14,7 +14,7 @@ import tkinter as tk
 from utils.utils import UMIDataLoader, FtumiMotorDataLoader, URDFRobotLoader, detect_hdf5_format
 from utils.transform_3d import rotation_6d_to_matrix, matrix_to_quaternion, pose_9d_to_matrix
 
-DEFAULT_URDF_PATH = "/home/jqh/code/rerun_code/ftumi/URDF_model/urdf/ftumi_motor.urdf"
+DEFAULT_URDF_PATH = "/home/wenhai/my_code/rerun_ftumi/URDF_model/urdf/ftumi_motor.urdf"
 
 # --- Format-specific configurations ---
 
@@ -74,6 +74,7 @@ class UMITrackerVisualizer:
                  config: Optional[dict] = None):
         self.urdf_loader = urdf_loader
         self.args = args
+        self.wrench_type = getattr(args, 'wrench_type', 'raw')
         cfg = config or UMI_CONFIG
         self.cameras = cfg['cameras']
         self.arms = cfg['arms']
@@ -146,6 +147,33 @@ class UMITrackerVisualizer:
                     img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
                 rr.log(f"cameras/{cam}", rr.Image(img))
 
+    def log_wrench(self, arm: str, state: np.ndarray, wrench: np.ndarray,
+                    force_scale: float = 1.0, torque_scale: float = 1.0):
+        """Log force and torque as arrows at the TCP pose.
+
+        wrench: [fx, fy, fz, tx, ty, tz] in sensor frame.
+        Arrows are transformed to world frame using the TCP rotation.
+        """
+        pos = state[:3]
+        rot = rotation_6d_to_matrix(state[3:9])
+
+        force_local = wrench[:3]
+        torque_local = wrench[3:]
+
+        force_world = rot @ (force_local * force_scale)
+        torque_world = rot @ (torque_local * torque_scale)
+
+        rr.log(f"world/{arm}_tcp/force", rr.Arrows3D(
+            origins=[pos],
+            vectors=[force_world],
+            colors=[[255, 165, 0]],  # orange
+        ))
+        rr.log(f"world/{arm}_tcp/torque", rr.Arrows3D(
+            origins=[pos],
+            vectors=[torque_world],
+            colors=[[0, 200, 200]],  # cyan
+        ))
+
     def log_world_origin(self):
         rr.log("world/origin", rr.Arrows3D(
             origins=[[0, 0, 0]] * 3,
@@ -162,7 +190,7 @@ class UMITrackerVisualizer:
         """Return the appropriate data loader context manager for this config."""
         fmt = detect_hdf5_format(hdf5_path)
         if fmt == 'ftumi_motor':
-            return FtumiMotorDataLoader(hdf5_path)
+            return FtumiMotorDataLoader(hdf5_path, wrench_type=self.wrench_type)
         return UMIDataLoader(hdf5_path)
 
     def log_all_frames(self, hdf5_path: str, stop_event: threading.Event,
@@ -193,6 +221,12 @@ class UMITrackerVisualizer:
                     state_tcp = self.apply_tcp_offset_on_state(state)
                     log_arrows(arm, state_tcp, arrow_name='tcp')
                     self.log_arm(arm, color_mesh, color_trail, state_tcp, trajectories[arm])
+
+                    if hasattr(loader, 'get_wrench'):
+                        sensor_rot = rotation_6d_to_matrix(state[3:9])
+                        wrench = loader.get_wrench(frame_idx, sensor_rotation=sensor_rot)
+                        if wrench is not None:
+                            self.log_wrench(arm, state, wrench)
 
                 self.log_cameras(loader, frame_idx)
 
