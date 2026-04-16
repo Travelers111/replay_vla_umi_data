@@ -1,6 +1,15 @@
-*hdf5 
+# Python
 *.pyc
-Docs/*
-.vscode 
-.claude
-__pycache__
+__pycache__/
+
+# Data
+*.hdf5
+data/
+
+# IDE / Editor
+.vscode/
+
+# Claude
+.claude/
+
+# 
