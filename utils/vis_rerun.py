@@ -14,7 +14,7 @@ import tkinter as tk
 from utils.utils import UMIDataLoader, FtumiMotorDataLoader, URDFRobotLoader, detect_hdf5_format
 from utils.transform_3d import rotation_6d_to_matrix, matrix_to_quaternion, pose_9d_to_matrix
 
-DEFAULT_URDF_PATH = "/home/wenhai/my_code/rerun_ftumi/URDF_model/urdf/ftumi_motor.urdf"
+DEFAULT_URDF_PATH = "./URDF_model/urdf/ftumi_motor.urdf"
 
 # --- Format-specific configurations ---
 

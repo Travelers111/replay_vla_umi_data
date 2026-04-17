@@ -24,7 +24,7 @@ from utils.vis_rerun import (
 # UMI_CONFIG    — dual-arm UMI format (legacy)
 # ============================================================
 
-DEFAULT_DATA_DIR ="/media/wenhai/eai-16/wiping_tape_0416_a/demo0"
+DEFAULT_DATA_DIR ="./data/wiping_tape"
 
 
 def _config_for_path(hdf5_path: str) -> dict:
