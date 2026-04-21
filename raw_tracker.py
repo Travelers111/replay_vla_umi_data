@@ -22,7 +22,7 @@ from utils.vis_rerun import (
 from utils.utils import detect_hdf5_format
 from utils.transform_3d import pose_9d_to_matrix
 
-DEFAULT_DATA_DIR = "./data/wiping_tape"
+DEFAULT_DATA_DIR = "/media/jqh/Extreme/JQH/wiping_tape_debug"
 
 
 def apply_tcp_offset(state9: np.ndarray, tcp_offset: np.ndarray) -> np.ndarray:
@@ -81,7 +81,6 @@ def log_raw(hdf5_path: str, arm: str, config: dict, max_samples: int = None,
             colors=[[255, 0, 0], [0, 255, 0], [0, 0, 255]],
         ), static=True)
 
-        trajectory_tracker = []
         trajectory_tcp = []
 
         for i in range(n):
@@ -90,12 +89,6 @@ def log_raw(hdf5_path: str, arm: str, config: dict, max_samples: int = None,
                 rr.set_time("time", duration=float(ts[i] - t0))
 
             state9 = np.array(rot6d[i], dtype=np.float64)
-            # log_arrows expects a 10D state; gripper channel is unused here.
-            state10 = np.empty(10, dtype=np.float64)
-            state10[:9] = state9
-            state10[9] = 0.0
-
-            log_arrows(arm, state10, arrow_name='tracker', arrow_length=0.02)
 
             tcp9 = apply_tcp_offset(state9, tcp_offset)
             tcp10 = np.empty(10, dtype=np.float64)
@@ -103,13 +96,9 @@ def log_raw(hdf5_path: str, arm: str, config: dict, max_samples: int = None,
             tcp10[9] = 0.0
             log_arrows(arm, tcp10, arrow_name='tcp', arrow_length=0.04)
 
-            trajectory_tracker.append(state9[:3].copy())
             trajectory_tcp.append(tcp9[:3].copy())
 
-            if len(trajectory_tracker) > 1:
-                rr.log(f"world/{arm}_arm/tracker_trajectory",
-                       rr.Points3D(np.array(trajectory_tracker),
-                                   colors=[180, 180, 180]))
+            if len(trajectory_tcp) > 1:
                 rr.log(f"world/{arm}_arm/tcp_trajectory",
                        rr.Points3D(np.array(trajectory_tcp),
                                    colors=list(trail_color)))

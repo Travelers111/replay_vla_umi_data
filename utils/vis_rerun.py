@@ -149,10 +149,10 @@ class UMITrackerVisualizer:
 
     def log_wrench(self, arm: str, state: np.ndarray, wrench: np.ndarray,
                     force_scale: float = 1.0, torque_scale: float = 1.0):
-        """Log force and torque as arrows at the TCP pose.
+        """Log force and torque as arrows at the tracker pose.
 
         wrench: [fx, fy, fz, tx, ty, tz] in sensor frame.
-        Arrows are transformed to world frame using the TCP rotation.
+        Arrows are transformed to world frame using the tracker rotation.
         """
         pos = state[:3]
         rot = rotation_6d_to_matrix(state[3:9])
@@ -173,6 +173,11 @@ class UMITrackerVisualizer:
             vectors=[torque_world],
             colors=[[0, 200, 200]],  # cyan
         ))
+
+    def clear_wrench(self, arm: str):
+        """Clear wrench arrows for the current frame so stale samples do not persist."""
+        rr.log(f"world/{arm}_tcp/force", rr.Clear(recursive=False))
+        rr.log(f"world/{arm}_tcp/torque", rr.Clear(recursive=False))
 
     def log_world_origin(self):
         rr.log("world/origin", rr.Arrows3D(
@@ -216,6 +221,7 @@ class UMITrackerVisualizer:
                 for arm, color_mesh, color_trail in self.arms:
                     state = loader.get_state(frame_idx, arm)
                     if state is None:
+                        self.clear_wrench(arm)
                         continue
                     log_arrows(arm, state, arrow_name='tracker', arrow_length=0.02)
                     state_tcp = self.apply_tcp_offset_on_state(state)
@@ -226,7 +232,9 @@ class UMITrackerVisualizer:
                         sensor_rot = rotation_6d_to_matrix(state[3:9])
                         wrench = loader.get_wrench(frame_idx, sensor_rotation=sensor_rot)
                         if wrench is not None:
-                            self.log_wrench(arm, state, wrench)
+                            self.log_wrench(arm, state_tcp, wrench)
+                        else:
+                            self.clear_wrench(arm)
 
                 self.log_cameras(loader, frame_idx)
 
