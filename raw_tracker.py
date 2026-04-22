@@ -21,6 +21,7 @@ from utils.vis_rerun import (
 )
 from utils.utils import detect_hdf5_format
 from utils.transform_3d import pose_9d_to_matrix
+from utils.timestamps import detect_timestamp_gaps, stitch_fragments
 
 DEFAULT_DATA_DIR = "/media/jqh/Extreme/JQH/wiping_tape_debug"
 
@@ -58,22 +59,53 @@ def resolve_tracker_datasets(f: h5py.File, arm: str):
     raise KeyError(f"No tracker dataset found for arm='{arm}' in {f.filename}")
 
 
+RAW_TRAIL_COLOR = (255, 60, 60)
+STITCHED_TRAIL_COLOR = (0, 200, 60)
+
+
 def log_raw(hdf5_path: str, arm: str, config: dict, max_samples: int = None,
-            trail_color=(255, 0, 0)):
+            gap_factor: float = 1.5, stitch: bool = True):
     tcp_offset = config['tcp_offset']
 
     with h5py.File(hdf5_path, 'r') as f:
         rot6d_ds, ts = resolve_tracker_datasets(f, arm)
-        rot6d = rot6d_ds[:]
+        rot6d = np.asarray(rot6d_ds[:], dtype=np.float64)
         n = rot6d.shape[0]
         if max_samples is not None:
             n = min(n, max_samples)
+        rot6d = rot6d[:n]
 
-        print(f"Tracker samples: {rot6d.shape[0]}  playing: {n}  "
+        print(f"Tracker samples: {rot6d_ds.shape[0]}  playing: {n}  "
               f"timestamps: {'yes' if ts is not None else 'no (sequence only)'}")
 
+        dt = None
+        scale_to_ms = 1.0
+        gap_indices = np.empty(0, dtype=np.int64)
+        nominal_period = 0.0
+        t0 = 0.0
         if ts is not None:
+            ts = np.asarray(ts, dtype=np.float64)[:n]
             t0 = float(ts[0])
+            dt, gap_indices, nominal_period = detect_timestamp_gaps(
+                ts, gap_factor=gap_factor)
+            # Auto-detect timestamp unit. rr.set_time(duration=...) expects
+            # seconds, so a sub-second nominal period means the data is in
+            # seconds; otherwise ms.
+            scale_to_ms = 1000.0 if nominal_period < 1.0 else 1.0
+            nominal_ms = nominal_period * scale_to_ms
+            print(f"Timestamp gaps: {len(gap_indices)}  nominal period: "
+                  f"{nominal_ms:.3f} ms  threshold: "
+                  f"{nominal_ms * gap_factor:.3f} ms")
+
+        if stitch and ts is not None and gap_indices.size > 0:
+            stitched_ts, stitched_poses, is_synth = stitch_fragments(
+                ts, rot6d, gap_indices, nominal_period)
+            print(f"Fragments: {len(gap_indices) + 1}  "
+                  f"synthetic samples inserted: {int(is_synth.sum())}")
+        else:
+            stitched_ts = ts if ts is not None else None
+            stitched_poses = rot6d
+            is_synth = np.zeros(n, dtype=bool)
 
         rr.log("world/origin", rr.Arrows3D(
             origins=[[0, 0, 0]] * 3,
@@ -81,32 +113,51 @@ def log_raw(hdf5_path: str, arm: str, config: dict, max_samples: int = None,
             colors=[[255, 0, 0], [0, 255, 0], [0, 0, 255]],
         ), static=True)
 
-        trajectory_tcp = []
+        trajectory_raw = []
+        trajectory_stitched = []
+        real_index = -1  # counts real samples consumed, for dt_ms indexing
 
-        for i in range(n):
-            rr.set_time("sample", sequence=i)
-            if ts is not None:
-                rr.set_time("time", duration=float(ts[i] - t0))
+        M = stitched_poses.shape[0]
+        for k in range(M):
+            rr.set_time("sample", sequence=k)
+            if stitched_ts is not None:
+                rr.set_time("time", duration=float(stitched_ts[k] - t0))
 
-            state9 = np.array(rot6d[i], dtype=np.float64)
-
+            state9 = stitched_poses[k]
             tcp9 = apply_tcp_offset(state9, tcp_offset)
-            tcp10 = np.empty(10, dtype=np.float64)
-            tcp10[:9] = tcp9
-            tcp10[9] = 0.0
-            log_arrows(arm, tcp10, arrow_name='tcp', arrow_length=0.04)
+            pos = tcp9[:3].copy()
+            trajectory_stitched.append(pos)
 
-            trajectory_tcp.append(tcp9[:3].copy())
+            if len(trajectory_stitched) > 1:
+                rr.log(f"world/{arm}_arm/tcp_trajectory_stitched",
+                       rr.Points3D(np.array(trajectory_stitched),
+                                   colors=list(STITCHED_TRAIL_COLOR)))
 
-            if len(trajectory_tcp) > 1:
-                rr.log(f"world/{arm}_arm/tcp_trajectory",
-                       rr.Points3D(np.array(trajectory_tcp),
-                                   colors=list(trail_color)))
+            if not is_synth[k]:
+                real_index += 1
+                tcp10 = np.empty(10, dtype=np.float64)
+                tcp10[:9] = tcp9
+                tcp10[9] = 0.0
+                log_arrows(arm, tcp10, arrow_name='tcp', arrow_length=0.04)
+
+                trajectory_raw.append(pos)
+                if len(trajectory_raw) > 1:
+                    rr.log(f"world/{arm}_arm/tcp_trajectory_raw",
+                           rr.Points3D(np.array(trajectory_raw),
+                                       colors=list(RAW_TRAIL_COLOR)))
+
+                if ts is not None and real_index > 0:
+                    dt_ms = float(dt[real_index - 1]) * scale_to_ms
+                    rr.log(f"plots/{arm}/dt_ms", rr.Scalars(dt_ms))
 
 
 def build_blueprint() -> rrb.Blueprint:
     return rrb.Blueprint(
-        rrb.Spatial3DView(name="Tracker (raw frequency)", origin="/world"),
+        rrb.Vertical(
+            rrb.Spatial3DView(name="Tracker (raw frequency)", origin="/world"),
+            rrb.TimeSeriesView(name="Inter-sample dt (ms)", origin="/plots"),
+            row_shares=[3, 1],
+        ),
         rrb.TimePanel(state="expanded"),
     )
 
@@ -122,6 +173,12 @@ def main():
     parser.add_argument("--arm", type=str, default="right",
                         help="Which tracker to play (e.g. 'right', 'head').")
     parser.add_argument("--max-samples", type=int, default=None)
+    parser.add_argument("--gap-factor", type=float, default=1.5,
+                        help="Flag inter-sample intervals exceeding "
+                             "gap_factor * median(dt) as missing-data gaps.")
+    parser.add_argument("--no-stitch", action="store_true",
+                        help="Skip fragment stitching; only show the raw "
+                             "trajectory (A/B comparison against main).")
     args = parser.parse_args()
 
     if args.hdf5_file:
@@ -137,7 +194,8 @@ def main():
     rr.script_setup(args, "umi_tracker_raw", default_blueprint=build_blueprint())
     rr.send_blueprint(build_blueprint())
     print(f"File: {Path(hdf5_path).name}  arm: {args.arm}")
-    log_raw(hdf5_path, args.arm, config, max_samples=args.max_samples)
+    log_raw(hdf5_path, args.arm, config, max_samples=args.max_samples,
+            gap_factor=args.gap_factor, stitch=not args.no_stitch)
     rr.script_teardown(args)
 
 
