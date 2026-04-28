@@ -21,7 +21,9 @@ from utils.vis_rerun import (
 )
 from utils.utils import detect_hdf5_format
 from utils.transform_3d import pose_9d_to_matrix
-from utils.timestamps import detect_timestamp_gaps, stitch_fragments
+from utils.timestamps import (
+    detect_timestamp_gaps, detect_position_spikes, stitch_fragments,
+)
 
 DEFAULT_DATA_DIR = "/media/jqh/Extreme/JQH/wiping_tape_debug"
 
@@ -64,7 +66,9 @@ STITCHED_TRAIL_COLOR = (0, 200, 60)
 
 
 def log_raw(hdf5_path: str, arm: str, config: dict, max_samples: int = None,
-            gap_factor: float = 1.5, stitch: bool = True):
+            gap_factor: float = 1.5, stitch: bool = True,
+            spike_detect: bool = True, spike_sigma: float = 5.0,
+            spike_window: int = 5):
     tcp_offset = config['tcp_offset']
 
     with h5py.File(hdf5_path, 'r') as f:
@@ -78,13 +82,34 @@ def log_raw(hdf5_path: str, arm: str, config: dict, max_samples: int = None,
         print(f"Tracker samples: {rot6d_ds.shape[0]}  playing: {n}  "
               f"timestamps: {'yes' if ts is not None else 'no (sequence only)'}")
 
+        if ts is not None:
+            ts = np.asarray(ts, dtype=np.float64)[:n]
+
+        # MAD spike detection on inter-sample displacement. Spike samples
+        # are dropped so the timestamp-gap pass below turns their slots
+        # into regular gaps, which stitch_fragments then bridges.
+        spike_indices = np.empty(0, dtype=np.int64)
+        if stitch and spike_detect and n >= 3:
+            spike_indices, disp, spike_thresh = detect_position_spikes(
+                rot6d, window=spike_window, n_sigma=spike_sigma)
+            max_jump = float(disp.max()) if disp.size else 0.0
+            print(f"Spikes detected: {len(spike_indices)}  threshold: "
+                  f"{spike_thresh * 1000.0:.3f} mm  max jump: "
+                  f"{max_jump * 1000.0:.3f} mm")
+            if spike_indices.size > 0:
+                keep = np.ones(n, dtype=bool)
+                keep[spike_indices] = False
+                rot6d = rot6d[keep]
+                if ts is not None:
+                    ts = ts[keep]
+                n = rot6d.shape[0]
+
         dt = None
         scale_to_ms = 1.0
         gap_indices = np.empty(0, dtype=np.int64)
         nominal_period = 0.0
         t0 = 0.0
         if ts is not None:
-            ts = np.asarray(ts, dtype=np.float64)[:n]
             t0 = float(ts[0])
             dt, gap_indices, nominal_period = detect_timestamp_gaps(
                 ts, gap_factor=gap_factor)
@@ -179,6 +204,14 @@ def main():
     parser.add_argument("--no-stitch", action="store_true",
                         help="Skip fragment stitching; only show the raw "
                              "trajectory (A/B comparison against main).")
+    parser.add_argument("--no-spike-detect", action="store_true",
+                        help="Disable MAD-based position spike detection.")
+    parser.add_argument("--spike-sigma", type=float, default=5.0,
+                        help="MAD multiplier for spike detection on "
+                             "inter-sample displacement.")
+    parser.add_argument("--spike-window", type=int, default=5,
+                        help="Running-median window (odd) for Hampel-style "
+                             "spike detection.")
     args = parser.parse_args()
 
     if args.hdf5_file:
@@ -195,7 +228,9 @@ def main():
     rr.send_blueprint(build_blueprint())
     print(f"File: {Path(hdf5_path).name}  arm: {args.arm}")
     log_raw(hdf5_path, args.arm, config, max_samples=args.max_samples,
-            gap_factor=args.gap_factor, stitch=not args.no_stitch)
+            gap_factor=args.gap_factor, stitch=not args.no_stitch,
+            spike_detect=not args.no_spike_detect,
+            spike_sigma=args.spike_sigma, spike_window=args.spike_window)
     rr.script_teardown(args)
 
 

@@ -5,6 +5,68 @@ import numpy as np
 from utils.transform_3d import rotation_6d_to_matrix, matrix_to_quaternion
 
 
+def _running_median(x: np.ndarray, window: int) -> np.ndarray:
+    """Centered running median with edge shrinking. No scipy dependency."""
+    x = np.asarray(x, dtype=np.float64)
+    n = x.shape[0]
+    if n == 0:
+        return x.copy()
+    if window < 1:
+        window = 1
+    if window % 2 == 0:
+        window += 1
+    half = window // 2
+    out = np.empty(n, dtype=np.float64)
+    for i in range(n):
+        lo = max(0, i - half)
+        hi = min(n, i + half + 1)
+        out[i] = np.median(x[lo:hi])
+    return out
+
+
+def detect_position_spikes(poses_9d: np.ndarray, window: int = 5,
+                           n_sigma: float = 5.0):
+    """Flag samples whose inter-sample displacement is a MAD outlier.
+
+    Uses a Hampel-style test on the per-sample displacement magnitude
+    ``d[i] = ||pos[i] - pos[i-1]||``: a sample is a spike when
+    ``|d[i] - running_median(d)[i]| > n_sigma * 1.4826 * MAD(d)``.
+    Sample 0 is never flagged (no displacement defined).
+
+    Returns
+    -------
+    spike_indices : np.ndarray[int64]
+        Indices into ``poses_9d`` marked as spikes.
+    displacement : np.ndarray[float64]  shape (N,)
+        Per-sample displacement magnitude; ``displacement[0] == 0``.
+    threshold : float
+        MAD threshold applied (same unit as the pose positions).
+    """
+    poses_9d = np.asarray(poses_9d, dtype=np.float64)
+    N = poses_9d.shape[0]
+    if N < 3:
+        return (np.empty(0, dtype=np.int64),
+                np.zeros(N, dtype=np.float64), 0.0)
+
+    pos = poses_9d[:, :3]
+    d = np.empty(N, dtype=np.float64)
+    d[0] = 0.0
+    d[1:] = np.linalg.norm(np.diff(pos, axis=0), axis=1)
+
+    # Exclude the leading zero from MAD statistics so it doesn't skew
+    # the median/MAD toward zero on short sequences.
+    d_stat = d[1:]
+    med = _running_median(d_stat, window)
+    mad = float(np.median(np.abs(d_stat - med)))
+    if mad < 1e-12:
+        return (np.empty(0, dtype=np.int64), d, 0.0)
+
+    threshold = n_sigma * 1.4826 * mad
+    mask_stat = np.abs(d_stat - med) > threshold
+    spike_indices = (np.flatnonzero(mask_stat) + 1).astype(np.int64)
+    return spike_indices, d, float(threshold)
+
+
 def detect_timestamp_gaps(ts: np.ndarray, gap_factor: float = 1.5):
     """Detect intervals in `ts` that exceed `gap_factor * median(dt)`.
 
