@@ -12,6 +12,7 @@ import glob
 import time
 import random
 import signal
+import ctypes
 import threading
 import queue
 import argparse
@@ -20,6 +21,20 @@ import numpy as np
 import cv2
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor, as_completed
+
+# PR_SET_PDEATHSIG: ask the kernel to send us a signal when our parent dies, so
+# orphaned workers don't keep holding file handles after the launcher exits.
+_PR_SET_PDEATHSIG = 1
+try:
+    _LIBC = ctypes.CDLL("libc.so.6", use_errno=True)
+except OSError:
+    _LIBC = None
+
+
+def _set_parent_death_signal(sig: int = signal.SIGTERM) -> None:
+    if _LIBC is None:
+        return
+    _LIBC.prctl(_PR_SET_PDEATHSIG, sig, 0, 0, 0)
 
 # ── Configuration ──────────────────────────────────────────────
 DATA_DIR_DEFAULT = Path("/media/midea/eai-16/ftumi_data/wiping_blackboard_xs_20260408_a_prac/demo/")
@@ -271,6 +286,10 @@ def _worker(args):
     cv2.setNumThreads(1)
     # Suppress SIGINT in workers; main process handles it.
     signal.signal(signal.SIGINT, signal.SIG_IGN)
+    # If the launcher dies (e.g. user Ctrl+Cs the shell wrapper), the kernel
+    # will deliver SIGTERM here so we don't end up reparented to systemd and
+    # keep holding file handles on the data drive.
+    _set_parent_death_signal(signal.SIGTERM)
     t0 = time.perf_counter()
     try:
         if is_already_compressed(fpath):

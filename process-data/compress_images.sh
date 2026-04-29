@@ -16,10 +16,14 @@ if [ ! -d "$DATA_DIR" ]; then
     exit 1
 fi
 
+cd "$SCRIPT_DIR"
+
+echo "Checking data integrity under: $DATA_DIR"
+python -u check_data.py --data-dir "$DATA_DIR"
+echo
+
 echo "Compressing collection_*.hdf5 under: $DATA_DIR"
 echo "Log file: $LOG_FILE"
 echo
-
-cd "$SCRIPT_DIR"
 
 python -u compress_images_accel.py --data-dir "$DATA_DIR" "$@" 2>&1 | tee "$LOG_FILE"

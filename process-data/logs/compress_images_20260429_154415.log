@@ -1,0 +1,926 @@
+Found 920 files under /media/jqh/eai-16/ftumi_data
+file_workers=8  encode_threads_per_file=4  effective_concurrency=32  cpus=32
+[1/920] wiping_blackboard_xs_20260408_a_prac/demo/collection_1775613109.hdf5  SKIP already compressed
+[2/920] wiping_blackboard_xs_20260408_a_prac/demo/collection_1775613381.hdf5  SKIP already compressed
+[3/920] wiping_blackboard_xs_20260408_a_prac/demo/collection_1775613265.hdf5  SKIP already compressed
+[4/920] wiping_blackboard_xs_20260408_a_prac/demo/collection_1775612938.hdf5  SKIP already compressed
+[5/920] wiping_blackboard_xs_20260408_a_prac/demo/collection_1775613181.hdf5  SKIP already compressed
+[6/920] wiping_blackboard_xs_20260408_a_prac/demo/collection_1775613027.hdf5  SKIP already compressed
+[7/920] wiping_blackboard_xs_20260408_a_prac/demo/collection_1775612744.hdf5  SKIP already compressed
+[8/920] wiping_blackboard_xs_20260408_a_prac/demo/collection_1775612861.hdf5  SKIP already compressed
+[9/920] wiping_blackboard_xs_20260408_a_prac/demo/collection_1775613468.hdf5  SKIP already compressed
+[10/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775630261.hdf5  SKIP already compressed
+[11/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775630772.hdf5  SKIP already compressed
+[12/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775630291.hdf5  SKIP already compressed
+[13/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775630324.hdf5  SKIP already compressed
+[14/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775630910.hdf5  SKIP already compressed
+[15/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775630658.hdf5  SKIP already compressed
+[16/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775630706.hdf5  SKIP already compressed
+[17/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775630815.hdf5  SKIP already compressed
+[18/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775630860.hdf5  SKIP already compressed
+[19/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775630955.hdf5  SKIP already compressed
+[20/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775631028.hdf5  SKIP already compressed
+[21/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775631133.hdf5  SKIP already compressed
+[22/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775631089.hdf5  SKIP already compressed
+[23/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775631185.hdf5  SKIP already compressed
+[24/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775631341.hdf5  SKIP already compressed
+[25/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775631585.hdf5  SKIP already compressed
+[26/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775631630.hdf5  SKIP already compressed
+[27/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775631718.hdf5  SKIP already compressed
+[28/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775631773.hdf5  SKIP already compressed
+[29/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775631834.hdf5  SKIP already compressed
+[30/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775631929.hdf5  SKIP already compressed
+[31/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775631960.hdf5  SKIP already compressed
+[32/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775632433.hdf5  SKIP already compressed
+[33/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775632779.hdf5  SKIP already compressed
+[34/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775632402.hdf5  SKIP already compressed
+[35/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775632246.hdf5  SKIP already compressed
+[36/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775632733.hdf5  SKIP already compressed
+[37/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775632469.hdf5  SKIP already compressed
+[38/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775632815.hdf5  SKIP already compressed
+[39/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775632854.hdf5  SKIP already compressed
+[40/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775633033.hdf5  SKIP already compressed
+[41/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775632890.hdf5  SKIP already compressed
+[42/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775632957.hdf5  SKIP already compressed
+[43/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775634090.hdf5  SKIP already compressed
+[44/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775632989.hdf5  SKIP already compressed
+[45/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775632923.hdf5  SKIP already compressed
+[46/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775634128.hdf5  SKIP already compressed
+[47/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775633066.hdf5  SKIP already compressed
+[48/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775633101.hdf5  SKIP already compressed
+[49/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775634334.hdf5  SKIP already compressed
+[50/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775634441.hdf5  SKIP already compressed
+[51/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775634158.hdf5  SKIP already compressed
+[52/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775634305.hdf5  SKIP already compressed
+[53/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775634553.hdf5  SKIP already compressed
+[54/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775634374.hdf5  SKIP already compressed
+[55/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775634405.hdf5  SKIP already compressed
+[56/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775634586.hdf5  SKIP already compressed
+[57/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775634471.hdf5  SKIP already compressed
+[58/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775634520.hdf5  SKIP already compressed
+[59/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775638871.hdf5  SKIP already compressed
+[60/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775639109.hdf5  SKIP already compressed
+[61/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775634623.hdf5  SKIP already compressed
+[62/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775638769.hdf5  SKIP already compressed
+[63/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775639224.hdf5  SKIP already compressed
+[64/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775638904.hdf5  SKIP already compressed
+[65/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775639257.hdf5  SKIP already compressed
+[66/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775638937.hdf5  SKIP already compressed
+[67/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775639142.hdf5  SKIP already compressed
+[68/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775639180.hdf5  SKIP already compressed
+[69/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775639667.hdf5  SKIP already compressed
+[70/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775639867.hdf5  SKIP already compressed
+[71/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775639418.hdf5  SKIP already compressed
+[72/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775640047.hdf5  SKIP already compressed
+[73/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775639545.hdf5  SKIP already compressed
+[74/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775640092.hdf5  SKIP already compressed
+[75/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775639827.hdf5  SKIP already compressed
+[76/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775639911.hdf5  SKIP already compressed
+[77/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775639943.hdf5  SKIP already compressed
+[78/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775639998.hdf5  SKIP already compressed
+[79/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775640219.hdf5  SKIP already compressed
+[80/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775640449.hdf5  SKIP already compressed
+[81/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775704194.hdf5  SKIP already compressed
+[82/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775704231.hdf5  SKIP already compressed
+[83/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775640152.hdf5  SKIP already compressed
+[84/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775640296.hdf5  SKIP already compressed
+[85/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775704059.hdf5  SKIP already compressed
+[86/920] wiping_blackboard_xs_20260408_b_prac/demo0/collection_1775640585.hdf5  SKIP already compressed
+[87/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775704105.hdf5  SKIP already compressed
+[88/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775704155.hdf5  SKIP already compressed
+[89/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775704285.hdf5  SKIP already compressed
+[90/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775705300.hdf5  SKIP already compressed
+[91/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775705385.hdf5  SKIP already compressed
+[92/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715125.hdf5  SKIP already compressed
+[93/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715160.hdf5  SKIP already compressed
+[94/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715334.hdf5  SKIP already compressed
+[95/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715361.hdf5  SKIP already compressed
+[96/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715413.hdf5  SKIP already compressed
+[97/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715439.hdf5  SKIP already compressed
+[98/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715491.hdf5  SKIP already compressed
+[99/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715388.hdf5  SKIP already compressed
+[100/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715591.hdf5  SKIP already compressed
+[101/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715539.hdf5  SKIP already compressed
+[102/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715525.hdf5  SKIP already compressed
+[103/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715464.hdf5  SKIP already compressed
+[104/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715569.hdf5  SKIP already compressed
+[105/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715617.hdf5  SKIP already compressed
+[106/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715716.hdf5  SKIP already compressed
+[107/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715801.hdf5  SKIP already compressed
+[108/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715846.hdf5  SKIP already compressed
+[109/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715643.hdf5  SKIP already compressed
+[110/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775716263.hdf5  SKIP already compressed
+[111/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715742.hdf5  SKIP already compressed
+[112/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715695.hdf5  SKIP already compressed
+[113/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715769.hdf5  SKIP already compressed
+[114/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775715821.hdf5  SKIP already compressed
+[115/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775716640.hdf5  SKIP already compressed
+[116/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775716360.hdf5  SKIP already compressed
+[117/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775716619.hdf5  SKIP already compressed
+[118/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775716393.hdf5  SKIP already compressed
+[119/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775716661.hdf5  SKIP already compressed
+[120/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775716757.hdf5  SKIP already compressed
+[121/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775716712.hdf5  SKIP already compressed
+[122/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775716686.hdf5  SKIP already compressed
+[123/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775716781.hdf5  SKIP already compressed
+[124/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775716733.hdf5  SKIP already compressed
+[125/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775716811.hdf5  SKIP already compressed
+[126/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775716891.hdf5  SKIP already compressed
+[127/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775716963.hdf5  SKIP already compressed
+[128/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775716837.hdf5  SKIP already compressed
+[129/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775716865.hdf5  SKIP already compressed
+[130/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775716920.hdf5  SKIP already compressed
+[131/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775716941.hdf5  SKIP already compressed
+[132/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775717034.hdf5  SKIP already compressed
+[133/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775717012.hdf5  SKIP already compressed
+[134/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775717059.hdf5  SKIP already compressed
+[135/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775716988.hdf5  SKIP already compressed
+[136/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775717978.hdf5  SKIP already compressed
+[137/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775718000.hdf5  SKIP already compressed
+[138/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775719187.hdf5  SKIP already compressed
+[139/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775719210.hdf5  SKIP already compressed
+[140/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775717499.hdf5  SKIP already compressed
+[141/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775717469.hdf5  SKIP already compressed
+[142/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775717339.hdf5  SKIP already compressed
+[143/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775719224.hdf5  SKIP already compressed
+[144/920] wiping_blackboard_xs_20260409_a_prac/demo0/collection_1775717606.hdf5  SKIP already compressed
+[145/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775719287.hdf5  SKIP already compressed
+[146/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775719455.hdf5  SKIP already compressed
+[147/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775719309.hdf5  SKIP already compressed
+[148/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775720830.hdf5  SKIP already compressed
+[149/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775721109.hdf5  SKIP already compressed
+[150/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775719478.hdf5  SKIP already compressed
+[151/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775720620.hdf5  SKIP already compressed
+[152/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775720647.hdf5  SKIP already compressed
+[153/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775721132.hdf5  SKIP already compressed
+[154/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775721234.hdf5  SKIP already compressed
+[155/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775721317.hdf5  SKIP already compressed
+[156/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775721340.hdf5  SKIP already compressed
+[157/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775720996.hdf5  SKIP already compressed
+[158/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775721435.hdf5  SKIP already compressed
+[159/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775721773.hdf5  SKIP already compressed
+[160/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775721363.hdf5  SKIP already compressed
+[161/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775721387.hdf5  SKIP already compressed
+[162/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775721413.hdf5  SKIP already compressed
+[163/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775722010.hdf5  SKIP already compressed
+[164/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775721858.hdf5  SKIP already compressed
+[165/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775722141.hdf5  SKIP already compressed
+[166/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775722880.hdf5  SKIP already compressed
+[167/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775723027.hdf5  SKIP already compressed
+[168/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775723001.hdf5  SKIP already compressed
+[169/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775722908.hdf5  SKIP already compressed
+[170/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775722043.hdf5  SKIP already compressed
+[171/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775723051.hdf5  SKIP already compressed
+[172/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775723101.hdf5  SKIP already compressed
+[173/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775723152.hdf5  SKIP already compressed
+[174/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775723077.hdf5  SKIP already compressed
+[175/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775723126.hdf5  SKIP already compressed
+[176/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775723413.hdf5  SKIP already compressed
+[177/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775723182.hdf5  SKIP already compressed
+[178/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775723337.hdf5  SKIP already compressed
+[179/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775723389.hdf5  SKIP already compressed
+[180/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775723363.hdf5  SKIP already compressed
+[181/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775723435.hdf5  SKIP already compressed
+[182/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775725319.hdf5  SKIP already compressed
+[183/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775725357.hdf5  SKIP already compressed
+[184/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775725385.hdf5  SKIP already compressed
+[185/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775723457.hdf5  SKIP already compressed
+[186/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775725255.hdf5  SKIP already compressed
+[187/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775726149.hdf5  SKIP already compressed
+[188/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775726087.hdf5  SKIP already compressed
+[189/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775726176.hdf5  SKIP already compressed
+[190/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775726207.hdf5  SKIP already compressed
+[191/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775726116.hdf5  SKIP already compressed
+[192/920] wiping_blackboard_xs_20260409_b_prac/demo0/collection_1775726239.hdf5  SKIP already compressed
+[193/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775785421.hdf5  SKIP already compressed
+[194/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775785735.hdf5  SKIP already compressed
+[195/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775785703.hdf5  SKIP already compressed
+[196/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775785193.hdf5  SKIP already compressed
+[197/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775785396.hdf5  SKIP already compressed
+[198/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775785901.hdf5  SKIP already compressed
+[199/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775785964.hdf5  SKIP already compressed
+[200/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775786009.hdf5  SKIP already compressed
+[201/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775785445.hdf5  SKIP already compressed
+[202/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775786170.hdf5  SKIP already compressed
+[203/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775785794.hdf5  SKIP already compressed
+[204/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775786460.hdf5  SKIP already compressed
+[205/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775786492.hdf5  SKIP already compressed
+[206/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775786527.hdf5  SKIP already compressed
+[207/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775786243.hdf5  SKIP already compressed
+[208/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775786592.hdf5  SKIP already compressed
+[209/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775786277.hdf5  SKIP already compressed
+[210/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775786706.hdf5  SKIP already compressed
+[211/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775786672.hdf5  SKIP already compressed
+[212/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775786739.hdf5  SKIP already compressed
+[213/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775786560.hdf5  SKIP already compressed
+[214/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775786920.hdf5  SKIP already compressed
+[215/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775786637.hdf5  SKIP already compressed
+[216/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775786992.hdf5  SKIP already compressed
+[217/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775787715.hdf5  SKIP already compressed
+[218/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775787749.hdf5  SKIP already compressed
+[219/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775786780.hdf5  SKIP already compressed
+[220/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775787839.hdf5  SKIP already compressed
+[221/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775786948.hdf5  SKIP already compressed
+[222/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775788050.hdf5  SKIP already compressed
+[223/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775788219.hdf5  SKIP already compressed
+[224/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775788088.hdf5  SKIP already compressed
+[225/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775787790.hdf5  SKIP already compressed
+[226/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775788810.hdf5  SKIP already compressed
+[227/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775788013.hdf5  SKIP already compressed
+[228/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775788776.hdf5  SKIP already compressed
+[229/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775788866.hdf5  SKIP already compressed
+[230/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775788899.hdf5  SKIP already compressed
+[231/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775788956.hdf5  SKIP already compressed
+[232/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775788837.hdf5  SKIP already compressed
+[233/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775790077.hdf5  SKIP already compressed
+[234/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775790164.hdf5  SKIP already compressed
+[235/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775790049.hdf5  SKIP already compressed
+[236/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775790138.hdf5  SKIP already compressed
+[237/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775790106.hdf5  SKIP already compressed
+[238/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775790194.hdf5  SKIP already compressed
+[239/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775790224.hdf5  SKIP already compressed
+[240/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775790256.hdf5  SKIP already compressed
+[241/920] wiping_tape_0415_a/demo0/collection_1776233102.hdf5  SKIP already compressed
+[242/920] wiping_blackboard_xs_20260410_a_prac/demo0/collection_1775790319.hdf5  SKIP already compressed
+[243/920] wiping_tape_0415_a/demo0/collection_1776234618.hdf5  SKIP already compressed
+[244/920] wiping_tape_0415_a/demo0/collection_1776235831.hdf5  SKIP already compressed
+[245/920] wiping_tape_0415_a/demo0/collection_1776236060.hdf5  SKIP already compressed
+[246/920] wiping_tape_0415_a/demo0/collection_1776236124.hdf5  SKIP already compressed
+[247/920] wiping_tape_0415_a/demo0/collection_1776233411.hdf5  SKIP already compressed
+[248/920] wiping_tape_0415_a/demo0/collection_1776234573.hdf5  SKIP already compressed
+[249/920] wiping_tape_0415_a/demo0/collection_1776236186.hdf5  SKIP already compressed
+[250/920] wiping_tape_0415_a/demo0/collection_1776237357.hdf5  SKIP already compressed
+[251/920] wiping_tape_0415_a/demo0/collection_1776235332.hdf5  SKIP already compressed
+[252/920] wiping_tape_0415_a/demo0/collection_1776237416.hdf5  SKIP already compressed
+[253/920] wiping_tape_0415_a/demo0/collection_1776237562.hdf5  SKIP already compressed
+[254/920] wiping_tape_0415_a/demo0/collection_1776237623.hdf5  SKIP already compressed
+[255/920] wiping_tape_0415_a/demo0/collection_1776237924.hdf5  SKIP already compressed
+[256/920] wiping_tape_0415_a/demo0/collection_1776237857.hdf5  SKIP already compressed
+[257/920] wiping_tape_0415_a/demo0/collection_1776238069.hdf5  SKIP already compressed
+[258/920] wiping_tape_0415_a/demo0/collection_1776238138.hdf5  SKIP already compressed
+[259/920] wiping_tape_0415_a/demo0/collection_1776238204.hdf5  SKIP already compressed
+[260/920] wiping_tape_0415_a/demo0/collection_1776238286.hdf5  SKIP already compressed
+[261/920] wiping_tape_0415_a/demo0/collection_1776237689.hdf5  SKIP already compressed
+[262/920] wiping_tape_0415_a/demo0/collection_1776237749.hdf5  SKIP already compressed
+[263/920] wiping_tape_0415_a/demo0/collection_1776238349.hdf5  SKIP already compressed
+[264/920] wiping_tape_0415_a/demo0/collection_1776238411.hdf5  SKIP already compressed
+[265/920] wiping_tape_0415_a/demo0/collection_1776237998.hdf5  SKIP already compressed
+[266/920] wiping_tape_0415_a/demo0/collection_1776239106.hdf5  SKIP already compressed
+[267/920] wiping_tape_0415_a/demo0/collection_1776239239.hdf5  SKIP already compressed
+[268/920] wiping_tape_0415_a/demo0/collection_1776239307.hdf5  SKIP already compressed
+[269/920] wiping_tape_0415_a/demo0/collection_1776239967.hdf5  SKIP already compressed
+[270/920] wiping_tape_0415_a/demo0/collection_1776240024.hdf5  SKIP already compressed
+[271/920] wiping_tape_0415_a/demo0/collection_1776239829.hdf5  SKIP already compressed
+[272/920] wiping_tape_0415_a/demo0/collection_1776240149.hdf5  SKIP already compressed
+[273/920] wiping_tape_0415_a/demo0/collection_1776239892.hdf5  SKIP already compressed
+[274/920] wiping_tape_0415_a/demo0/collection_1776240208.hdf5  SKIP already compressed
+[275/920] wiping_tape_0415_a/demo0/collection_1776241499.hdf5  SKIP already compressed
+[276/920] wiping_tape_0415_a/demo0/collection_1776241607.hdf5  SKIP already compressed
+[277/920] wiping_tape_0415_a/demo0/collection_1776241655.hdf5  SKIP already compressed
+[278/920] wiping_tape_0415_a/demo0/collection_1776240081.hdf5  SKIP already compressed
+[279/920] wiping_tape_0415_a/demo0/collection_1776241767.hdf5  SKIP already compressed
+[280/920] wiping_tape_0415_a/demo0/collection_1776241876.hdf5  SKIP already compressed
+[281/920] wiping_tape_0415_a/demo0/collection_1776242059.hdf5  SKIP already compressed
+[282/920] wiping_tape_0415_a/demo0/collection_1776242001.hdf5  SKIP already compressed
+[283/920] wiping_tape_0415_a/demo0/collection_1776242187.hdf5  SKIP already compressed
+[284/920] wiping_tape_0415_a/demo0/collection_1776242290.hdf5  SKIP already compressed
+[285/920] wiping_tape_0415_a/demo0/collection_1776241717.hdf5  SKIP already compressed
+[286/920] wiping_tape_0415_a/demo0/collection_1776241820.hdf5  SKIP already compressed
+[287/920] wiping_tape_0415_a/demo0/collection_1776242344.hdf5  SKIP already compressed
+[288/920] wiping_tape_0415_a/demo0/collection_1776242403.hdf5  SKIP already compressed
+[289/920] wiping_tape_0415_a/demo0/collection_1776242238.hdf5  SKIP already compressed
+[290/920] wiping_tape_0415_a/demo0/collection_1776242582.hdf5  SKIP already compressed
+[291/920] wiping_tape_0415_a/demo0/collection_1776242760.hdf5  SKIP already compressed
+[292/920] wiping_tape_0415_a/demo0/collection_1776242463.hdf5  SKIP already compressed
+[293/920] wiping_tape_0415_a/demo0/collection_1776242638.hdf5  SKIP already compressed
+[294/920] wiping_tape_0415_a/demo0/collection_1776242696.hdf5  SKIP already compressed
+[295/920] wiping_tape_0415_a/demo0/collection_1776242520.hdf5  SKIP already compressed
+[296/920] wiping_tape_0415_a/demo0/collection_1776242857.hdf5  SKIP already compressed
+[297/920] wiping_tape_0415_a/demo0/collection_1776242928.hdf5  SKIP already compressed
+[298/920] wiping_tape_0415_a/demo0/collection_1776242989.hdf5  SKIP already compressed
+[299/920] wiping_tape_0415_a/demo0/collection_1776243411.hdf5  SKIP already compressed
+[300/920] wiping_tape_0415_a/demo0/collection_1776243478.hdf5  SKIP already compressed
+[301/920] wiping_tape_0415_a/demo0/collection_1776243544.hdf5  SKIP already compressed
+[302/920] wiping_tape_0415_a/demo0/collection_1776243351.hdf5  SKIP already compressed
+[303/920] wiping_tape_0415_a/demo0/collection_1776243296.hdf5  SKIP already compressed
+[304/920] wiping_tape_0415_a/demo0/collection_1776243606.hdf5  SKIP already compressed
+[305/920] wiping_tape_0415_a/demo0/collection_1776243749.hdf5  SKIP already compressed
+[306/920] wiping_tape_0415_a/demo0/collection_1776243684.hdf5  SKIP already compressed
+[307/920] wiping_tape_0415_a/demo0/collection_1776243806.hdf5  SKIP already compressed
+[308/920] wiping_tape_0415_a/demo0/collection_1776243932.hdf5  SKIP already compressed
+[309/920] wiping_tape_0415_a/demo0/collection_1776243872.hdf5  SKIP already compressed
+[310/920] wiping_tape_0415_a/demo0/collection_1776243987.hdf5  SKIP already compressed
+[311/920] wiping_tape_0415_a/demo0/collection_1776244261.hdf5  SKIP already compressed
+[312/920] wiping_tape_0415_a/demo0/collection_1776244592.hdf5  SKIP already compressed
+[313/920] wiping_tape_0415_a/demo0/collection_1776244187.hdf5  SKIP already compressed
+[314/920] wiping_tape_0415_a/demo0/collection_1776244538.hdf5  SKIP already compressed
+[315/920] wiping_tape_0415_a/demo0/collection_1776244489.hdf5  SKIP already compressed
+[316/920] wiping_tape_0416_a/demo0/collection_1776305721.hdf5  SKIP already compressed
+[317/920] wiping_tape_0416_a/demo0/collection_1776306157.hdf5  SKIP already compressed
+[318/920] wiping_tape_0416_a/demo0/collection_1776306333.hdf5  SKIP already compressed
+[319/920] wiping_tape_0416_a/demo0/collection_1776306215.hdf5  SKIP already compressed
+[320/920] wiping_tape_0416_a/demo0/collection_1776306271.hdf5  SKIP already compressed
+[321/920] wiping_tape_0416_a/demo0/collection_1776306451.hdf5  SKIP already compressed
+[322/920] wiping_tape_0416_a/demo0/collection_1776306565.hdf5  SKIP already compressed
+[323/920] wiping_tape_0416_a/demo0/collection_1776306390.hdf5  SKIP already compressed
+[324/920] wiping_tape_0416_a/demo0/collection_1776306505.hdf5  SKIP already compressed
+[325/920] wiping_tape_0416_a/demo0/collection_1776306640.hdf5  SKIP already compressed
+[326/920] wiping_tape_0416_a/demo0/collection_1776307175.hdf5  SKIP already compressed
+[327/920] wiping_tape_0416_a/demo0/collection_1776306763.hdf5  SKIP already compressed
+[328/920] wiping_tape_0416_a/demo0/collection_1776306694.hdf5  SKIP already compressed
+[329/920] wiping_tape_0416_a/demo0/collection_1776307249.hdf5  SKIP already compressed
+[330/920] wiping_tape_0416_a/demo0/collection_1776307100.hdf5  SKIP already compressed
+[331/920] wiping_tape_0416_a/demo0/collection_1776307047.hdf5  SKIP already compressed
+[332/920] wiping_tape_0416_a/demo0/collection_1776307381.hdf5  SKIP already compressed
+[333/920] wiping_tape_0416_a/demo0/collection_1776307316.hdf5  SKIP already compressed
+[334/920] wiping_tape_0416_a/demo0/collection_1776307443.hdf5  SKIP already compressed
+[335/920] wiping_tape_0416_a/demo0/collection_1776307621.hdf5  SKIP already compressed
+[336/920] wiping_tape_0416_a/demo0/collection_1776307512.hdf5  SKIP already compressed
+[337/920] wiping_tape_0416_a/demo0/collection_1776307737.hdf5  SKIP already compressed
+[338/920] wiping_tape_0416_a/demo0/collection_1776307678.hdf5  SKIP already compressed
+[339/920] wiping_tape_0416_a/demo0/collection_1776307794.hdf5  SKIP already compressed
+[340/920] wiping_tape_0416_a/demo0/collection_1776307847.hdf5  SKIP already compressed
+[341/920] wiping_tape_0416_a/demo0/collection_1776307910.hdf5  SKIP already compressed
+[342/920] wiping_tape_0416_a/demo0/collection_1776307970.hdf5  SKIP already compressed
+[343/920] wiping_tape_0416_a/demo0/collection_1776308032.hdf5  SKIP already compressed
+[344/920] wiping_tape_0416_a/demo0/collection_1776308081.hdf5  SKIP already compressed
+[345/920] wiping_tape_0416_a/demo0/collection_1776308764.hdf5  SKIP already compressed
+[346/920] wiping_tape_0416_a/demo0/collection_1776308315.hdf5  SKIP already compressed
+[347/920] wiping_tape_0416_a/demo0/collection_1776308710.hdf5  SKIP already compressed
+[348/920] wiping_tape_0416_a/demo0/collection_1776308144.hdf5  SKIP already compressed
+[349/920] wiping_tape_0416_a/demo0/collection_1776308207.hdf5  SKIP already compressed
+[350/920] wiping_tape_0416_a/demo0/collection_1776308258.hdf5  SKIP already compressed
+[351/920] wiping_tape_0416_a/demo0/collection_1776308425.hdf5  SKIP already compressed
+[352/920] wiping_tape_0416_a/demo0/collection_1776308372.hdf5  SKIP already compressed
+[353/920] wiping_tape_0416_a/demo0/collection_1776308827.hdf5  SKIP already compressed
+[354/920] wiping_tape_0416_a/demo0/collection_1776318943.hdf5  SKIP already compressed
+[355/920] wiping_tape_0416_a/demo0/collection_1776319273.hdf5  SKIP already compressed
+[356/920] wiping_tape_0416_a/demo0/collection_1776308888.hdf5  SKIP already compressed
+[357/920] wiping_tape_0416_a/demo0/collection_1776319003.hdf5  SKIP already compressed
+[358/920] wiping_tape_0416_a/demo0/collection_1776319159.hdf5  SKIP already compressed
+[359/920] wiping_tape_0416_a/demo0/collection_1776319107.hdf5  SKIP already compressed
+[360/920] wiping_tape_0416_a/demo0/collection_1776319221.hdf5  SKIP already compressed
+[361/920] wiping_tape_0416_a/demo0/collection_1776319054.hdf5  SKIP already compressed
+[362/920] wiping_tape_0416_a/demo0/collection_1776319382.hdf5  SKIP already compressed
+[363/920] wiping_tape_0416_a/demo0/collection_1776319320.hdf5  SKIP already compressed
+[364/920] wiping_tape_0416_a/demo0/collection_1776319843.hdf5  SKIP already compressed
+[365/920] wiping_tape_0416_a/demo0/collection_1776319426.hdf5  SKIP already compressed
+[366/920] wiping_tape_0416_a/demo0/collection_1776319547.hdf5  SKIP already compressed
+[367/920] wiping_tape_0416_a/demo0/collection_1776319711.hdf5  SKIP already compressed
+[368/920] wiping_tape_0416_a/demo0/collection_1776319487.hdf5  SKIP already compressed
+[369/920] wiping_tape_0416_a/demo0/collection_1776319954.hdf5  SKIP already compressed
+[370/920] wiping_tape_0416_a/demo0/collection_1776320008.hdf5  SKIP already compressed
+[371/920] wiping_tape_0416_a/demo0/collection_1776319621.hdf5  SKIP already compressed
+[372/920] wiping_tape_0416_a/demo0/collection_1776319771.hdf5  SKIP already compressed
+[373/920] wiping_tape_0416_a/demo0/collection_1776320491.hdf5  SKIP already compressed
+[374/920] wiping_tape_0416_a/demo0/collection_1776320542.hdf5  SKIP already compressed
+[375/920] wiping_tape_0416_a/demo0/collection_1776320074.hdf5  SKIP already compressed
+[376/920] wiping_tape_0416_a/demo0/collection_1776320390.hdf5  SKIP already compressed
+[377/920] wiping_tape_0416_a/demo0/collection_1776320139.hdf5  SKIP already compressed
+[378/920] wiping_tape_0416_a/demo0/collection_1776320772.hdf5  SKIP already compressed
+[379/920] wiping_tape_0416_a/demo0/collection_1776320439.hdf5  SKIP already compressed
+[380/920] wiping_tape_0416_a/demo0/collection_1776320616.hdf5  SKIP already compressed
+[381/920] wiping_tape_0416_a/demo0/collection_1776320831.hdf5  SKIP already compressed
+[382/920] wiping_tape_0416_a/demo0/collection_1776321210.hdf5  SKIP already compressed
+[383/920] wiping_tape_0416_a/demo0/collection_1776321387.hdf5  SKIP already compressed
+[384/920] wiping_tape_0416_a/demo0/collection_1776320698.hdf5  SKIP already compressed
+[385/920] wiping_tape_0416_a/demo0/collection_1776320889.hdf5  SKIP already compressed
+[386/920] wiping_tape_0416_a/demo0/collection_1776320946.hdf5  SKIP already compressed
+[387/920] wiping_tape_0416_a/demo0/collection_1776321431.hdf5  SKIP already compressed
+[388/920] wiping_tape_0416_a/demo0/collection_1776321160.hdf5  SKIP already compressed
+[389/920] wiping_tape_0416_a/demo0/collection_1776321280.hdf5  SKIP already compressed
+[390/920] wiping_tape_0416_a/demo0/collection_1776321335.hdf5  SKIP already compressed
+[391/920] wiping_tape_0416_a/demo0/collection_1776321483.hdf5  SKIP already compressed
+[392/920] wiping_tape_0416_a/demo0/collection_1776321710.hdf5  SKIP already compressed
+[393/920] wiping_tape_0416_a/demo0/collection_1776322078.hdf5  SKIP already compressed
+[394/920] wiping_tape_0416_a/demo0/collection_1776321533.hdf5  SKIP already compressed
+[395/920] wiping_tape_0416_a/demo0/collection_1776321648.hdf5  SKIP already compressed
+[396/920] wiping_tape_0416_a/demo0/collection_1776321594.hdf5  SKIP already compressed
+[397/920] wiping_tape_0416_a/demo0/collection_1776322128.hdf5  SKIP already compressed
+[398/920] wiping_tape_0416_a/demo0/collection_1776321748.hdf5  SKIP already compressed
+[399/920] wiping_tape_0416_a/demo0/collection_1776321971.hdf5  SKIP already compressed
+[400/920] wiping_tape_0416_a/demo0/collection_1776322177.hdf5  SKIP already compressed
+[401/920] wiping_tape_0416_a/demo0/collection_1776322019.hdf5  SKIP already compressed
+[402/920] wiping_tape_0416_a/demo0/collection_1776323490.hdf5  SKIP already compressed
+[403/920] wiping_tape_0416_a/demo0/collection_1776323853.hdf5  SKIP already compressed
+[404/920] wiping_tape_0416_a/demo0/collection_1776322289.hdf5  SKIP already compressed
+[405/920] wiping_tape_0416_a/demo0/collection_1776324457.hdf5  SKIP already compressed
+[406/920] wiping_tape_0416_a/demo0/collection_1776322233.hdf5  SKIP already compressed
+[407/920] wiping_tape_0416_a/demo0/collection_1776323425.hdf5  SKIP already compressed
+[408/920] wiping_tape_0416_a/demo0/collection_1776323563.hdf5  SKIP already compressed
+[409/920] wiping_tape_0416_a/demo0/collection_1776324516.hdf5  SKIP already compressed
+[410/920] wiping_tape_0416_a/demo0/collection_1776323636.hdf5  SKIP already compressed
+[411/920] wiping_tape_0416_a/demo0/collection_1776323916.hdf5  SKIP already compressed
+[412/920] wiping_tape_0416_a/demo0/collection_1776324864.hdf5  SKIP already compressed
+[413/920] wiping_tape_0416_a/demo0/collection_1776325918.hdf5  SKIP already compressed
+[414/920] wiping_tape_0416_a/demo0/collection_1776324807.hdf5  SKIP already compressed
+[415/920] wiping_tape_0416_a/demo0/collection_1776325369.hdf5  SKIP already compressed
+[416/920] wiping_tape_0416_a/demo0/collection_1776325551.hdf5  SKIP already compressed
+[417/920] wiping_tape_0416_a/demo0/collection_1776325606.hdf5  SKIP already compressed
+[418/920] wiping_tape_0416_a/demo0/collection_1776326693.hdf5  SKIP already compressed
+[419/920] wiping_tape_0416_a/demo0/collection_1776327259.hdf5  SKIP already compressed
+[420/920] wiping_tape_0416_a/demo0/collection_1776327341.hdf5  SKIP already compressed
+[421/920] wiping_tape_0416_a/demo0/collection_1776329687.hdf5  SKIP already compressed
+[422/920] wiping_tape_0416_a/demo0/collection_1776329735.hdf5  SKIP already compressed
+[423/920] wiping_tape_0416_a/demo0/collection_1776329532.hdf5  SKIP already compressed
+[424/920] wiping_tape_0416_a/demo0/collection_1776328062.hdf5  SKIP already compressed
+[425/920] wiping_tape_0416_a/demo0/collection_1776328122.hdf5  SKIP already compressed
+[426/920] wiping_tape_0416_a/demo0/collection_1776329310.hdf5  SKIP already compressed
+[427/920] wiping_tape_0416_a/demo0/collection_1776329796.hdf5  SKIP already compressed
+[428/920] wiping_tape_0416_a/demo0/collection_1776330091.hdf5  SKIP already compressed
+[429/920] wiping_tape_0416_a/demo0/collection_1776329257.hdf5  SKIP already compressed
+[430/920] wiping_tape_0416_a/demo0/collection_1776329476.hdf5  SKIP already compressed
+[431/920] wiping_tape_0416_a/demo0/collection_1776330165.hdf5  SKIP already compressed
+[432/920] wiping_tape_0416_a/demo0/collection_1776330777.hdf5  SKIP already compressed
+[433/920] wiping_tape_0416_a/demo0/collection_1776331637.hdf5  SKIP already compressed
+[434/920] wiping_tape_0417_a/demo0/collection_1776391041.hdf5  SKIP already compressed
+[435/920] wiping_tape_0417_a/demo0/collection_1776391100.hdf5  SKIP already compressed
+[436/920] wiping_tape_0416_a/demo0/collection_1776331361.hdf5  SKIP already compressed
+[437/920] wiping_tape_0416_a/demo0/collection_1776330829.hdf5  SKIP already compressed
+[438/920] wiping_tape_0416_a/demo0/collection_1776331424.hdf5  SKIP already compressed
+[439/920] wiping_tape_0417_a/demo0/collection_1776390926.hdf5  SKIP already compressed
+[440/920] wiping_tape_0417_a/demo0/collection_1776390985.hdf5  SKIP already compressed
+[441/920] wiping_tape_0417_a/demo0/collection_1776391209.hdf5  SKIP already compressed
+[442/920] wiping_tape_0417_a/demo0/collection_1776391148.hdf5  SKIP already compressed
+[443/920] wiping_tape_0417_a/demo0/collection_1776391382.hdf5  SKIP already compressed
+[444/920] wiping_tape_0417_a/demo0/collection_1776391266.hdf5  SKIP already compressed
+[445/920] wiping_tape_0417_a/demo0/collection_1776391636.hdf5  SKIP already compressed
+[446/920] wiping_tape_0417_a/demo0/collection_1776391768.hdf5  SKIP already compressed
+[447/920] wiping_tape_0417_a/demo0/collection_1776391323.hdf5  SKIP already compressed
+[448/920] wiping_tape_0417_a/demo0/collection_1776391718.hdf5  SKIP already compressed
+[449/920] wiping_tape_0417_a/demo0/collection_1776391442.hdf5  SKIP already compressed
+[450/920] wiping_tape_0417_a/demo0/collection_1776391504.hdf5  SKIP already compressed
+[451/920] wiping_tape_0417_a/demo0/collection_1776391564.hdf5  SKIP already compressed
+[452/920] wiping_tape_0417_a/demo0/collection_1776392055.hdf5  SKIP already compressed
+[453/920] wiping_tape_0417_a/demo0/collection_1776392116.hdf5  SKIP already compressed
+[454/920] wiping_tape_0417_a/demo0/collection_1776392237.hdf5  SKIP already compressed
+[455/920] wiping_tape_0417_a/demo0/collection_1776391831.hdf5  SKIP already compressed
+[456/920] wiping_tape_0417_a/demo0/collection_1776392636.hdf5  SKIP already compressed
+[457/920] wiping_tape_0417_a/demo0/collection_1776392172.hdf5  SKIP already compressed
+[458/920] wiping_tape_0417_a/demo0/collection_1776392298.hdf5  SKIP already compressed
+[459/920] wiping_tape_0417_a/demo0/collection_1776392505.hdf5  SKIP already compressed
+[460/920] wiping_tape_0417_a/demo0/collection_1776392569.hdf5  SKIP already compressed
+[461/920] wiping_tape_0417_a/demo0/collection_1776392754.hdf5  SKIP already compressed
+[462/920] wiping_tape_0417_a/demo0/collection_1776392835.hdf5  SKIP already compressed
+[463/920] wiping_tape_0417_a/demo0/collection_1776392972.hdf5  SKIP already compressed
+[464/920] wiping_tape_0417_a/demo0/collection_1776393283.hdf5  SKIP already compressed
+[465/920] wiping_tape_0417_a/demo0/collection_1776392896.hdf5  SKIP already compressed
+[466/920] wiping_tape_0417_a/demo0/collection_1776393040.hdf5  SKIP already compressed
+[467/920] wiping_tape_0417_a/demo0/collection_1776393096.hdf5  SKIP already compressed
+[468/920] wiping_tape_0417_a/demo0/collection_1776393164.hdf5  SKIP already compressed
+[469/920] wiping_tape_0417_a/demo0/collection_1776393342.hdf5  SKIP already compressed
+[470/920] wiping_tape_0417_a/demo0/collection_1776393394.hdf5  SKIP already compressed
+[471/920] wiping_tape_0417_a/demo0/collection_1776393226.hdf5  SKIP already compressed
+[472/920] wiping_tape_0417_a/demo0/collection_1776393455.hdf5  SKIP already compressed
+[473/920] wiping_tape_0417_b/demo0/collection_1776404196.hdf5  SKIP already compressed
+[474/920] wiping_tape_0417_b/demo0/collection_1776395245.hdf5  SKIP already compressed
+[475/920] wiping_tape_0417_a/demo0/collection_1776393571.hdf5  SKIP already compressed
+[476/920] wiping_tape_0417_a/demo0/collection_1776393516.hdf5  SKIP already compressed
+[477/920] wiping_tape_0417_a/demo0/collection_1776393670.hdf5  SKIP already compressed
+[478/920] wiping_tape_0417_a/demo0/collection_1776393729.hdf5  SKIP already compressed
+[479/920] wiping_tape_0417_b/demo0/collection_1776404871.hdf5  SKIP already compressed
+[480/920] wiping_tape_0417_b/demo0/collection_1776404817.hdf5  SKIP already compressed
+[481/920] wiping_tape_0417_b/demo0/collection_1776404765.hdf5  SKIP already compressed
+[482/920] wiping_tape_0417_b/demo0/collection_1776405357.hdf5  SKIP already compressed
+[483/920] wiping_tape_0417_b/demo0/collection_1776405033.hdf5  SKIP already compressed
+[484/920] wiping_tape_0417_b/demo0/collection_1776405205.hdf5  SKIP already compressed
+[485/920] wiping_tape_0417_b/demo0/collection_1776405154.hdf5  SKIP already compressed
+[486/920] wiping_tape_0417_b/demo0/collection_1776405273.hdf5  SKIP already compressed
+[487/920] wiping_tape_0417_b/demo0/collection_1776404981.hdf5  SKIP already compressed
+[488/920] wiping_tape_0417_b/demo0/collection_1776405430.hdf5  SKIP already compressed
+[489/920] wiping_tape_0417_b/demo0/collection_1776405554.hdf5  SKIP already compressed
+[490/920] wiping_tape_0417_b/demo0/collection_1776405493.hdf5  SKIP already compressed
+[491/920] wiping_tape_0417_b/demo0/collection_1776406128.hdf5  SKIP already compressed
+[492/920] wiping_tape_0417_b/demo0/collection_1776405686.hdf5  SKIP already compressed
+[493/920] wiping_tape_0417_b/demo0/collection_1776405735.hdf5  SKIP already compressed
+[494/920] wiping_tape_0417_b/demo0/collection_1776405802.hdf5  SKIP already compressed
+[495/920] wiping_tape_0417_b/demo0/collection_1776406014.hdf5  SKIP already compressed
+[496/920] wiping_tape_0417_b/demo0/collection_1776406076.hdf5  SKIP already compressed
+[497/920] wiping_tape_0417_b/demo0/collection_1776406187.hdf5  SKIP already compressed
+[498/920] wiping_tape_0417_b/demo0/collection_1776406358.hdf5  SKIP already compressed
+[499/920] wiping_tape_0417_b/demo0/collection_1776406248.hdf5  SKIP already compressed
+[500/920] wiping_tape_0417_b/demo0/collection_1776415030.hdf5  SKIP already compressed
+[501/920] wiping_tape_0417_b/demo0/collection_1776415076.hdf5  SKIP already compressed
+[502/920] wiping_tape_0417_b/demo0/collection_1776415121.hdf5  SKIP already compressed
+[503/920] wiping_tape_0417_b/demo0/collection_1776406410.hdf5  SKIP already compressed
+[504/920] wiping_tape_0417_b/demo0/collection_1776414868.hdf5  SKIP already compressed
+[505/920] wiping_tape_0417_b/demo0/collection_1776414969.hdf5  SKIP already compressed
+[506/920] wiping_tape_0417_b/demo0/collection_1776415162.hdf5  SKIP already compressed
+[507/920] wiping_tape_0417_b/demo0/collection_1776415307.hdf5  SKIP already compressed
+[508/920] wiping_tape_0417_b/demo0/collection_1776414912.hdf5  SKIP already compressed
+[509/920] wiping_tape_0417_b/demo0/collection_1776415358.hdf5  SKIP already compressed
+[510/920] wiping_tape_0417_b/demo0/collection_1776412264.hdf5  SKIP already compressed
+[511/920] wiping_tape_0417_b/demo0/collection_1776415568.hdf5  SKIP already compressed
+[512/920] wiping_tape_0417_b/demo0/collection_1776415409.hdf5  SKIP already compressed
+[513/920] wiping_tape_0417_b/demo0/collection_1776415635.hdf5  SKIP already compressed
+[514/920] wiping_tape_0417_b/demo0/collection_1776415744.hdf5  SKIP already compressed
+[515/920] wiping_tape_0417_b/demo0/collection_1776415848.hdf5  SKIP already compressed
+[516/920] wiping_tape_0417_b/demo0/collection_1776415459.hdf5  SKIP already compressed
+[517/920] wiping_tape_0417_b/demo0/collection_1776415509.hdf5  SKIP already compressed
+[518/920] wiping_tape_0417_b/demo0/collection_1776415697.hdf5  SKIP already compressed
+[519/920] wiping_tape_0417_b/demo0/collection_1776415797.hdf5  SKIP already compressed
+[520/920] wiping_tape_0417_b/demo0/collection_1776416039.hdf5  SKIP already compressed
+[521/920] wiping_tape_0417_b/demo0/collection_1776416090.hdf5  SKIP already compressed
+[522/920] wiping_tape_0417_b/demo0/collection_1776416142.hdf5  SKIP already compressed
+[523/920] wiping_tape_0417_b/demo0/collection_1776415897.hdf5  SKIP already compressed
+[524/920] wiping_tape_0417_b/demo0/collection_1776416383.hdf5  SKIP already compressed
+[525/920] wiping_tape_0417_b/demo0/collection_1776416425.hdf5  SKIP already compressed
+[526/920] wiping_tape_0417_b/demo0/collection_1776416472.hdf5  SKIP already compressed
+[527/920] wiping_tape_0417_b/demo0/collection_1776416587.hdf5  SKIP already compressed
+[528/920] wiping_tape_0417_b/demo0/collection_1776416637.hdf5  SKIP already compressed
+[529/920] wiping_tape_0417_b/demo0/collection_1776416680.hdf5  SKIP already compressed
+[530/920] wiping_tape_0417_b/demo0/collection_1776416527.hdf5  SKIP already compressed
+[531/920] wiping_tape_0417_b/demo0/collection_1776416183.hdf5  SKIP already compressed
+[532/920] wiping_tape_0417_b/demo0/collection_1776416276.hdf5  SKIP already compressed
+[533/920] wiping_tape_0417_b/demo0/collection_1776416233.hdf5  SKIP already compressed
+[534/920] wiping_tape_0417_b/demo0/collection_1776416337.hdf5  SKIP already compressed
+[535/920] wiping_tape_0417_b/demo0/collection_1776416787.hdf5  SKIP already compressed
+[536/920] wiping_tape_0417_b/demo0/collection_1776416731.hdf5  SKIP already compressed
+[537/920] wiping_tape_0417_b/demo0/collection_1776416951.hdf5  SKIP already compressed
+[538/920] wiping_tape_0417_b/demo0/collection_1776417253.hdf5  SKIP already compressed
+[539/920] wiping_tape_0417_b/demo0/collection_1776417348.hdf5  SKIP already compressed
+[540/920] wiping_tape_0417_b/demo0/collection_1776417299.hdf5  SKIP already compressed
+[541/920] wiping_tape_0417_b/demo0/collection_1776417001.hdf5  SKIP already compressed
+[542/920] wiping_tape_0420_a/demo0/collection_1776653022.hdf5  SKIP already compressed
+[543/920] wiping_tape_0420_a/demo0/collection_1776653056.hdf5  SKIP already compressed
+[544/920] wiping_tape_0420_a/demo0/collection_1776653459.hdf5  SKIP already compressed
+[545/920] wiping_tape_0417_b/demo0/collection_1776417053.hdf5  SKIP already compressed
+[546/920] wiping_tape_0417_b/demo0/collection_1776417102.hdf5  SKIP already compressed
+[547/920] wiping_tape_0417_b/demo0/collection_1776417155.hdf5  SKIP already compressed
+[548/920] wiping_tape_0417_b/demo0/collection_1776417211.hdf5  SKIP already compressed
+[549/920] wiping_tape_0420_a/demo0/collection_1776655625.hdf5  SKIP already compressed
+[550/920] wiping_tape_0420_a/demo0/collection_1776655563.hdf5  SKIP already compressed
+[551/920] wiping_tape_0420_a/demo0/collection_1776663310.hdf5  SKIP already compressed
+[552/920] wiping_tape_0420_a/demo0/collection_1776654331.hdf5  SKIP already compressed
+[553/920] wiping_tape_0420_a/demo0/collection_1776663433.hdf5  SKIP already compressed
+[554/920] wiping_tape_0420_a/demo0/collection_1776663485.hdf5  SKIP already compressed
+[555/920] wiping_tape_0420_a/demo0/collection_1776663527.hdf5  SKIP already compressed
+[556/920] wiping_tape_0420_a/demo0/collection_1776663704.hdf5  SKIP already compressed
+[557/920] wiping_tape_0420_a/demo0/collection_1776664040.hdf5  SKIP already compressed
+[558/920] wiping_tape_0420_a/demo0/collection_1776664937.hdf5  SKIP already compressed
+[559/920] wiping_tape_0420_a/demo0/collection_1776664820.hdf5  SKIP already compressed
+[560/920] wiping_tape_0420_a/demo0/collection_1776663573.hdf5  SKIP already compressed
+[561/920] wiping_tape_0420_a/demo0/collection_1776664698.hdf5  SKIP already compressed
+[562/920] wiping_tape_0420_a/demo0/collection_1776664859.hdf5  SKIP already compressed
+[563/920] wiping_tape_0420_a/demo0/collection_1776664900.hdf5  SKIP already compressed
+[564/920] wiping_tape_0420_a/demo0/collection_1776664978.hdf5  SKIP already compressed
+[565/920] wiping_tape_0420_a/demo0/collection_1776665073.hdf5  SKIP already compressed
+[566/920] wiping_tape_0420_a/demo0/collection_1776665030.hdf5  SKIP already compressed
+[567/920] wiping_tape_0420_a/demo0/collection_1776666207.hdf5  SKIP already compressed
+[568/920] wiping_tape_0420_a/demo0/collection_1776665177.hdf5  SKIP already compressed
+[569/920] wiping_tape_0420_a/demo0/collection_1776666780.hdf5  SKIP already compressed
+[570/920] wiping_tape_0420_a/demo0/collection_1776667174.hdf5  SKIP already compressed
+[571/920] wiping_tape_0420_a/demo0/collection_1776665228.hdf5  SKIP already compressed
+[572/920] wiping_tape_0420_a/demo0/collection_1776667206.hdf5  SKIP already compressed
+[573/920] wiping_tape_0420_a/demo0/collection_1776665272.hdf5  SKIP already compressed
+[574/920] wiping_tape_0420_a/demo0/collection_1776665425.hdf5  SKIP already compressed
+[575/920] wiping_tape_0420_a/demo0/collection_1776667346.hdf5  SKIP already compressed
+[576/920] wiping_tape_0420_a/demo0/collection_1776667286.hdf5  SKIP already compressed
+[577/920] wiping_tape_0420_a/demo0/collection_1776665734.hdf5  SKIP already compressed
+[578/920] wiping_tape_0420_a/demo0/collection_1776677923.hdf5  SKIP already compressed
+[579/920] wiping_tape_0420_a/demo0/collection_1776667245.hdf5  SKIP already compressed
+[580/920] wiping_tape_0421_a/demo0/collection_1776736981.hdf5  SKIP already compressed
+[581/920] wiping_tape_0421_a/demo0/collection_1776737047.hdf5  SKIP already compressed
+[582/920] wiping_tape_0420_a/demo0/collection_1776676982.hdf5  SKIP already compressed
+[583/920] wiping_tape_0420_a/demo0/collection_1776678421.hdf5  SKIP already compressed
+[584/920] wiping_tape_0420_a/demo0/collection_1776678463.hdf5  SKIP already compressed
+[585/920] wiping_tape_0421_a/demo0/collection_1776737111.hdf5  SKIP already compressed
+[586/920] wiping_tape_0421_a/demo0/collection_1776737179.hdf5  SKIP already compressed
+[587/920] wiping_tape_0421_a/demo0/collection_1776737300.hdf5  SKIP already compressed
+[588/920] wiping_tape_0421_a/demo0/collection_1776737361.hdf5  SKIP already compressed
+[589/920] wiping_tape_0421_a/demo0/collection_1776737238.hdf5  SKIP already compressed
+[590/920] wiping_tape_0421_a/demo0/collection_1776737673.hdf5  SKIP already compressed
+[591/920] wiping_tape_0421_a/demo0/collection_1776737798.hdf5  SKIP already compressed
+[592/920] wiping_tape_0421_a/demo0/collection_1776737731.hdf5  SKIP already compressed
+[593/920] wiping_tape_0421_a/demo0/collection_1776737428.hdf5  SKIP already compressed
+[594/920] wiping_tape_0421_a/demo0/collection_1776737485.hdf5  SKIP already compressed
+[595/920] wiping_tape_0421_a/demo0/collection_1776737538.hdf5  SKIP already compressed
+[596/920] wiping_tape_0421_a/demo0/collection_1776737610.hdf5  SKIP already compressed
+[597/920] wiping_tape_0421_a/demo0/collection_1776737915.hdf5  SKIP already compressed
+[598/920] wiping_tape_0421_a/demo0/collection_1776738033.hdf5  SKIP already compressed
+[599/920] wiping_tape_0421_a/demo0/collection_1776737968.hdf5  SKIP already compressed
+[600/920] wiping_tape_0421_a/demo0/collection_1776737861.hdf5  SKIP already compressed
+[601/920] wiping_tape_0421_a/demo0/collection_1776738324.hdf5  SKIP already compressed
+[602/920] wiping_tape_0421_a/demo0/collection_1776738845.hdf5  SKIP already compressed
+[603/920] wiping_tape_0421_a/demo0/collection_1776738902.hdf5  SKIP already compressed
+[604/920] wiping_tape_0421_a/demo0/collection_1776739877.hdf5  SKIP already compressed
+[605/920] wiping_tape_0421_a/demo0/collection_1776740650.hdf5  SKIP already compressed
+[606/920] wiping_tape_0421_a/demo0/collection_1776738161.hdf5  SKIP already compressed
+[607/920] wiping_tape_0421_a/demo0/collection_1776738270.hdf5  SKIP already compressed
+[608/920] wiping_tape_0421_a/demo0/collection_1776738218.hdf5  SKIP already compressed
+[609/920] wiping_tape_0421_a/demo0/collection_1776738094.hdf5  SKIP already compressed
+[610/920] wiping_tape_0421_a/demo0/collection_1776749995.hdf5  SKIP already compressed
+[611/920] wiping_tape_0421_a/demo0/collection_1776739406.hdf5  SKIP already compressed
+[612/920] wiping_tape_0421_a/demo0/collection_1776750045.hdf5  SKIP already compressed
+[613/920] wiping_tape_0421_a/demo0/collection_1776750956.hdf5  SKIP already compressed
+[614/920] wiping_tape_0421_a/demo0/collection_1776753664.hdf5  SKIP already compressed
+[615/920] wiping_tape_0421_a/demo0/collection_1776751679.hdf5  SKIP already compressed
+[616/920] wiping_tape_0421_a/demo0/collection_1776751877.hdf5  SKIP already compressed
+[617/920] wiping_tape_0421_a/demo0/collection_1776751634.hdf5  SKIP already compressed
+[618/920] wiping_tape_0421_a/demo0/collection_1776752100.hdf5  SKIP already compressed
+[619/920] wiping_tape_0421_a/demo0/collection_1776753742.hdf5  SKIP already compressed
+[620/920] wiping_tape_0421_a/demo0/collection_1776757345.hdf5  SKIP already compressed
+[621/920] wiping_tape_0421_a/demo0/collection_1776753703.hdf5  SKIP already compressed
+[622/920] wiping_tape_0421_a/demo0/collection_1776758256.hdf5  SKIP already compressed
+[623/920] wiping_tape_0421_a/demo0/collection_1776759143.hdf5  SKIP already compressed
+[624/920] wiping_tape_0421_a/demo0/collection_1776759195.hdf5  SKIP already compressed
+[625/920] wiping_tape_0421_a/demo0/collection_1776758117.hdf5  SKIP already compressed
+[626/920] wiping_tape_0421_a/demo0/collection_1776759231.hdf5  SKIP already compressed
+[627/920] wiping_tape_0421_a/demo0/collection_1776757749.hdf5  SKIP already compressed
+[628/920] wiping_tape_0421_a/demo0/collection_1776758048.hdf5  SKIP already compressed
+[629/920] wiping_tape_0421_a/demo0/collection_1776757511.hdf5  SKIP already compressed
+[630/920] wiping_tape_0421_a/demo0/collection_1776759530.hdf5  SKIP already compressed
+[631/920] wiping_tape_0421_a/demo0/collection_1776759578.hdf5  SKIP already compressed
+[632/920] wiping_tape_0421_a/demo0/collection_1776757472.hdf5  SKIP already compressed
+[633/920] wiping_tape_0421_a/demo0/collection_1776759685.hdf5  SKIP already compressed
+[634/920] wiping_tape_0421_a/demo0/collection_1776759857.hdf5  SKIP already compressed
+[635/920] wiping_tape_0421_a/demo0/collection_1776759905.hdf5  SKIP already compressed
+[636/920] wiping_tape_0421_a/demo0/collection_1776759990.hdf5  SKIP already compressed
+[637/920] wiping_tape_0421_a/demo0/collection_1776759620.hdf5  SKIP already compressed
+[638/920] wiping_tape_0421_a/demo0/collection_1776760042.hdf5  SKIP already compressed
+[639/920] wiping_tape_0421_a/demo0/collection_1776760090.hdf5  SKIP already compressed
+[640/920] wiping_tape_0421_a/demo0/collection_1776759731.hdf5  SKIP already compressed
+[641/920] wiping_tape_0421_a/demo0/collection_1776759770.hdf5  SKIP already compressed
+[642/920] wiping_tape_0421_a/demo0/collection_1776760647.hdf5  SKIP already compressed
+[643/920] wiping_tape_0421_a/demo0/collection_1776759947.hdf5  SKIP already compressed
+[644/920] wiping_tape_0421_a/demo0/collection_1776759818.hdf5  SKIP already compressed
+[645/920] wiping_tape_0421_a/demo0/collection_1776760767.hdf5  SKIP already compressed
+[646/920] wiping_tape_0421_a/demo0/collection_1776760729.hdf5  SKIP already compressed
+[647/920] wiping_tape_0428_a/demo0/collection_1777356582.hdf5  SKIP already compressed
+[648/920] wiping_tape_0421_a/demo0/collection_1776760689.hdf5  SKIP already compressed
+[649/920] wiping_tape_0428_a/demo0/collection_1777356718.hdf5  SKIP already compressed
+[650/920] wiping_tape_0428_a/demo0/collection_1777356627.hdf5  SKIP already compressed
+[651/920] wiping_tape_0428_a/demo0/collection_1777357285.hdf5  SKIP already compressed
+[652/920] wiping_tape_0421_a/demo0/collection_1776760878.hdf5  SKIP already compressed
+[653/920] wiping_tape_0428_a/demo0/collection_1777356540.hdf5  SKIP already compressed
+[654/920] wiping_tape_0428_a/demo0/collection_1777357367.hdf5  SKIP already compressed
+[655/920] wiping_tape_0428_a/demo0/collection_1777357441.hdf5  SKIP already compressed
+[656/920] wiping_tape_0428_a/demo0/collection_1777357405.hdf5  SKIP already compressed
+[657/920] wiping_tape_0428_a/demo0/collection_1777357329.hdf5  SKIP already compressed
+[658/920] wiping_tape_0428_a/demo0/collection_1777356661.hdf5  SKIP already compressed
+[659/920] wiping_tape_0428_a/demo0/collection_1777356758.hdf5  SKIP already compressed
+[660/920] wiping_tape_0428_a/demo0/collection_1777357556.hdf5  SKIP already compressed
+[661/920] wiping_tape_0428_a/demo0/collection_1777357598.hdf5  SKIP already compressed
+[662/920] wiping_tape_0428_a/demo0/collection_1777357635.hdf5  SKIP already compressed
+[663/920] wiping_tape_0428_a/demo0/collection_1777357485.hdf5  SKIP already compressed
+[664/920] wiping_tape_0428_a/demo0/collection_1777357517.hdf5  SKIP already compressed
+[665/920] wiping_tape_0428_a/demo0/collection_1777357800.hdf5  SKIP already compressed
+[666/920] wiping_tape_0428_a/demo0/collection_1777357832.hdf5  SKIP already compressed
+[667/920] wiping_tape_0428_a/demo0/collection_1777357964.hdf5  SKIP already compressed
+[668/920] wiping_tape_0428_a/demo0/collection_1777357671.hdf5  SKIP already compressed
+[669/920] wiping_tape_0428_a/demo0/collection_1777357705.hdf5  SKIP already compressed
+[670/920] wiping_tape_0428_a/demo0/collection_1777357765.hdf5  SKIP already compressed
+[671/920] wiping_tape_0428_a/demo0/collection_1777358001.hdf5  SKIP already compressed
+[672/920] wiping_tape_0428_a/demo0/collection_1777358081.hdf5  SKIP already compressed
+[673/920] wiping_tape_0428_a/demo0/collection_1777358118.hdf5  SKIP already compressed
+[674/920] wiping_tape_0428_a/demo0/collection_1777358344.hdf5  SKIP already compressed
+[675/920] wiping_tape_0428_a/demo0/collection_1777358041.hdf5  SKIP already compressed
+[676/920] wiping_tape_0428_a/demo0/collection_1777358154.hdf5  SKIP already compressed
+[677/920] wiping_tape_0428_a/demo0/collection_1777358227.hdf5  SKIP already compressed
+[678/920] wiping_tape_0428_a/demo0/collection_1777358298.hdf5  SKIP already compressed
+[679/920] wiping_tape_0428_a/demo0/collection_1777358412.hdf5  SKIP already compressed
+[680/920] wiping_tape_0428_a/demo0/collection_1777358195.hdf5  SKIP already compressed
+[681/920] wiping_tape_0428_a/demo0/collection_1777358264.hdf5  SKIP already compressed
+[682/920] wiping_tape_0428_a/demo0/collection_1777358597.hdf5  SKIP already compressed
+[683/920] wiping_tape_0428_a/demo0/collection_1777358379.hdf5  SKIP already compressed
+[684/920] wiping_tape_0428_a/demo0/collection_1777358447.hdf5  SKIP already compressed
+[685/920] wiping_tape_0428_a/demo0/collection_1777358477.hdf5  SKIP already compressed
+[686/920] wiping_tape_0428_a/demo0/collection_1777358642.hdf5  SKIP already compressed
+[687/920] wiping_tape_0428_a/demo0/collection_1777358513.hdf5  SKIP already compressed
+[688/920] wiping_tape_0428_a/demo0/collection_1777358678.hdf5  SKIP already compressed
+[689/920] wiping_tape_0428_a/demo0/collection_1777358557.hdf5  SKIP already compressed
+[690/920] wiping_tape_0428_a/demo0/collection_1777358715.hdf5  SKIP already compressed
+[691/920] wiping_tape_0428_a/demo0/collection_1777359470.hdf5  SKIP already compressed
+[692/920] wiping_tape_0428_a/demo0/collection_1777358752.hdf5  SKIP already compressed
+[693/920] wiping_tape_0428_a/demo0/collection_1777358947.hdf5  SKIP already compressed
+[694/920] wiping_tape_0428_a/demo0/collection_1777358985.hdf5  SKIP already compressed
+[695/920] wiping_tape_0428_a/demo0/collection_1777359334.hdf5  SKIP already compressed
+[696/920] wiping_tape_0428_a/demo0/collection_1777359504.hdf5  SKIP already compressed
+[697/920] wiping_tape_0428_a/demo0/collection_1777359400.hdf5  SKIP already compressed
+[698/920] wiping_tape_0428_a/demo0/collection_1777359365.hdf5  SKIP already compressed
+[699/920] wiping_tape_0428_a/demo0/collection_1777359434.hdf5  SKIP already compressed
+[700/920] wiping_tape_0428_a/demo0/collection_1777360065.hdf5  SKIP already compressed
+[701/920] wiping_tape_0428_a/demo0/collection_1777359929.hdf5  SKIP already compressed
+[702/920] wiping_tape_0428_a/demo0/collection_1777359964.hdf5  SKIP already compressed
+[703/920] wiping_tape_0428_a/demo0/collection_1777359994.hdf5  SKIP already compressed
+[704/920] wiping_tape_0428_a/demo0/collection_1777360227.hdf5  SKIP already compressed
+[705/920] wiping_tape_0428_a/demo0/collection_1777360028.hdf5  SKIP already compressed
+[706/920] wiping_tape_0428_a/demo0/collection_1777360109.hdf5  SKIP already compressed
+[707/920] wiping_tape_0428_a/demo0/collection_1777360189.hdf5  SKIP already compressed
+[708/920] wiping_tape_0428_a/demo0/collection_1777360147.hdf5  SKIP already compressed
+[709/920] wiping_tape_0428_a/demo0/collection_1777360265.hdf5  SKIP already compressed
+[710/920] wiping_tape_0428_a/demo0/collection_1777360400.hdf5  SKIP already compressed
+[711/920] wiping_tape_0428_a/demo0/collection_1777360304.hdf5  SKIP already compressed
+[712/920] wiping_tape_0428_a/demo0/collection_1777362853.hdf5  SKIP already compressed
+[713/920] wiping_tape_0428_a/demo0/collection_1777360439.hdf5  SKIP already compressed
+[714/920] wiping_tape_0428_a/demo0/collection_1777360353.hdf5  SKIP already compressed
+[715/920] wiping_tape_0428_a/demo0/collection_1777362702.hdf5  SKIP already compressed
+[716/920] wiping_tape_0428_a/demo0/collection_1777362820.hdf5  SKIP already compressed
+[717/920] wiping_tape_0428_a/demo0/collection_1777362741.hdf5  SKIP already compressed
+[718/920] wiping_tape_0428_a/demo0/collection_1777362781.hdf5  SKIP already compressed
+[719/920] wiping_tape_0428_a/demo0/collection_1777362944.hdf5  SKIP already compressed
+[720/920] wiping_tape_0428_a/demo0/collection_1777362909.hdf5  SKIP already compressed
+[721/920] wiping_tape_0428_a/demo0/collection_1777363218.hdf5  SKIP already compressed
+[722/920] wiping_tape_0428_a/demo0/collection_1777363104.hdf5  SKIP already compressed
+[723/920] wiping_tape_0428_a/demo0/collection_1777362984.hdf5  SKIP already compressed
+[724/920] wiping_tape_0428_a/demo0/collection_1777363021.hdf5  SKIP already compressed
+[725/920] wiping_tape_0428_a/demo0/collection_1777363148.hdf5  SKIP already compressed
+[726/920] wiping_tape_0428_a/demo0/collection_1777363063.hdf5  SKIP already compressed
+[727/920] wiping_tape_0428_a/demo0/collection_1777363369.hdf5  SKIP already compressed
+[728/920] wiping_tape_0428_a/demo0/collection_1777363181.hdf5  SKIP already compressed
+[729/920] wiping_tape_0428_a/demo0/collection_1777363580.hdf5  SKIP already compressed
+[730/920] wiping_tape_0428_a/demo0/collection_1777363253.hdf5  SKIP already compressed
+[731/920] wiping_tape_0428_a/demo0/collection_1777363405.hdf5  SKIP already compressed
+[732/920] wiping_tape_0428_a/demo0/collection_1777363657.hdf5  SKIP already compressed
+[733/920] wiping_tape_0428_a/demo0/collection_1777363434.hdf5  SKIP already compressed
+[734/920] wiping_tape_0428_a/demo0/collection_1777363468.hdf5  SKIP already compressed
+[735/920] wiping_tape_0428_a/demo0/collection_1777363546.hdf5  SKIP already compressed
+[736/920] wiping_tape_0428_a/demo0/collection_1777363503.hdf5  SKIP already compressed
+[737/920] wiping_tape_0428_a/demo0/collection_1777363620.hdf5  SKIP already compressed
+[738/920] wiping_tape_0428_a/demo0/collection_1777363767.hdf5  SKIP already compressed
+[739/920] wiping_tape_0428_a/demo0/collection_1777363801.hdf5  SKIP already compressed
+[740/920] wiping_tape_0428_a/demo0/collection_1777363833.hdf5  SKIP already compressed
+[741/920] wiping_tape_0428_a/demo0/collection_1777363870.hdf5  SKIP already compressed
+[742/920] wiping_tape_0428_a/demo0/collection_1777363908.hdf5  SKIP already compressed
+[743/920] wiping_tape_0428_a/demo0/collection_1777364208.hdf5  SKIP already compressed
+[744/920] wiping_tape_0428_a/demo0/collection_1777364172.hdf5  SKIP already compressed
+[745/920] wiping_tape_0428_a/demo0/collection_1777363998.hdf5  SKIP already compressed
+[746/920] wiping_tape_0428_a/demo0/collection_1777363951.hdf5  SKIP already compressed
+[747/920] wiping_tape_0428_a/demo0/collection_1777364050.hdf5  SKIP already compressed
+[748/920] wiping_tape_0428_a/demo0/collection_1777364245.hdf5  SKIP already compressed
+[749/920] wiping_tape_0428_a/demo0/collection_1777364284.hdf5  SKIP already compressed
+[750/920] wiping_tape_0428_a/demo0/collection_1777364405.hdf5  SKIP already compressed
+[751/920] wiping_tape_0428_a/demo0/collection_1777364366.hdf5  SKIP already compressed
+[752/920] wiping_tape_0428_a/demo0/collection_1777364328.hdf5  SKIP already compressed
+[753/920] wiping_tape_0428_a/demo0/collection_1777364439.hdf5  SKIP already compressed
+[754/920] wiping_tape_0428_a/demo0/collection_1777365221.hdf5  SKIP already compressed
+[755/920] wiping_tape_0428_a/demo0/collection_1777364475.hdf5  SKIP already compressed
+[756/920] wiping_tape_0428_a/demo0/collection_1777365284.hdf5  SKIP already compressed
+[757/920] wiping_tape_0428_a/demo0/collection_1777365340.hdf5  SKIP already compressed
+[758/920] wiping_tape_0428_a/demo0/collection_1777365413.hdf5  SKIP already compressed
+[759/920] wiping_tape_0428_a/demo0/collection_1777365451.hdf5  SKIP already compressed
+[760/920] wiping_tape_0428_a/demo0/collection_1777365489.hdf5  SKIP already compressed
+[761/920] wiping_tape_0428_a/demo0/collection_1777365526.hdf5  SKIP already compressed
+[762/920] wiping_tape_0428_a/demo0/collection_1777365653.hdf5  SKIP already compressed
+[763/920] wiping_tape_0428_a/demo0/collection_1777365568.hdf5  SKIP already compressed
+[764/920] wiping_tape_0428_a/demo0/collection_1777365615.hdf5  SKIP already compressed
+[765/920] wiping_tape_0428_a/demo0/collection_1777365687.hdf5  SKIP already compressed
+[766/920] wiping_tape_0428_a/demo0/collection_1777365884.hdf5  SKIP already compressed
+[767/920] wiping_tape_0428_a/demo0/collection_1777365917.hdf5  SKIP already compressed
+[768/920] wiping_tape_0428_a/demo0/collection_1777365963.hdf5  SKIP already compressed
+[769/920] wiping_tape_0428_a/demo0/collection_1777365999.hdf5  SKIP already compressed
+[770/920] wiping_tape_0428_a/demo0/collection_1777366350.hdf5  3.11→0.76 GB  saved 75.5%  (24.0s)
+[771/920] wiping_tape_0428_a/demo0/collection_1777366316.hdf5  3.25→0.80 GB  saved 75.3%  (25.3s)
+[772/920] wiping_tape_0428_a/demo0/collection_1777366122.hdf5  3.34→0.83 GB  saved 75.2%  (26.3s)
+[773/920] wiping_tape_0428_a/demo0/collection_1777366281.hdf5  3.46→0.85 GB  saved 75.4%  (26.8s)
+[774/920] wiping_tape_0428_a/demo0/collection_1777366079.hdf5  3.44→0.85 GB  saved 75.2%  (26.9s)
+[775/920] wiping_tape_0428_a/demo0/collection_1777366212.hdf5  4.29→1.06 GB  saved 75.3%  (32.9s)
+[776/920] wiping_tape_0428_a/demo0/collection_1777366043.hdf5  4.15→1.03 GB  saved 75.3%  (33.0s)
+[777/920] wiping_tape_0428_a/demo0/collection_1777366165.hdf5  4.80→1.18 GB  saved 75.3%  (36.5s)
+[778/920] wiping_tape_0428_a/demo0/collection_1777366382.hdf5  3.26→0.81 GB  saved 75.2%  (25.7s)
+[779/920] wiping_tape_0428_a/demo0/collection_1777366528.hdf5  3.31→0.82 GB  saved 75.3%  (25.7s)
+[780/920] wiping_tape_0428_a/demo0/collection_1777366417.hdf5  3.79→0.93 GB  saved 75.3%  (29.5s)
+[781/920] wiping_tape_0428_a/demo0/collection_1777366450.hdf5  4.12→1.02 GB  saved 75.3%  (32.1s)
+[782/920] wiping_tape_0428_a/demo0/collection_1777367853.hdf5  3.63→0.89 GB  saved 75.3%  (28.0s)
+[783/920] wiping_tape_0428_a/demo0/collection_1777366487.hdf5  4.37→1.08 GB  saved 75.2%  (34.2s)
+[784/920] wiping_tape_0428_a/demo0/collection_1777367906.hdf5  3.78→0.93 GB  saved 75.4%  (29.1s)
+[785/920] wiping_tape_0428_a/demo0/collection_1777367943.hdf5  3.70→0.92 GB  saved 75.2%  (28.5s)
+[786/920] wiping_tape_0428_a/demo0/collection_1777367982.hdf5  3.56→0.88 GB  saved 75.4%  (28.1s)
+[787/920] wiping_tape_0428_a/demo0/collection_1777368051.hdf5  3.23→0.80 GB  saved 75.3%  (25.0s)
+[788/920] wiping_tape_0428_a/demo0/collection_1777368014.hdf5  3.71→0.92 GB  saved 75.3%  (29.1s)
+[789/920] wiping_tape_0428_a/demo0/collection_1777368081.hdf5  3.65→0.90 GB  saved 75.4%  (29.3s)
+[790/920] wiping_tape_0428_a/demo0/collection_1777368118.hdf5  3.75→0.93 GB  saved 75.3%  (31.3s)
+[791/920] wiping_tape_0428_a/demo0/collection_1777368189.hdf5  3.67→0.91 GB  saved 75.3%  (30.2s)
+[792/920] wiping_tape_0428_a/demo0/collection_1777368227.hdf5  3.43→0.85 GB  saved 75.3%  (27.4s)
+[793/920] wiping_tape_0428_a/demo0/collection_1777368154.hdf5  4.34→1.07 GB  saved 75.3%  (36.1s)
+[794/920] wiping_tape_0428_a/demo0/collection_1777368294.hdf5  3.37→0.83 GB  saved 75.3%  (37.7s)
+[795/920] wiping_tape_0428_a/demo0/collection_1777368322.hdf5  3.56→0.88 GB  saved 75.4%  (37.9s)
+[796/920] wiping_tape_0428_a/demo0/collection_1777368350.hdf5  3.50→0.86 GB  saved 75.3%  (35.4s)
+[797/920] wiping_tape_0428_a/demo0/collection_1777368264.hdf5  4.17→1.03 GB  saved 75.3%  (49.3s)
+[798/920] wiping_tape_0428_a/demo0/collection_1777368443.hdf5  3.81→0.94 GB  saved 75.3%  (40.1s)
+[799/920] wiping_tape_0429_a/demo1/collection_1777428860.hdf5  4.05→1.01 GB  saved 75.1%  (42.7s)
+[800/920] wiping_tape_0429_a/demo1/collection_1777428899.hdf5  3.99→0.99 GB  saved 75.3%  (39.9s)
+[801/920] wiping_tape_0429_a/demo1/collection_1777428808.hdf5  4.69→1.17 GB  saved 75.1%  (53.3s)
+[802/920] wiping_tape_0429_a/demo1/collection_1777428980.hdf5  4.16→1.03 GB  saved 75.3%  (46.6s)
+[803/920] wiping_tape_0429_a/demo1/collection_1777428939.hdf5  4.30→1.06 GB  saved 75.3%  (49.7s)
+[804/920] wiping_tape_0429_a/demo1/collection_1777429021.hdf5  4.63→1.15 GB  saved 75.2%  (53.6s)
+[805/920] wiping_tape_0429_a/demo1/collection_1777429210.hdf5  4.35→1.07 GB  saved 75.4%  (43.1s)
+[806/920] wiping_tape_0429_a/demo1/collection_1777429250.hdf5  4.32→1.07 GB  saved 75.3%  (43.3s)
+[807/920] wiping_tape_0429_a/demo1/collection_1777429112.hdf5  4.87→1.21 GB  saved 75.3%  (57.2s)
+[808/920] wiping_tape_0429_a/demo1/collection_1777429067.hdf5  5.36→1.32 GB  saved 75.3%  (65.5s)
+[809/920] wiping_tape_0429_a/demo1/collection_1777429292.hdf5  4.45→1.09 GB  saved 75.4%  (52.5s)
+[810/920] wiping_tape_0429_a/demo1/collection_1777429334.hdf5  5.00→1.24 GB  saved 75.3%  (59.6s)
+[811/920] wiping_tape_0429_a/demo1/collection_1777429547.hdf5  4.58→1.13 GB  saved 75.3%  (46.9s)
+[812/920] wiping_tape_0429_a/demo1/collection_1777429381.hdf5  5.08→1.26 GB  saved 75.3%  (60.4s)
+[813/920] wiping_tape_0429_a/demo1/collection_1777429444.hdf5  5.03→1.25 GB  saved 75.2%  (55.9s)
+[814/920] wiping_tape_0429_a/demo1/collection_1777429820.hdf5  4.28→1.06 GB  saved 75.3%  (39.8s)
+[815/920] wiping_tape_0429_a/demo1/collection_1777429593.hdf5  5.12→1.26 GB  saved 75.3%  (53.4s)
+[816/920] wiping_tape_0429_a/demo1/collection_1777429493.hdf5  6.24→1.54 GB  saved 75.3%  (70.8s)
+[817/920] wiping_tape_0429_a/demo1/collection_1777429641.hdf5  5.71→1.41 GB  saved 75.3%  (59.3s)
+[818/920] wiping_tape_0429_a/demo1/collection_1777429858.hdf5  4.14→1.03 GB  saved 75.2%  (48.3s)
+[819/920] wiping_tape_0429_a/demo1/collection_1777429951.hdf5  4.18→1.03 GB  saved 75.3%  (48.1s)
+[820/920] wiping_tape_0429_a/demo1/collection_1777430036.hdf5  3.99→0.99 GB  saved 75.3%  (41.5s)
+[821/920] wiping_tape_0429_a/demo1/collection_1777429994.hdf5  4.22→1.05 GB  saved 75.2%  (48.4s)
+[822/920] wiping_tape_0429_a/demo1/collection_1777430124.hdf5  3.93→0.97 GB  saved 75.3%  (38.9s)
+[823/920] wiping_tape_0429_a/demo1/collection_1777429907.hdf5  5.46→1.35 GB  saved 75.3%  (65.9s)
+[824/920] wiping_tape_0429_a/demo1/collection_1777430085.hdf5  5.09→1.25 GB  saved 75.3%  (57.2s)
+[825/920] wiping_tape_0429_a/demo1/collection_1777430188.hdf5  4.47→1.11 GB  saved 75.2%  (49.1s)
+[826/920] wiping_tape_0429_a/demo1/collection_1777430329.hdf5  4.59→1.14 GB  saved 75.3%  (51.6s)
+[827/920] wiping_tape_0429_a/demo1/collection_1777430467.hdf5  4.01→0.99 GB  saved 75.3%  (39.9s)
+[828/920] wiping_tape_0429_a/demo1/collection_1777430235.hdf5  5.12→1.27 GB  saved 75.2%  (61.1s)
+[829/920] wiping_tape_0429_a/demo1/collection_1777430378.hdf5  4.99→1.23 GB  saved 75.4%  (54.8s)
+[830/920] wiping_tape_0429_a/demo1/collection_1777430420.hdf5  4.87→1.21 GB  saved 75.2%  (54.7s)
+[831/920] wiping_tape_0429_a/demo1/collection_1777430282.hdf5  5.50→1.36 GB  saved 75.3%  (67.8s)
+[832/920] wiping_tape_0429_a/demo1/collection_1777430571.hdf5  4.50→1.11 GB  saved 75.3%  (47.4s)
+[833/920] wiping_tape_0429_a/demo1/collection_1777430614.hdf5  4.74→1.17 GB  saved 75.3%  (50.9s)
+[834/920] wiping_tape_0429_a/demo1/collection_1777430892.hdf5  3.95→0.98 GB  saved 75.2%  (47.0s)
+[835/920] wiping_tape_0429_a/demo1/collection_1777430838.hdf5  4.29→1.06 GB  saved 75.3%  (51.2s)
+[836/920] wiping_tape_0429_a/demo1/collection_1777430794.hdf5  4.28→1.06 GB  saved 75.4%  (54.1s)
+[837/920] wiping_tape_0429_a/demo1/collection_1777431088.hdf5  3.95→0.97 GB  saved 75.4%  (41.6s)
+[838/920] wiping_tape_0429_a/demo1/collection_1777430943.hdf5  4.65→1.15 GB  saved 75.4%  (60.0s)
+[839/920] wiping_tape_0429_a/demo1/collection_1777430993.hdf5  4.33→1.07 GB  saved 75.2%  (53.5s)
+[840/920] wiping_tape_0429_a/demo1/collection_1777431037.hdf5  4.47→1.11 GB  saved 75.2%  (53.0s)
+[841/920] wiping_tape_0429_a/demo1/collection_1777431153.hdf5  4.30→1.06 GB  saved 75.3%  (45.5s)
+[842/920] wiping_tape_0429_a/demo1/collection_1777431192.hdf5  4.16→1.03 GB  saved 75.2%  (49.8s)
+[843/920] wiping_tape_0429_a/demo1/collection_1777431645.hdf5  3.78→0.94 GB  saved 75.2%  (35.9s)
+[844/920] wiping_tape_0429_a/demo1/collection_1777431604.hdf5  3.90→0.96 GB  saved 75.3%  (37.3s)
+[845/920] wiping_tape_0429_a/demo1/collection_1777431552.hdf5  4.14→1.02 GB  saved 75.2%  (39.7s)
+[846/920] wiping_tape_0429_a/demo1/collection_1777431418.hdf5  4.47→1.11 GB  saved 75.2%  (51.4s)
+[847/920] wiping_tape_0429_a/demo1/collection_1777431687.hdf5  4.55→1.13 GB  saved 75.3%  (41.2s)
+[848/920] wiping_tape_0429_a/demo1/collection_1777431509.hdf5  4.74→1.18 GB  saved 75.2%  (49.9s)
+[849/920] wiping_tape_0429_a/demo1/collection_1777431467.hdf5  4.97→1.22 GB  saved 75.4%  (54.1s)
+[850/920] wiping_tape_0429_a/demo1/collection_1777431735.hdf5  4.17→1.03 GB  saved 75.3%  (40.4s)
+[851/920] wiping_tape_0429_a/demo1/collection_1777431801.hdf5  4.35→1.08 GB  saved 75.3%  (46.9s)
+[852/920] wiping_tape_0429_a/demo1/collection_1777432117.hdf5  3.86→0.95 GB  saved 75.3%  (41.5s)
+[853/920] wiping_tape_0429_a/demo1/collection_1777431852.hdf5  4.42→1.09 GB  saved 75.3%  (51.8s)
+[854/920] wiping_tape_0429_a/demo1/collection_1777431898.hdf5  4.26→1.05 GB  saved 75.4%  (50.1s)
+[855/920] wiping_tape_0429_a/demo1/collection_1777432160.hdf5  4.22→1.04 GB  saved 75.3%  (47.7s)
+[856/920] wiping_tape_0429_a/demo1/collection_1777432197.hdf5  4.27→1.06 GB  saved 75.3%  (47.5s)
+[857/920] wiping_tape_0429_a/demo1/collection_1777431947.hdf5  4.75→1.18 GB  saved 75.2%  (56.8s)
+[858/920] wiping_tape_0429_a/demo1/collection_1777440523.hdf5  4.15→1.03 GB  saved 75.2%  (48.7s)
+[859/920] wiping_tape_0429_a/demo1/collection_1777440596.hdf5  4.13→1.02 GB  saved 75.2%  (44.4s)
+[860/920] wiping_tape_0429_a/demo1/collection_1777440669.hdf5  4.05→1.01 GB  saved 75.2%  (43.3s)
+[861/920] wiping_tape_0429_a/demo1/collection_1777440563.hdf5  4.09→1.01 GB  saved 75.3%  (45.1s)
+[862/920] wiping_tape_0429_a/demo1/collection_1777440703.hdf5  4.03→1.00 GB  saved 75.2%  (38.3s)
+[863/920] wiping_tape_0429_a/demo1/collection_1777440637.hdf5  4.51→1.12 GB  saved 75.2%  (47.5s)
+[864/920] wiping_tape_0429_a/demo1/collection_1777440484.hdf5  4.88→1.22 GB  saved 75.1%  (57.7s)
+[865/920] wiping_tape_0429_a/demo1/collection_1777440437.hdf5  7.07→1.76 GB  saved 75.1%  (81.5s)
+[866/920] wiping_tape_0429_a/demo1/collection_1777440883.hdf5  3.52→0.87 GB  saved 75.3%  (38.9s)
+[867/920] wiping_tape_0429_a/demo1/collection_1777440803.hdf5  3.63→0.90 GB  saved 75.2%  (41.2s)
+[868/920] wiping_tape_0429_a/demo1/collection_1777440737.hdf5  3.91→0.97 GB  saved 75.2%  (44.7s)
+[869/920] wiping_tape_0429_a/demo1/collection_1777440769.hdf5  3.85→0.96 GB  saved 75.2%  (43.8s)
+[870/920] wiping_tape_0429_a/demo1/collection_1777440974.hdf5  3.95→0.98 GB  saved 75.2%  (39.6s)
+[871/920] wiping_tape_0429_a/demo1/collection_1777440838.hdf5  4.16→1.03 GB  saved 75.2%  (47.1s)
+[872/920] wiping_tape_0429_a/demo1/collection_1777440918.hdf5  4.40→1.09 GB  saved 75.2%  (47.4s)
+[873/920] wiping_tape_0429_a/demo1/collection_1777441010.hdf5  3.62→0.90 GB  saved 75.2%  (37.5s)
+[874/920] wiping_tape_0429_a/demo1/collection_1777441048.hdf5  3.39→0.84 GB  saved 75.3%  (39.6s)
+[875/920] wiping_tape_0429_a/demo1/collection_1777441203.hdf5  4.25→1.05 GB  saved 75.2%  (44.9s)
+[876/920] wiping_tape_0429_a/demo1/collection_1777441244.hdf5  4.35→1.08 GB  saved 75.2%  (46.6s)
+[877/920] wiping_tape_0429_a/demo1/collection_1777441288.hdf5  4.29→1.06 GB  saved 75.2%  (42.7s)
+[878/920] wiping_tape_0429_a/demo1/collection_1777441166.hdf5  4.43→1.10 GB  saved 75.2%  (50.5s)
+[879/920] wiping_tape_0429_a/demo1/collection_1777441089.hdf5  4.56→1.13 GB  saved 75.2%  (53.2s)
+[880/920] wiping_tape_0429_a/demo1/collection_1777441328.hdf5  4.11→1.02 GB  saved 75.2%  (33.3s)
+[881/920] wiping_tape_0429_a/demo1/collection_1777441129.hdf5  4.83→1.20 GB  saved 75.2%  (51.3s)
+[882/920] wiping_tape_0429_a/demo1/collection_1777441370.hdf5  3.90→0.96 GB  saved 75.3%  (48.8s)
+[883/920] wiping_tape_0429_a/demo1/collection_1777441494.hdf5  3.45→0.85 GB  saved 75.2%  (37.2s)
+[884/920] wiping_tape_0429_a/demo1/collection_1777441924.hdf5  4.02→1.00 GB  saved 75.2%  (45.5s)
+[885/920] wiping_tape_0429_a/demo1/collection_1777441811.hdf5  4.09→1.01 GB  saved 75.3%  (47.0s)
+[886/920] wiping_tape_0429_a/demo1/collection_1777441888.hdf5  4.27→1.06 GB  saved 75.2%  (47.6s)
+[887/920] wiping_tape_0429_a/demo1/collection_1777441850.hdf5  4.48→1.11 GB  saved 75.3%  (51.4s)
+[888/920] wiping_tape_0429_a/demo1/collection_1777441712.hdf5  4.47→1.11 GB  saved 75.3%  (52.1s)
+[889/920] wiping_tape_0429_a/demo1/collection_1777441775.hdf5  4.84→1.20 GB  saved 75.2%  (61.3s)
+[890/920] wiping_tape_0429_a/demo1/collection_1777441956.hdf5  3.80→0.94 GB  saved 75.3%  (47.2s)
+[891/920] wiping_tape_0429_a/demo1/collection_1777441990.hdf5  4.09→1.01 GB  saved 75.2%  (50.0s)
+[892/920] wiping_tape_0429_a/demo1/collection_1777442060.hdf5  3.91→0.97 GB  saved 75.2%  (44.6s)
+[893/920] wiping_tape_0429_a/demo1/collection_1777442157.hdf5  3.87→0.96 GB  saved 75.3%  (40.4s)
+[894/920] wiping_tape_0429_a/demo1/collection_1777442091.hdf5  3.94→0.98 GB  saved 75.2%  (45.1s)
+[895/920] wiping_tape_0429_a/demo1/collection_1777442126.hdf5  3.83→0.95 GB  saved 75.2%  (41.6s)
+[896/920] wiping_tape_0429_a/demo1/collection_1777442026.hdf5  4.75→1.18 GB  saved 75.2%  (54.9s)
+[897/920] wiping_tape_0429_a/demo1/collection_1777442189.hdf5  4.19→1.04 GB  saved 75.2%  (47.1s)
+[898/920] wiping_tape_0429_a/demo1/collection_1777442297.hdf5  3.53→0.88 GB  saved 75.2%  (36.8s)
+[899/920] wiping_tape_0429_a/demo1/collection_1777442396.hdf5  3.63→0.90 GB  saved 75.3%  (37.9s)
+[900/920] wiping_tape_0429_a/demo1/collection_1777442331.hdf5  3.67→0.91 GB  saved 75.3%  (39.1s)
+[901/920] wiping_tape_0429_a/demo1/collection_1777442367.hdf5  3.93→0.97 GB  saved 75.3%  (40.4s)
+[902/920] wiping_tape_0429_a/demo1/collection_1777442258.hdf5  4.07→1.01 GB  saved 75.2%  (50.3s)
+[903/920] wiping_tape_0429_a/demo1/collection_1777442428.hdf5  3.71→0.92 GB  saved 75.2%  (34.9s)
+[904/920] wiping_tape_0429_a/demo1/collection_1777442225.hdf5  4.71→1.17 GB  saved 75.2%  (60.7s)
+[905/920] wiping_tape_0429_a/demo1/collection_1777442457.hdf5  3.59→0.89 GB  saved 75.2%  (33.9s)
+[906/920] wiping_tape_0429_a/demo1/collection_1777442487.hdf5  3.52→0.87 GB  saved 75.2%  (46.0s)
+[907/920] wiping_tape_0429_a/demo1/collection_1777442517.hdf5  3.52→0.87 GB  saved 75.3%  (44.2s)
+[908/920] wiping_tape_0429_a/demo1/collection_1777443974.hdf5  3.75→0.93 GB  saved 75.3%  (43.4s)
+[909/920] wiping_tape_0429_a/demo1/collection_1777444042.hdf5  3.87→0.96 GB  saved 75.2%  (38.6s)
+[910/920] wiping_tape_0429_a/demo1/collection_1777443938.hdf5  4.08→1.01 GB  saved 75.2%  (48.0s)
+[911/920] wiping_tape_0429_a/demo1/collection_1777444079.hdf5  3.98→0.99 GB  saved 75.2%  (39.4s)
+[912/920] wiping_tape_0429_a/demo1/collection_1777444009.hdf5  4.23→1.05 GB  saved 75.2%  (46.8s)
+[913/920] wiping_tape_0429_a/demo1/collection_1777443902.hdf5  6.15→1.52 GB  saved 75.3%  (69.0s)
+[914/920] wiping_tape_0429_a/demo1/collection_1777444160.hdf5  4.48→1.11 GB  saved 75.3%  (50.3s)
+[915/920] wiping_tape_0429_a/demo1/collection_1777444211.hdf5  4.91→1.22 GB  saved 75.2%  (51.1s)
+[916/920] wiping_tape_0429_a/demo1/collection_1777444972.hdf5  4.96→1.23 GB  saved 75.2%  (49.3s)
+[917/920] wiping_tape_0429_a/demo1/collection_1777444120.hdf5  5.18→1.28 GB  saved 75.3%  (56.9s)
+[918/920] wiping_tape_0429_a/demo1/collection_1777444850.hdf5  5.34→1.32 GB  saved 75.2%  (51.6s)
+[919/920] wiping_tape_0429_a/demo1/collection_1777444917.hdf5  5.71→1.41 GB  saved 75.2%  (51.0s)
+[920/920] wiping_tape_0429_a/demo1/collection_1777445083.hdf5  7.78→1.93 GB  saved 75.2%  (55.8s)
+
+Wall time: 862.8s
+Done: 151/920; skipped 769
+Total: 645.21 GB → 159.63 GB  (saved 75.3%, throughput 0.75 GB/s in)

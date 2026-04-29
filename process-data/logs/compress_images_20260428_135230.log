@@ -1,4 +1,0 @@
-Traceback (most recent call last):
-  File "/home/midea/JQH/rerun_ftumi/process-data/compress_images_accel.py", line 18, in <module>
-    import h5py
-ModuleNotFoundError: No module named 'h5py'
