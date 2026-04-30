@@ -42,12 +42,30 @@ class FtumiMotorDataLoader:
         self.num_frames = None
         self._cam_ts = None
         self._nearest = {}  # sensor_key -> array of nearest indices
+        # Pre-loaded small datasets — avoid per-frame h5py element reads.
+        self._rot6d = {}        # arm -> (N, 9) ndarray
+        self._gripper_width = None  # (N_gripper,) or None
+        self._wrench_raw = None     # (N_wrench, 6) or None
 
     def __enter__(self):
         self.file = h5py.File(self.hdf5_path, 'r')
         self._cam_ts = self.file['observations/timestamps/cam_high'][:]
         self.num_frames = len(self._cam_ts)
         self._build_nearest_indices()
+        # Preload small per-sample arrays into RAM. These are tiny relative
+        # to images, and h5py per-element indexing inside the playback loop
+        # was a measurable bottleneck on slower disks.
+        for arm_name, key in (('right', 'state/tracker/right_rot6d'),
+                              ('head', 'state/tracker/head_rot6d')):
+            if key in self.file:
+                self._rot6d[arm_name] = np.asarray(self.file[key][:],
+                                                   dtype=np.float64)
+        if 'state/gripper/cur_width' in self.file:
+            self._gripper_width = np.asarray(
+                self.file['state/gripper/cur_width'][:], dtype=np.float64)
+        if 'state/wrench/raw' in self.file:
+            self._wrench_raw = np.asarray(
+                self.file['state/wrench/raw'][:], dtype=np.float64)
         if self.wrench_type == 'calib' and 'calib/wrench' in self.file:
             self._calib_m = float(self.file['calib/wrench/m'][()])
             self._calib_c = self.file['calib/wrench/c'][:]
@@ -91,26 +109,24 @@ class FtumiMotorDataLoader:
             raise RuntimeError("HDF5 file not open. Use 'with' statement.")
 
         if arm == 'right':
-            ts_key, data_key = 'tracker_right', 'state/tracker/right_rot6d'
+            ts_key = 'tracker_right'
         elif arm == 'head':
-            ts_key, data_key = 'tracker_head', 'state/tracker/head_rot6d'
+            ts_key = 'tracker_head'
         else:
             return None
 
-        if ts_key not in self._nearest:
+        if ts_key not in self._nearest or arm not in self._rot6d:
             return None
 
         tracker_idx = int(self._nearest[ts_key][frame_idx])
-        rot6d = np.array(self.file[data_key][tracker_idx], dtype=np.float64)
-
-        gripper_val = 0.0
-        if arm == 'right' and 'gripper' in self._nearest:
-            gripper_idx = int(self._nearest['gripper'][frame_idx])
-            gripper_val = float(self.file['state/gripper/cur_width'][gripper_idx])
-
         state = np.empty(10, dtype=np.float64)
-        state[:9] = rot6d
-        state[9] = gripper_val
+        state[:9] = self._rot6d[arm][tracker_idx]
+
+        if arm == 'right' and self._gripper_width is not None and 'gripper' in self._nearest:
+            gripper_idx = int(self._nearest['gripper'][frame_idx])
+            state[9] = self._gripper_width[gripper_idx]
+        else:
+            state[9] = 0.0
         return state
 
     def get_wrench(self, frame_idx: int, sensor_rotation: Optional[np.ndarray] = None) -> Optional[np.ndarray]:
@@ -121,10 +137,10 @@ class FtumiMotorDataLoader:
         """
         if self.file is None:
             raise RuntimeError("HDF5 file not open. Use 'with' statement.")
-        if 'wrench' not in self._nearest or 'state/wrench/raw' not in self.file:
+        if 'wrench' not in self._nearest or self._wrench_raw is None:
             return None
         wrench_idx = int(self._nearest['wrench'][frame_idx])
-        wrench = np.array(self.file['state/wrench/raw'][wrench_idx], dtype=np.float64)
+        wrench = self._wrench_raw[wrench_idx].copy()
 
         if self.wrench_type == 'calib' and sensor_rotation is not None and hasattr(self, '_calib_m'):
             g_world = np.array([[0.0], [0.0], [-9.8]])
@@ -338,6 +354,14 @@ class URDFRobotLoader:
         # Build link_name -> relative entity path by walking the kinematic tree
         self._link_paths = self._build_link_paths()
 
+        # Pre-resolve (joint, child_path) for joints touched per-frame so the
+        # hot-path log_joint_transforms loop avoids repeated dict lookups.
+        self._dynamic_joint_paths = [
+            (joint, self._link_paths[joint.child_link])
+            for joint in (self._actuated_joints + self._mimic_joints)
+            if joint.child_link in self._link_paths
+        ]
+
     def _build_link_paths(self) -> dict[str, str]:
         """Walk URDF kinematic tree to build link_name -> nested entity path."""
         root_name = self._tree.root_link().name
@@ -442,8 +466,9 @@ class URDFRobotLoader:
             if primary in all_values and mimic_name not in all_values:
                 all_values[mimic_name] = mult * all_values[primary] + offset
 
-        for joint in self._actuated_joints + self._mimic_joints:
-            if joint.name in all_values:
-                q = all_values[joint.name]
-                path = f"{entity_path_prefix}/{self._link_paths[joint.child_link]}"
-                self._log_joint_transform(path, joint, q=q)
+        for joint, child_path in self._dynamic_joint_paths:
+            q = all_values.get(joint.name)
+            if q is None:
+                continue
+            self._log_joint_transform(
+                f"{entity_path_prefix}/{child_path}", joint, q=q)

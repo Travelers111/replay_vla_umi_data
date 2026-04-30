@@ -60,15 +60,20 @@ def main(args: argparse.Namespace):
 
             for cam in cameras:
                 img = loader.get_image(frame_idx, cam)
-                if img is not None:
-                    total[cam] += 1
-                    h = hashlib.md5(img.tobytes()).hexdigest()
-                    if h == prev_hash[cam]:
-                        repeated[cam] += 1
-                    prev_hash[cam] = h
-                    if color_channel == 'bgr':
-                        img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
-                    rr.log(f"cameras/{cam}", rr.Image(img))
+                if img is None:
+                    continue
+                total[cam] += 1
+                h = hashlib.md5(img.tobytes()).hexdigest()
+                is_repeat = (h == prev_hash[cam])
+                prev_hash[cam] = h
+                if is_repeat:
+                    # Avoid pushing identical bytes into the rerun recording —
+                    # the viewer keeps every logged image in memory.
+                    repeated[cam] += 1
+                    continue
+                if color_channel == 'bgr':
+                    img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+                rr.log(f"cameras/{cam}", rr.Image(img))
 
             if (frame_idx + 1) % 50 == 0:
                 print(f"  {frame_idx + 1}/{max_frames}")

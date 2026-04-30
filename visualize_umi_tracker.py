@@ -24,8 +24,8 @@ from utils.vis_rerun import (
 # UMI_CONFIG    — dual-arm UMI format (legacy)
 # ============================================================
 
-DEFAULT_DATA_DIR ="/media/jqh/eai-16/wiping_tape_0417_a/demo0"
-
+# DEFAULT_DATA_DIR ="/media/jqh/eai-16/wiping_tape_0417_a/demo0"
+DEFAULT_DATA_DIR = './data/'
 
 def _config_for_path(hdf5_path: str) -> dict:
     fmt = detect_hdf5_format(hdf5_path)

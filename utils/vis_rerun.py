@@ -12,7 +12,7 @@ import rerun.blueprint as rrb
 import tkinter as tk
 
 from utils.utils import UMIDataLoader, FtumiMotorDataLoader, URDFRobotLoader, detect_hdf5_format
-from utils.transform_3d import rotation_6d_to_matrix, matrix_to_quaternion, pose_9d_to_matrix
+from utils.transform_3d import rotation_6d_to_matrix, matrix_to_quaternion
 
 DEFAULT_URDF_PATH = "./URDF_model/urdf/ftumi_motor.urdf"
 
@@ -48,17 +48,26 @@ FTUMI_CONFIG = {
 }
 
 
-def log_arrows(arm: str, state: np.ndarray, arrow_name: str, arrow_length: float = 0.05):
-    """Log RGB coordinate arrows at the given 10D state pose."""
+_ARROW_COLORS = [[255, 0, 0], [0, 255, 0], [0, 0, 255]]
+
+
+def log_arrows(arm: str, state: np.ndarray, arrow_name: str,
+               arrow_length: float = 0.05,
+               rot_matrix: Optional[np.ndarray] = None):
+    """Log RGB coordinate arrows at the given 10D state pose.
+
+    Pass `rot_matrix` to skip recomputing it from `state[3:9]` — the playback
+    loop already has the rotation in hand and the conversion is one of the
+    hottest per-frame ops.
+    """
     pos = state[:3]
-    rot_matrix = rotation_6d_to_matrix(state[3:9])
-    x_vec = rot_matrix @ np.array([arrow_length, 0, 0])
-    y_vec = rot_matrix @ np.array([0, arrow_length, 0])
-    z_vec = rot_matrix @ np.array([0, 0, arrow_length])
+    if rot_matrix is None:
+        rot_matrix = rotation_6d_to_matrix(state[3:9])
+    vectors = rot_matrix.T * arrow_length  # columns are X/Y/Z basis vectors scaled
     rr.log(f"world/{arm}_{arrow_name}/arrows", rr.Arrows3D(
-        origins=[pos, pos, pos],
-        vectors=[x_vec, y_vec, z_vec],
-        colors=[[255, 0, 0], [0, 255, 0], [0, 0, 255]],
+        origins=np.broadcast_to(pos, (3, 3)),
+        vectors=vectors,
+        colors=_ARROW_COLORS,
     ))
 
 
@@ -95,17 +104,25 @@ class UMITrackerVisualizer:
             rrb.TimePanel(state="expanded"),
         )
 
-    def apply_tcp_offset_on_state(self, state: np.ndarray) -> np.ndarray:
-        state_se3 = pose_9d_to_matrix(state[:9])
-        state_se3_tcp = state_se3 @ self.tcp_offset
-        rot = state_se3_tcp[:3, :3]
-        trans = state_se3_tcp[:3, 3]
+    def apply_tcp_offset_on_state(self, state: np.ndarray,
+                                   rot_matrix: Optional[np.ndarray] = None
+                                   ) -> tuple:
+        """Compose a 10D state with the TCP offset.
+
+        Returns (state_tcp_10d, rot_tcp_3x3). Passing in the precomputed
+        `rot_matrix` skips a Gram-Schmidt evaluation per call.
+        """
+        if rot_matrix is None:
+            rot_matrix = rotation_6d_to_matrix(state[3:9])
+        # Build SE(3) inline — pose_9d_to_matrix would re-run rotation_6d_to_matrix.
+        rot_tcp = rot_matrix @ self.tcp_offset[:3, :3]
+        trans_tcp = rot_matrix @ self.tcp_offset[:3, 3] + state[:3]
         result = np.empty(10, dtype=np.float64)
-        result[:3] = trans
-        result[3:6] = rot[0]
-        result[6:9] = rot[1]
+        result[:3] = trans_tcp
+        result[3:6] = rot_tcp[0]
+        result[6:9] = rot_tcp[1]
         result[9] = state[9]
-        return result
+        return result, rot_tcp
 
     def log_static_grippers(self):
         """Load URDF meshes once for each arm with distinct colors."""
@@ -113,21 +130,28 @@ class UMITrackerVisualizer:
             self.urdf_loader.log_static_meshes(f"world/{arm}_arm/gripper",
                                                albedo_factor=color_mesh)
 
+    # Update the trail entity once every TRAJECTORY_DECIMATE frames instead of
+    # every frame. Re-logging the entire growing point cloud each frame is
+    # O(N²) work and dominates viewer-side memory for long demos.
+    TRAJECTORY_DECIMATE = 10
+
     def log_arm(self, arm: str, color_mesh, color_trail,
-                state: np.ndarray, trajectory: list):
+                state: np.ndarray, trajectory: list,
+                rot_matrix: Optional[np.ndarray] = None,
+                force_trail_log: bool = False):
         pos = state[:3]
-        rot_matrix = rotation_6d_to_matrix(state[3:9])
+        if rot_matrix is None:
+            rot_matrix = rotation_6d_to_matrix(state[3:9])
         gripper_angle = state[9] * self.gripper_scale
 
-        # Compose tracking pose with base_transform
-        tracking_se3 = np.eye(4)
-        tracking_se3[:3, :3] = rot_matrix
-        tracking_se3[:3, 3] = pos
-        composed = tracking_se3 @ self.urdf_loader.base_transform
-        w, x, y, z = matrix_to_quaternion(composed[:3, :3])
+        base_R = self.urdf_loader.base_transform[:3, :3]
+        base_t = self.urdf_loader.base_transform[:3, 3]
+        composed_R = rot_matrix @ base_R
+        composed_t = rot_matrix @ base_t + pos
+        w, x, y, z = matrix_to_quaternion(composed_R)
 
         rr.log(f"world/{arm}_arm/gripper",
-               rr.Transform3D(translation=composed[:3, 3],
+               rr.Transform3D(translation=composed_t,
                               rotation=rr.Quaternion(xyzw=(x, y, z, w))))
 
         self.urdf_loader.log_joint_transforms(
@@ -135,12 +159,26 @@ class UMITrackerVisualizer:
             {"ftumi_motor_joint1": gripper_angle})
 
         trajectory.append(pos.copy())
-        if len(trajectory) > 1:
+        n = len(trajectory)
+        if n > 1 and (force_trail_log or n % self.TRAJECTORY_DECIMATE == 0):
             rr.log(f"world/{arm}_arm/trajectory",
-                   rr.Points3D(np.array(trajectory), colors=color_trail))
+                   rr.Points3D(np.asarray(trajectory), colors=color_trail))
 
-    def log_cameras(self, loader, frame_idx: int):
+    def log_cameras(self, loader, frame_idx: int,
+                    last_src_idx: Optional[dict] = None):
+        """Log cameras, skipping any whose nearest-source index hasn't moved.
+
+        Low-rate cameras (e.g. cam_xense ~10Hz) repeat across cam_high frames
+        (~30Hz). Re-logging the same image inflates the viewer recording and
+        burns CPU on the viewer's deduplication for no visible benefit.
+        """
+        nearest = getattr(loader, '_nearest', None)
         for cam in self.cameras:
+            if last_src_idx is not None and nearest is not None and cam in nearest:
+                src = int(nearest[cam][frame_idx])
+                if last_src_idx.get(cam) == src:
+                    continue
+                last_src_idx[cam] = src
             img = loader.get_image(frame_idx, cam)
             if img is not None:
                 if self.color_channel == 'bgr':
@@ -148,20 +186,19 @@ class UMITrackerVisualizer:
                 rr.log(f"cameras/{cam}", rr.Image(img))
 
     def log_wrench(self, arm: str, state: np.ndarray, wrench: np.ndarray,
-                    force_scale: float = 1.0, torque_scale: float = 1.0):
+                    force_scale: float = 1.0, torque_scale: float = 1.0,
+                    rot_matrix: Optional[np.ndarray] = None):
         """Log force and torque as arrows at the tracker pose.
 
         wrench: [fx, fy, fz, tx, ty, tz] in sensor frame.
         Arrows are transformed to world frame using the tracker rotation.
         """
         pos = state[:3]
-        rot = rotation_6d_to_matrix(state[3:9])
+        if rot_matrix is None:
+            rot_matrix = rotation_6d_to_matrix(state[3:9])
 
-        force_local = wrench[:3]
-        torque_local = wrench[3:]
-
-        force_world = rot @ (force_local * force_scale)
-        torque_world = rot @ (torque_local * torque_scale)
+        force_world = rot_matrix @ (wrench[:3] * force_scale)
+        torque_world = rot_matrix @ (wrench[3:] * torque_scale)
 
         rr.log(f"world/{arm}_tcp/force", rr.Arrows3D(
             origins=[pos],
@@ -203,11 +240,13 @@ class UMITrackerVisualizer:
         self.clear_rerun_world()
         self.log_static_grippers()
         trajectories = {arm: [] for arm, *_ in self.arms}
+        last_cam_src: dict = {}
 
         with self._open_loader(hdf5_path) as loader:
             num_frames = loader.get_num_frames()
             max_frames = min(self.args.max_frames or num_frames, num_frames)
             status_callback(f"Loading {Path(hdf5_path).name} ({max_frames} frames)…")
+            has_wrench = hasattr(loader, 'get_wrench')
 
             for frame_idx in range(max_frames):
                 if stop_event.is_set():
@@ -218,25 +257,35 @@ class UMITrackerVisualizer:
                 if frame_idx == 0:
                     self.log_world_origin()
 
+                is_last = (frame_idx == max_frames - 1)
+
                 for arm, color_mesh, color_trail in self.arms:
                     state = loader.get_state(frame_idx, arm)
                     if state is None:
                         self.clear_wrench(arm)
                         continue
-                    log_arrows(arm, state, arrow_name='tracker', arrow_length=0.02)
-                    state_tcp = self.apply_tcp_offset_on_state(state)
-                    log_arrows(arm, state_tcp, arrow_name='tcp')
-                    self.log_arm(arm, color_mesh, color_trail, state_tcp, trajectories[arm])
+                    # Compute rotation matrix once and reuse for arrows / TCP /
+                    # gripper transform / wrench frame conversion.
+                    rot = rotation_6d_to_matrix(state[3:9])
+                    log_arrows(arm, state, arrow_name='tracker',
+                               arrow_length=0.02, rot_matrix=rot)
+                    state_tcp, rot_tcp = self.apply_tcp_offset_on_state(
+                        state, rot_matrix=rot)
+                    log_arrows(arm, state_tcp, arrow_name='tcp',
+                               rot_matrix=rot_tcp)
+                    self.log_arm(arm, color_mesh, color_trail, state_tcp,
+                                 trajectories[arm], rot_matrix=rot_tcp,
+                                 force_trail_log=is_last)
 
-                    if hasattr(loader, 'get_wrench'):
-                        sensor_rot = rotation_6d_to_matrix(state[3:9])
-                        wrench = loader.get_wrench(frame_idx, sensor_rotation=sensor_rot)
+                    if has_wrench:
+                        wrench = loader.get_wrench(frame_idx, sensor_rotation=rot)
                         if wrench is not None:
-                            self.log_wrench(arm, state_tcp, wrench)
+                            self.log_wrench(arm, state_tcp, wrench,
+                                            rot_matrix=rot_tcp)
                         else:
                             self.clear_wrench(arm)
 
-                self.log_cameras(loader, frame_idx)
+                self.log_cameras(loader, frame_idx, last_src_idx=last_cam_src)
 
                 if (frame_idx + 1) % 50 == 0:
                     status_callback(f"{Path(hdf5_path).name}: {frame_idx + 1}/{max_frames}")
@@ -307,9 +356,24 @@ class FileSelectorApp:
         self._load_file(path, sel[0])
 
     def _load_file(self, path: str, index: Optional[int] = None):
+        # Signal the previous worker to stop, then wait for it without
+        # blocking the tkinter event loop. A synchronous join here would
+        # freeze the UI for up to several seconds while the worker finishes
+        # the current frame and tears down the HDF5 file.
         self._stop_event.set()
-        if self._worker is not None:
-            self._worker.join(timeout=2.0)
+        self._set_status("Stopping previous playback…")
+        self._wait_for_worker_then_load(path, index)
+
+    def _wait_for_worker_then_load(self, path: str,
+                                   index: Optional[int],
+                                   attempts: int = 0):
+        if self._worker is not None and self._worker.is_alive():
+            if attempts >= 100:  # ~5s budget; force-continue if it hangs
+                pass
+            else:
+                self.root.after(50, self._wait_for_worker_then_load,
+                                path, index, attempts + 1)
+                return
 
         self.visualizer.clear_rerun_world()
         if index is not None:

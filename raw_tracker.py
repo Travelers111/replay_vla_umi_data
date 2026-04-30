@@ -141,6 +141,8 @@ def log_raw(hdf5_path: str, arm: str, config: dict, max_samples: int = None,
         trajectory_raw = []
         trajectory_stitched = []
         real_index = -1  # counts real samples consumed, for dt_ms indexing
+        # Re-logging full trail arrays each step is O(N²); decimate.
+        TRAIL_DECIMATE = 10
 
         M = stitched_poses.shape[0]
         for k in range(M):
@@ -153,9 +155,11 @@ def log_raw(hdf5_path: str, arm: str, config: dict, max_samples: int = None,
             pos = tcp9[:3].copy()
             trajectory_stitched.append(pos)
 
-            if len(trajectory_stitched) > 1:
+            n_st = len(trajectory_stitched)
+            is_last = (k == M - 1)
+            if n_st > 1 and (is_last or n_st % TRAIL_DECIMATE == 0):
                 rr.log(f"world/{arm}_arm/tcp_trajectory_stitched",
-                       rr.Points3D(np.array(trajectory_stitched),
+                       rr.Points3D(np.asarray(trajectory_stitched),
                                    colors=list(STITCHED_TRAIL_COLOR)))
 
             if not is_synth[k]:
@@ -166,9 +170,10 @@ def log_raw(hdf5_path: str, arm: str, config: dict, max_samples: int = None,
                 log_arrows(arm, tcp10, arrow_name='tcp', arrow_length=0.04)
 
                 trajectory_raw.append(pos)
-                if len(trajectory_raw) > 1:
+                n_raw = len(trajectory_raw)
+                if n_raw > 1 and (is_last or n_raw % TRAIL_DECIMATE == 0):
                     rr.log(f"world/{arm}_arm/tcp_trajectory_raw",
-                           rr.Points3D(np.array(trajectory_raw),
+                           rr.Points3D(np.asarray(trajectory_raw),
                                        colors=list(RAW_TRAIL_COLOR)))
 
                 if ts is not None and real_index > 0:
