@@ -26,11 +26,17 @@ _FTUMI_TCP_OFFSET = np.eye(4)
 _FTUMI_TCP_OFFSET[:3, 3] = np.array([0, -0.060, 0.0953])
 _FTUMI_TCP_OFFSET[:3, :3] = np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]]).T
 
+# Low-saturation gunmetal charcoal for gripper meshes — reads as a sophisticated
+# dark metallic tint against the light background. Trail/arrow colors below stay
+# saturated so left/right differentiation remains visible.
+_GRIPPER_MESH_COLOR_LEFT  = [150, 156, 165, 255]  # cool-leaning brushed silver
+_GRIPPER_MESH_COLOR_RIGHT = [162, 156, 150, 255]  # warm-leaning brushed silver
+
 UMI_CONFIG = {
     'cameras': ["cam_high", "cam_left_wrist", "cam_right_wrist"],
     'arms': [
-        ("left",  [200, 200, 255, 255], [0, 0, 255]),
-        ("right", [255, 200, 200, 255], [255, 0, 0]),
+        ("left",  _GRIPPER_MESH_COLOR_LEFT,  [0, 0, 255]),
+        ("right", _GRIPPER_MESH_COLOR_RIGHT, [255, 0, 0]),
     ],
     'tcp_offset': _UMI_TCP_OFFSET,
     'gripper_scale': 0.044 / 82.0,
@@ -40,12 +46,34 @@ UMI_CONFIG = {
 FTUMI_CONFIG = {
     'cameras': ["cam_high", "cam_fisheye", "cam_xense_left", "cam_xense_right"],
     'arms': [
-        ("right", [255, 200, 200, 255], [255, 0, 0]),
+        ("right", _GRIPPER_MESH_COLOR_RIGHT, [255, 0, 0]),
     ],
     'tcp_offset': _FTUMI_TCP_OFFSET,
     'gripper_scale': 1.0 / 2000.0,  # cur_width mm -> half-width meters
     'color_channel': 'bgr',
 }
+
+# Finger origin offsets in the TCP frame (meters).
+_FTUMI_FINGER_OFFSETS = {
+    "left":  np.array([0.0,  0.08, 0.13]),
+    "right": np.array([0.0, -0.08, 0.13]),
+}
+# Per-side rotation mapping the Xense sensor frame into the TCP frame
+# (left = R_x(+pi/2), right = R_x(-pi/2)) so the gel surfaces face each other.
+_FTUMI_FINGER_SENSOR_ROT = {
+    "left":  np.array([[1.0, 0.0,  0.0],
+                       [0.0, 0.0, -1.0],
+                       [0.0, 1.0,  0.0]]),
+    "right": np.array([[1.0, 0.0,  0.0],
+                       [0.0, 0.0,  1.0],
+                       [0.0, -1.0, 0.0]]),
+}
+
+FTUMI_CONFIG.update({
+    "finger_offsets":    _FTUMI_FINGER_OFFSETS,
+    "finger_sensor_rot": _FTUMI_FINGER_SENSOR_ROT,
+    "xense_cams":        {"left": "cam_xense_left", "right": "cam_xense_right"},
+})
 
 
 _ARROW_COLORS = [[255, 0, 0], [0, 255, 0], [0, 0, 255]]
@@ -91,10 +119,17 @@ class UMITrackerVisualizer:
         self.gripper_scale = cfg['gripper_scale']
         self.color_channel = cfg.get('color_channel', 'rgb')
 
+    # Soft warm-neutral, low-saturation 3D background.
+    BACKGROUND_COLOR = [232, 230, 224]
+
     def create_blueprint(self) -> rrb.Blueprint:
         return rrb.Blueprint(
             rrb.Vertical(
-                rrb.Spatial3DView(name="Robot Workspace", origin="/world"),
+                rrb.Spatial3DView(
+                    name="Robot Workspace",
+                    origin="/world",
+                    background=self.BACKGROUND_COLOR,
+                ),
                 rrb.Horizontal(*[
                     rrb.Spatial2DView(name=cam, origin=f"/cameras/{cam}")
                     for cam in self.cameras
@@ -216,6 +251,12 @@ class UMITrackerVisualizer:
         rr.log(f"world/{arm}_tcp/force", rr.Clear(recursive=False))
         rr.log(f"world/{arm}_tcp/torque", rr.Clear(recursive=False))
 
+    def _log_per_arm_extras(self, arm: str, state: np.ndarray,
+                             state_tcp: np.ndarray, loader, frame_idx: int,
+                             rot_tcp: Optional[np.ndarray] = None):
+        """Subclass hook: extra per-arm logging after wrench. No-op by default."""
+        pass
+
     def log_world_origin(self):
         rr.log("world/origin", rr.Arrows3D(
             origins=[[0, 0, 0]] * 3,
@@ -285,12 +326,142 @@ class UMITrackerVisualizer:
                         else:
                             self.clear_wrench(arm)
 
+                    self._log_per_arm_extras(arm, state, state_tcp, loader,
+                                             frame_idx, rot_tcp=rot_tcp)
+
                 self.log_cameras(loader, frame_idx, last_src_idx=last_cam_src)
 
                 if (frame_idx + 1) % 50 == 0:
                     status_callback(f"{Path(hdf5_path).name}: {frame_idx + 1}/{max_frames}")
 
         status_callback(f"Done: {Path(hdf5_path).name}")
+
+
+class TactileFingerVisualizer(UMITrackerVisualizer):
+    """UMITrackerVisualizer + per-taxel Xense force arrows on each finger.
+
+    Two finger origins sit at +/-0.08 m along the TCP-Y axis. For each finger
+    the gel taxel grid (35x20) is positioned in 3D using the sensor's rest
+    mesh, then a per-taxel force arrow is drawn whose vector comes from
+    the Xense solver applied to the rectified PNG of that frame.
+    """
+
+    def __init__(self, urdf_loader: URDFRobotLoader, args: argparse.Namespace,
+                 config: dict, solvers: dict):
+        super().__init__(urdf_loader, args, config=config)
+        self.solvers           = solvers  # {"left": XenseTactileSolver|None, "right": ...}
+        self.finger_offsets    = config["finger_offsets"]
+        self.finger_sensor_rot = config["finger_sensor_rot"]
+        self.xense_cams        = config["xense_cams"]
+        self.force_scale       = getattr(args, "xense_force_scale", 0.05)
+        self.taxel_stride      = getattr(args, "xense_taxel_stride", 2)
+        self.mesh_scale        = getattr(args, "xense_mesh_scale", 0.01)
+        self._mesh_init_scaled: dict = {}
+        self._current_markers: dict = {}  # per-side Marker2D cache for current frame
+
+    def _log_finger_triad(self, side: str, origin: np.ndarray, rot: np.ndarray):
+        L = 0.01
+        rr.log(f"world/right_tcp/finger_{side}/triad", rr.Arrows3D(
+            origins=[origin] * 3,
+            vectors=[rot @ np.array([L, 0, 0]),
+                     rot @ np.array([0, L, 0]),
+                     rot @ np.array([0, 0, L])],
+            colors=[[255, 0, 0], [0, 255, 0], [0, 0, 255]],
+        ))
+
+    def _log_finger_taxels(self, side: str, origin: np.ndarray, tcp_rot: np.ndarray,
+                           force_grid: np.ndarray, mesh_init: np.ndarray):
+        """Log a (possibly strided) 35x20 grid of force arrows on the gel surface."""
+        s = self.taxel_stride
+        scaled = self._mesh_init_scaled.get(side)
+        if scaled is None:
+            # Center the gel mesh on its centroid before scaling so that, after
+            # the +/- pi/2 X-rotation in finger_sensor_rot, the two fingers'
+            # taxel grids are symmetric around their finger origins.
+            centered = mesh_init - mesh_init.mean(axis=(0, 1), keepdims=True)
+            scaled = centered * self.mesh_scale
+            self._mesh_init_scaled[side] = scaled
+        f = force_grid[::s, ::s].reshape(-1, 3)
+        m = scaled[::s, ::s].reshape(-1, 3)
+        R = tcp_rot @ self.finger_sensor_rot[side]
+        taxel_world = (R @ m.T).T + origin
+        force_world = (R @ f.T).T * self.force_scale
+        colors = np.broadcast_to(
+            np.array([30, 144, 255], dtype=np.uint8), (f.shape[0], 3),
+        )
+        moved_world = taxel_world + force_world
+        rr.log(f"world/right_tcp/finger_{side}/taxel_points_moved", rr.Points3D(
+            positions=moved_world, colors=colors, radii=0.003,
+        ))
+        movement_strips = np.stack([taxel_world, moved_world], axis=1)
+        rr.log(f"world/right_tcp/finger_{side}/force_lines", rr.LineStrips3D(
+            strips=movement_strips,
+            colors=np.array([255, 140, 0], dtype=np.uint8),
+            radii=0.0015,
+        ))
+
+    def log_tactile_fingers(self, state_tcp: np.ndarray, loader, frame_idx: int,
+                            tcp_rot: Optional[np.ndarray] = None):
+        self._current_markers = {}
+        pos = state_tcp[:3]
+        if tcp_rot is None:
+            tcp_rot = rotation_6d_to_matrix(state_tcp[3:9])
+        for side, offset_local in self.finger_offsets.items():
+            origin = pos + tcp_rot @ offset_local
+            self._log_finger_triad(side, origin, tcp_rot)
+
+            solver = self.solvers.get(side)
+            if solver is None:
+                continue
+            img = loader.get_image(frame_idx, self.xense_cams[side])
+            if img is None:
+                continue
+            force_grid, markers = solver.solve_force_and_markers(img)
+            self._current_markers[side] = markers
+            self._log_finger_taxels(side, origin, tcp_rot,
+                                    force_grid, solver.mesh_init)
+
+    _XENSE_MARKER_COLOR_RGB = (255, 140, 0)
+    _XENSE_MARKER_RADIUS_PX = 4
+
+    def _draw_markers_on_image(self, img_rgb: np.ndarray, markers: np.ndarray) -> None:
+        """Paint filled orange dots at each tracked marker position, in place."""
+        h, w = img_rgb.shape[:2]
+        pts = markers.reshape(-1, 2)
+        for x, y in pts:
+            xi, yi = int(round(float(x))), int(round(float(y)))
+            if 0 <= xi < w and 0 <= yi < h:
+                cv2.circle(img_rgb, (xi, yi), self._XENSE_MARKER_RADIUS_PX,
+                           self._XENSE_MARKER_COLOR_RGB, thickness=-1)
+
+    def log_cameras(self, loader, frame_idx: int,
+                    last_src_idx: Optional[dict] = None):
+        side_for_cam = {v: k for k, v in self.xense_cams.items()}
+        nearest = getattr(loader, '_nearest', None)
+        for cam in self.cameras:
+            if last_src_idx is not None and nearest is not None and cam in nearest:
+                src = int(nearest[cam][frame_idx])
+                if last_src_idx.get(cam) == src:
+                    continue
+                last_src_idx[cam] = src
+            img = loader.get_image(frame_idx, cam)
+            if img is None:
+                continue
+            if self.color_channel == 'bgr':
+                img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+            side = side_for_cam.get(cam)
+            if side is not None:
+                markers = self._current_markers.get(side)
+                if markers is not None:
+                    self._draw_markers_on_image(img, markers)
+            rr.log(f"cameras/{cam}", rr.Image(img))
+
+    def _log_per_arm_extras(self, arm: str, state: np.ndarray,
+                             state_tcp: np.ndarray, loader, frame_idx: int,
+                             rot_tcp: Optional[np.ndarray] = None):
+        if arm == "right":
+            self.log_tactile_fingers(state_tcp, loader, frame_idx,
+                                     tcp_rot=rot_tcp)
 
 
 class FileSelectorApp:
