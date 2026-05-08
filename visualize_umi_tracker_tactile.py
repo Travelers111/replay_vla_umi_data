@@ -19,7 +19,7 @@ from utils.vis_rerun import (
 )
 from utils.xense_solver import XenseTactileSolver, DEFAULT_RUNTIME_CONFIG
 
-DEFAULT_DATA_DIR = "./data/"
+DEFAULT_DATA_DIR = "/media/jqh/eai-16/ftumi_data/wiping_tape_0430_a/demo0"
 
 
 def _config_for_path(hdf5_path: str) -> dict:

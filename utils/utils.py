@@ -153,7 +153,7 @@ class FtumiMotorDataLoader:
         return wrench
 
     def get_image(self, frame_idx: int, camera: str) -> Optional[np.ndarray]:
-        """Return RGB image or None."""
+        """Return image (BGR if decoded from JPEG) or None."""
         if self.file is None:
             raise RuntimeError("HDF5 file not open. Use 'with' statement.")
         try:
@@ -161,12 +161,17 @@ class FtumiMotorDataLoader:
             if key not in self.file:
                 return None
             if camera == 'cam_high':
-                return self.file[key][frame_idx]
-            ts_key = camera
-            if ts_key in self._nearest:
-                idx = int(self._nearest[ts_key][frame_idx])
-                return self.file[key][idx]
-            return self.file[key][frame_idx]
+                idx = frame_idx
+            else:
+                idx = int(self._nearest[camera][frame_idx]) \
+                    if camera in self._nearest else frame_idx
+            raw = self.file[key][idx]
+            if raw.ndim == 3:
+                return np.asarray(raw)
+            if raw.size == 0:
+                return None
+            return cv2.imdecode(np.frombuffer(raw, dtype=np.uint8),
+                                cv2.IMREAD_COLOR)
         except Exception:
             return None
 
