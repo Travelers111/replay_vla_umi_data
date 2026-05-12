@@ -1,0 +1,10 @@
+# 2026-05-08 15:44:24 scan: /media/jqh/eai-53/JQH/FT_Data/raw/wiping_blackboard_0402_a/demo1
+# thresholds: REVERSAL_DROP=0.6 REVERSAL_FILTER=0.45 CLAMP_DROP=15 POS_SPIKE=0.015 ROT_SPIKE=0.15
+DROP	/media/jqh/eai-53/JQH/FT_Data/raw/wiping_blackboard_0402_a/demo1/collection_1775124425.hdf5	n=6221	rev=0.2003	score=0.6677	clamp=30	pos_spike=20	rot_spike=10
+DROP	/media/jqh/eai-53/JQH/FT_Data/raw/wiping_blackboard_0402_a/demo1/collection_1775124486.hdf5	n=5796	rev=0.2445	score=0.8152	clamp=5	pos_spike=5	rot_spike=0
+DROP	/media/jqh/eai-53/JQH/FT_Data/raw/wiping_blackboard_0402_a/demo1/collection_1775124532.hdf5	n=2098	rev=0.2283	score=0.7609	clamp=0	pos_spike=0	rot_spike=0
+DROP	/media/jqh/eai-53/JQH/FT_Data/raw/wiping_blackboard_0402_a/demo1/collection_1775124587.hdf5	n=7221	rev=0.2417	score=0.8057	clamp=3	pos_spike=1	rot_spike=2
+NEEDS_FILTER	/media/jqh/eai-53/JQH/FT_Data/raw/wiping_blackboard_0402_a/demo1/collection_1775124223.hdf5	n=6884	rev=0.1424	score=0.4747	clamp=3
+NEEDS_FILTER	/media/jqh/eai-53/JQH/FT_Data/raw/wiping_blackboard_0402_a/demo1/collection_1775124329.hdf5	n=6153	rev=0.1687	score=0.5622	clamp=0
+NEEDS_FILTER	/media/jqh/eai-53/JQH/FT_Data/raw/wiping_blackboard_0402_a/demo1/collection_1775124379.hdf5	n=4512	rev=0.1598	score=0.5328	clamp=0
+

@@ -235,47 +235,50 @@ def check_file(path: str) -> tuple[bool, list[str], list[str]]:
         return True, [f"无法打开文件: {e!r}"], []
 
     with f:
-        for key in REQUIRED_DATASETS:
-            if key not in f:
-                fatal.append(f"缺少必需数据: {key}")
+        try:
+            for key in REQUIRED_DATASETS:
+                if key not in f:
+                    fatal.append(f"缺少必需数据: {key}")
 
-        for group, members in OPTIONAL_DATASET_GROUPS.items():
-            present = [m for m in members if m in f]
-            if 0 < len(present) < len(members):
-                warnings.append(
-                    f"缺少可选数据组 {group}: {len(present)}/{len(members)}"
-                )
+            for group, members in OPTIONAL_DATASET_GROUPS.items():
+                present = [m for m in members if m in f]
+                if 0 < len(present) < len(members):
+                    warnings.append(
+                        f"缺少可选数据组 {group}: {len(present)}/{len(members)}"
+                    )
 
-        for ts_key, data_key in SHAPE_PAIRS:
-            if ts_key not in f or data_key not in f:
-                continue
-            try:
-                n_ts = _ds_len(f, ts_key)
-                n_data = _ds_len(f, data_key)
-            except Exception as e:
-                fatal.append(f"读取 shape 失败 ({ts_key}, {data_key}): {e!r}")
-                continue
-            if n_ts != n_data:
-                fatal.append(f"长度不一致: {ts_key}={n_ts}, {data_key}={n_data}")
+            for ts_key, data_key in SHAPE_PAIRS:
+                if ts_key not in f or data_key not in f:
+                    continue
+                try:
+                    n_ts = _ds_len(f, ts_key)
+                    n_data = _ds_len(f, data_key)
+                except Exception as e:
+                    fatal.append(f"读取 shape 失败 ({ts_key}, {data_key}): {e!r}")
+                    continue
+                if n_ts != n_data:
+                    fatal.append(f"长度不一致: {ts_key}={n_ts}, {data_key}={n_data}")
 
-        for ts_key in TIMESTAMP_KEYS:
-            if ts_key not in f:
-                continue
-            try:
-                ts = np.asarray(f[ts_key][:]).ravel()
-            except Exception as e:
-                fatal.append(f"读取时间戳失败 {ts_key}: {e!r}")
-                continue
-            if ts.size < 2:
-                warnings.append(f"时间戳过少: {ts_key} (n={ts.size})")
-                continue
-            diff = np.diff(ts)
-            bad = np.where(diff < 0)[0]
-            if bad.size > 0:
-                i = int(bad[0])
-                fatal.append(
-                    f"时间戳倒退: {ts_key} idx {i}->{i+1}: {ts[i]} -> {ts[i+1]}"
-                )
+            for ts_key in TIMESTAMP_KEYS:
+                if ts_key not in f:
+                    continue
+                try:
+                    ts = np.asarray(f[ts_key][:]).ravel()
+                except Exception as e:
+                    fatal.append(f"读取时间戳失败 {ts_key}: {e!r}")
+                    continue
+                if ts.size < 2:
+                    warnings.append(f"时间戳过少: {ts_key} (n={ts.size})")
+                    continue
+                diff = np.diff(ts)
+                bad = np.where(diff < 0)[0]
+                if bad.size > 0:
+                    i = int(bad[0])
+                    fatal.append(
+                        f"时间戳倒退: {ts_key} idx {i}->{i+1}: {ts[i]} -> {ts[i+1]}"
+                    )
+        except (RuntimeError, OSError) as e:
+            fatal.append(f"HDF5 文件元数据损坏: {e!r}")
 
     return (len(fatal) > 0), fatal, warnings
 

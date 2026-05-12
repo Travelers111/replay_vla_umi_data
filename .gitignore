@@ -13,3 +13,4 @@ data/
 .claude/
 
 # 
+process-data/logs/*.log
