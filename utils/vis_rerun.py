@@ -11,7 +11,8 @@ import rerun as rr
 import rerun.blueprint as rrb
 import tkinter as tk
 
-from utils.utils import UMIDataLoader, FtumiMotorDataLoader, URDFRobotLoader, detect_hdf5_format
+from utils.utils import (UMIDataLoader, UMIQposDataLoader, FtumiMotorDataLoader,
+                         URDFRobotLoader, detect_hdf5_format)
 from utils.transform_3d import rotation_6d_to_matrix, matrix_to_quaternion
 
 # --- Format-specific configurations ---
@@ -39,6 +40,20 @@ UMI_CONFIG = {
         ("right", _GRIPPER_MESH_COLOR_RIGHT, [255, 0, 0]),
     ],
     'tcp_offset': _UMI_TCP_OFFSET,
+    'gripper_scale': 0.044 / 82.0,
+    'color_channel': 'rgb',
+    'urdf_path': "./URDF_model/urdf/arx_umi.urdf",
+}
+
+UMI_QPOS_CONFIG = {
+    'cameras': ["cam_high", "cam_left_wrist", "cam_right_wrist"],
+    'arms': [
+        ("left",  _GRIPPER_MESH_COLOR_LEFT,  [0, 0, 255]),
+        ("right", _GRIPPER_MESH_COLOR_RIGHT, [255, 0, 0]),
+    ],
+    # qpos states are already in the TCP frame, so the tracker→TCP offset
+    # collapses to identity.
+    'tcp_offset': np.eye(4),
     'gripper_scale': 0.044 / 82.0,
     'color_channel': 'rgb',
     'urdf_path': "./URDF_model/urdf/arx_umi.urdf",
@@ -195,9 +210,11 @@ class UMITrackerVisualizer:
                rr.Transform3D(translation=composed_t,
                               rotation=rr.Quaternion(xyzw=(x, y, z, w))))
 
-        self.urdf_loader.log_joint_transforms(
-            f"world/{arm}_arm/gripper",
-            {"ftumi_motor_joint1": gripper_angle})
+        primary_joint = self.urdf_loader.primary_actuated_joint
+        if primary_joint is not None:
+            self.urdf_loader.log_joint_transforms(
+                f"world/{arm}_arm/gripper",
+                {primary_joint: gripper_angle})
 
         trajectory.append(pos.copy())
         n = len(trajectory)
@@ -280,6 +297,8 @@ class UMITrackerVisualizer:
         fmt = detect_hdf5_format(hdf5_path)
         if fmt == 'ftumi_motor':
             return FtumiMotorDataLoader(hdf5_path, wrench_type=self.wrench_type)
+        if fmt == 'umi_qpos':
+            return UMIQposDataLoader(hdf5_path)
         return UMIDataLoader(hdf5_path)
 
     def log_all_frames(self, hdf5_path: str, stop_event: threading.Event,

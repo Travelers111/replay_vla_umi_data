@@ -10,7 +10,7 @@ import rerun as rr
 from utils.utils import URDFRobotLoader, detect_hdf5_format
 from utils.vis_rerun import (
     UMITrackerVisualizer, FileSelectorApp,
-    get_hdf5_files, UMI_CONFIG, FTUMI_CONFIG,
+    get_hdf5_files, UMI_CONFIG, UMI_QPOS_CONFIG, FTUMI_CONFIG,
 )
 
 # ============================================================
@@ -30,6 +30,8 @@ def _config_for_path(hdf5_path: str) -> dict:
     fmt = detect_hdf5_format(hdf5_path)
     if fmt == 'ftumi_motor':
         return FTUMI_CONFIG
+    if fmt == 'umi_qpos':
+        return UMI_QPOS_CONFIG
     return UMI_CONFIG
 
 

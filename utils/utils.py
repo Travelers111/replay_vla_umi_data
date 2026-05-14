@@ -221,6 +221,69 @@ class UMIDataLoader:
             return None
 
 
+class UMIQposDataLoader:
+    """Load HDF5 data in umi_qpos format.
+
+    The 20-D `observations/qpos` is laid out as two concatenated 10-D states
+    ([x, y, z, rot6d(6), gripper_width_mm]) for left then right arm. Images
+    may be JPEG-compressed with per-camera `compress_len` padding.
+    """
+
+    CAMERAS = ["cam_high", "cam_left_wrist", "cam_right_wrist"]
+    _ARM_SLICE = {"left": slice(0, 10), "right": slice(10, 20)}
+
+    def __init__(self, hdf5_path: str):
+        self.hdf5_path = Path(hdf5_path)
+        self.file = None
+        self.num_frames = None
+        self._qpos = None
+        self._compress_len = None
+
+    def __enter__(self):
+        self.file = h5py.File(self.hdf5_path, 'r')
+        self._qpos = np.asarray(self.file['observations/qpos'][:], dtype=np.float64)
+        self.num_frames = len(self._qpos)
+        if 'compress_len' in self.file:
+            self._compress_len = self.file['compress_len']
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        if self.file:
+            self.file.close()
+
+    def get_num_frames(self) -> int:
+        if self.file is None:
+            raise RuntimeError("HDF5 file not open. Use 'with' statement.")
+        return self.num_frames
+
+    def get_state(self, frame_idx: int, arm: str) -> Optional[np.ndarray]:
+        sl = self._ARM_SLICE.get(arm)
+        if sl is None:
+            return None
+        return self._qpos[frame_idx, sl].copy()
+
+    def get_image(self, frame_idx: int, camera: str) -> Optional[np.ndarray]:
+        if self.file is None:
+            raise RuntimeError("HDF5 file not open. Use 'with' statement.")
+        try:
+            key = f'observations/images/{camera}'
+            if key not in self.file:
+                return None
+            raw_row = self.file[key][frame_idx]
+            if raw_row.ndim == 3:
+                return np.array(raw_row)
+            if self._compress_len is not None and camera in self.CAMERAS:
+                cam_idx = self.CAMERAS.index(camera)
+                actual_len = int(self._compress_len[cam_idx, frame_idx])
+                raw_row = raw_row[:actual_len]
+            if len(raw_row) == 0:
+                return None
+            img = cv2.imdecode(np.frombuffer(raw_row, dtype=np.uint8), cv2.IMREAD_COLOR)
+            return cv2.cvtColor(img, cv2.COLOR_BGR2RGB) if img is not None else None
+        except Exception:
+            return None
+
+
 class ImageOnlyDataLoader:
     """Load camera images from HDF5 files, auto-detecting frame count.
 
@@ -366,6 +429,12 @@ class URDFRobotLoader:
             for joint in (self._actuated_joints + self._mimic_joints)
             if joint.child_link in self._link_paths
         ]
+
+        # Name of the first non-mimic actuated joint, used by callers that
+        # drive a single-DoF gripper without knowing the URDF's joint naming.
+        self.primary_actuated_joint = (
+            self._actuated_joints[0].name if self._actuated_joints else None
+        )
 
     def _build_link_paths(self) -> dict[str, str]:
         """Walk URDF kinematic tree to build link_name -> nested entity path."""
