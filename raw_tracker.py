@@ -17,7 +17,7 @@ import rerun as rr
 import rerun.blueprint as rrb
 
 from utils.vis_rerun import (
-    DEFAULT_URDF_PATH, FTUMI_CONFIG, UMI_CONFIG, log_arrows, get_hdf5_files,
+    FTUMI_CONFIG, UMI_CONFIG, log_arrows, get_hdf5_files,
 )
 from utils.utils import detect_hdf5_format
 from utils.transform_3d import pose_9d_to_matrix

@@ -8,3 +8,414 @@ NEEDS_FILTER	/media/jqh/eai-53/JQH/FT_Data/raw/wiping_blackboard_0402_a/demo1/co
 NEEDS_FILTER	/media/jqh/eai-53/JQH/FT_Data/raw/wiping_blackboard_0402_a/demo1/collection_1775124329.hdf5	n=6153	rev=0.1687	score=0.5622	clamp=0
 NEEDS_FILTER	/media/jqh/eai-53/JQH/FT_Data/raw/wiping_blackboard_0402_a/demo1/collection_1775124379.hdf5	n=4512	rev=0.1598	score=0.5328	clamp=0
 
+# 2026-05-12 20:30:30 scan: /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402 -> /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard_smoothed/wiping_blackboard_0402
+# thresholds: REVERSAL_DROP=0.6 REVERSAL_FILTER=0.45 CLAMP_DROP=15 POS_SPIKE=0.015 ROT_SPIKE=0.15 ACCEL=0.035991 ROT_MUTATION=0.15
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775118411.hdf5	n=4988	score=0.3420	clamp=19	reason=clamp 19 > 15 (跳变过多)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775120931.hdf5	n=2836	score=0.4696	clamp=20	reason=clamp 20 > 15 (跳变过多)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775120981.hdf5	n=4369	score=0.2722	clamp=31	reason=clamp 31 > 15 (跳变过多)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775121326.hdf5	n=3339	score=0.3791	clamp=28	reason=clamp 28 > 15 (跳变过多)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775121931.hdf5	n=5753	score=0.5450	clamp=7	post_score=0.5432	post_clamp=2	reason=post-clamp score 0.543 > 0.45 or clamp 2 > 15 — still not clean
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775121982.hdf5	n=5325	score=0.4934	clamp=33	reason=clamp 33 > 15 (跳变过多)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775122030.hdf5	n=5185	score=0.6654	clamp=7	reason=reversal_score 0.665 > 0.6 (抖动严重)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775122090.hdf5	n=6588	score=0.6455	clamp=21	reason=reversal_score 0.646 > 0.6 (抖动严重)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775122172.hdf5	n=8470	score=0.7660	clamp=8	reason=reversal_score 0.766 > 0.6 (抖动严重)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775122237.hdf5	n=5290	score=0.6379	clamp=4	reason=reversal_score 0.638 > 0.6 (抖动严重)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775122293.hdf5	n=5203	score=0.7962	clamp=3	reason=reversal_score 0.796 > 0.6 (抖动严重)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775122412.hdf5	n=5478	score=0.9632	clamp=9	reason=reversal_score 0.963 > 0.6 (抖动严重)
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775117178.hdf5	n=1607	score=0.2212	clamp=3	applied=2	post_score=0.2212	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775117879.hdf5	n=5171	score=0.3190	clamp=6	applied=2	post_score=0.3177	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775118086.hdf5	n=4014	score=0.2223	clamp=4	applied=4	post_score=0.2215	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775118158.hdf5	n=3384	score=0.3495	clamp=13	applied=9	post_score=0.3455	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775118628.hdf5	n=4572	score=0.3499	clamp=10	applied=3	post_score=0.3499	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775118836.hdf5	n=4544	score=0.2917	clamp=8	applied=6	post_score=0.2909	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775118903.hdf5	n=4182	score=0.2287	clamp=2	applied=3	post_score=0.2271	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775119015.hdf5	n=3947	score=0.3353	clamp=14	applied=8	post_score=0.3336	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775119256.hdf5	n=3316	score=0.3696	clamp=8	applied=3	post_score=0.3655	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775121230.hdf5	n=2764	score=0.1945	clamp=6	applied=8	post_score=0.1945	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775121394.hdf5	n=3711	score=0.1919	clamp=6	applied=3	post_score=0.1910	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402/collection_1775121865.hdf5	n=6415	score=0.4190	clamp=3	applied=4	post_score=0.4190	post_clamp=0
+
+# 2026-05-12 20:48:10 scan: /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_a -> /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard_smoothed/wiping_blackboard_0402_a
+# thresholds: REVERSAL_DROP=0.6 REVERSAL_FILTER=0.45 CLAMP_DROP=15 POS_SPIKE=0.015 ROT_SPIKE=0.15 ACCEL=0.035991 ROT_MUTATION=0.15
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_a/collection_1775124425.hdf5	n=6221	score=0.6677	clamp=30	reason=reversal_score 0.668 > 0.6 (抖动严重)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_a/collection_1775124486.hdf5	n=5796	score=0.8152	clamp=5	reason=reversal_score 0.815 > 0.6 (抖动严重)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_a/collection_1775124532.hdf5	n=2098	score=0.7609	clamp=0	reason=reversal_score 0.761 > 0.6 (抖动严重)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_a/collection_1775124587.hdf5	n=7221	score=0.8057	clamp=3	reason=reversal_score 0.806 > 0.6 (抖动严重)
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_a/collection_1775123592.hdf5	n=4474	score=0.2886	clamp=0	applied=2	post_score=0.2871	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_a/collection_1775123649.hdf5	n=5328	score=0.2060	clamp=11	applied=7	post_score=0.2060	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_a/collection_1775123868.hdf5	n=4629	score=0.1885	clamp=3	applied=2	post_score=0.1885	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_a/collection_1775123923.hdf5	n=6193	score=0.2408	clamp=1	applied=1	post_score=0.2397	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_a/collection_1775123972.hdf5	n=5282	score=0.3666	clamp=2	applied=2	post_score=0.3666	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_a/collection_1775124013.hdf5	n=4553	score=0.3960	clamp=8	applied=5	post_score=0.3930	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_a/collection_1775124169.hdf5	n=5681	score=0.3918	clamp=0	applied=2	post_score=0.3918	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_a/collection_1775124700.hdf5	n=4629	score=0.1885	clamp=3	applied=2	post_score=0.1885	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_a/collection_1775136862.hdf5	n=4406	score=0.2702	clamp=3	applied=2	post_score=0.2687	post_clamp=0
+
+# 2026-05-12 20:57:12 scan: /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b -> /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard_smoothed/wiping_blackboard_0402_b
+# thresholds: REVERSAL_DROP=0.6 REVERSAL_FILTER=0.45 CLAMP_DROP=15 POS_SPIKE=0.015 ROT_SPIKE=0.15 ACCEL=0.035991 ROT_MUTATION=0.15
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775186626.hdf5	n=3659	score=0.5676	clamp=63	reason=clamp 63 > 15 (跳变过多)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775186975.hdf5	n=5767	score=0.4864	clamp=20	reason=clamp 20 > 15 (跳变过多)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775187112.hdf5	n=3080	score=0.6599	clamp=22	reason=reversal_score 0.660 > 0.6 (抖动严重)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775187143.hdf5	n=3197	score=0.6883	clamp=11	reason=reversal_score 0.688 > 0.6 (抖动严重)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775187189.hdf5	n=4706	score=0.6724	clamp=36	reason=reversal_score 0.672 > 0.6 (抖动严重)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775187329.hdf5	n=3400	score=0.6165	clamp=21	reason=reversal_score 0.616 > 0.6 (抖动严重)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775187358.hdf5	n=2614	score=0.6414	clamp=12	reason=reversal_score 0.641 > 0.6 (抖动严重)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775187395.hdf5	n=2804	score=0.5862	clamp=5	post_score=0.5838	post_clamp=0	reason=post-clamp score 0.584 > 0.45 or clamp 0 > 15 — still not clean
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775188108.hdf5	n=4326	score=0.3970	clamp=37	reason=clamp 37 > 15 (跳变过多)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775188202.hdf5	n=4863	score=0.4836	clamp=16	reason=clamp 16 > 15 (跳变过多)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775188249.hdf5	n=4530	score=0.4434	clamp=22	reason=clamp 22 > 15 (跳变过多)
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775182871.hdf5	n=1628	score=0.2458	clamp=10	applied=6	post_score=0.2396	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775185669.hdf5	n=4064	score=0.2375	clamp=4	applied=1	post_score=0.2375	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775186030.hdf5	n=2180	score=0.2482	clamp=2	applied=1	post_score=0.2482	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775186225.hdf5	n=2919	score=0.3682	clamp=7	applied=10	post_score=0.3647	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775186884.hdf5	n=2996	score=0.3428	clamp=6	applied=3	post_score=0.3394	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775186919.hdf5	n=3016	score=0.3974	clamp=8	applied=7	post_score=0.3952	post_clamp=5
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775188024.hdf5	n=2673	score=0.3626	clamp=6	applied=4	post_score=0.3601	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775188058.hdf5	n=2754	score=0.2468	clamp=0	applied=1	post_score=0.2468	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0402_b/collection_1775188156.hdf5	n=4627	score=0.3234	clamp=2	applied=2	post_score=0.3234	post_clamp=2
+
+# 2026-05-12 21:05:45 scan: /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_a -> /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard_smoothed/wiping_blackboard_0403_a
+# thresholds: REVERSAL_DROP=0.6 REVERSAL_FILTER=0.45 CLAMP_DROP=15 POS_SPIKE=0.015 ROT_SPIKE=0.15 ACCEL=0.035991 ROT_MUTATION=0.15
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_a/collection_1775201333.hdf5	n=6441	score=0.5468	clamp=9	post_score=0.5426	post_clamp=0	reason=post-clamp score 0.543 > 0.45 or clamp 0 > 15 — still not clean
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_a/collection_1775201439.hdf5	n=5085	score=0.5041	clamp=8	post_score=0.5041	post_clamp=6	reason=post-clamp score 0.504 > 0.45 or clamp 6 > 15 — still not clean
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_a/collection_1775201070.hdf5	n=4246	score=0.2569	clamp=4	applied=6	post_score=0.2561	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_a/collection_1775201115.hdf5	n=4875	score=0.3156	clamp=7	applied=8	post_score=0.3156	post_clamp=5
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_a/collection_1775201153.hdf5	n=4820	score=0.2238	clamp=2	applied=2	post_score=0.2238	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_a/collection_1775201188.hdf5	n=4787	score=0.4027	clamp=3	applied=4	post_score=0.4026	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_a/collection_1775201232.hdf5	n=4987	score=0.3745	clamp=13	applied=6	post_score=0.3731	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_a/collection_1775201283.hdf5	n=5611	score=0.4217	clamp=3	applied=2	post_score=0.4217	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_a/collection_1775201358.hdf5	n=3096	score=0.4243	clamp=7	applied=4	post_score=0.4232	post_clamp=2
+
+# 2026-05-12 21:28:17 scan: /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b -> /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard_smoothed/wiping_blackboard_0403_b
+# thresholds: REVERSAL_DROP=0.6 REVERSAL_FILTER=0.45 CLAMP_DROP=15 POS_SPIKE=0.015 ROT_SPIKE=0.15 ACCEL=0.035991 ROT_MUTATION=0.15
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775202442.hdf5	n=3407	score=0.4779	clamp=23	reason=clamp 23 > 15 (跳变过多)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775202541.hdf5	n=3710	score=0.4006	clamp=26	reason=clamp 26 > 15 (跳变过多)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775203733.hdf5	n=5113	score=0.5139	clamp=6	post_score=0.5139	post_clamp=0	reason=post-clamp score 0.514 > 0.45 or clamp 0 > 15 — still not clean
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775203823.hdf5	n=5069	score=0.5923	clamp=4	post_score=0.5917	post_clamp=2	reason=post-clamp score 0.592 > 0.45 or clamp 2 > 15 — still not clean
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775202575.hdf5	n=3761	score=0.3969	clamp=2	applied=2	post_score=0.3969	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775202614.hdf5	n=3928	score=0.4331	clamp=3	applied=2	post_score=0.4331	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775202890.hdf5	n=3697	score=0.1822	clamp=5	applied=1	post_score=0.1804	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775202973.hdf5	n=4007	score=0.2310	clamp=7	applied=8	post_score=0.2310	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775203024.hdf5	n=4235	score=0.2970	clamp=5	applied=4	post_score=0.2970	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775203062.hdf5	n=3853	score=0.2748	clamp=2	applied=2	post_score=0.2748	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775203170.hdf5	n=4456	score=0.1554	clamp=2	applied=2	post_score=0.1554	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775203204.hdf5	n=4100	score=0.2416	clamp=7	applied=4	post_score=0.2408	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775203244.hdf5	n=4833	score=0.2132	clamp=4	applied=2	post_score=0.2132	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775203303.hdf5	n=4248	score=0.1493	clamp=4	applied=4	post_score=0.1493	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775203346.hdf5	n=4235	score=0.2490	clamp=2	applied=2	post_score=0.2490	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775203433.hdf5	n=4667	score=0.2619	clamp=10	applied=7	post_score=0.2583	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775203475.hdf5	n=5597	score=0.2582	clamp=4	applied=2	post_score=0.2582	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775203523.hdf5	n=6181	score=0.4351	clamp=6	applied=5	post_score=0.4334	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775203566.hdf5	n=5572	score=0.3959	clamp=3	applied=2	post_score=0.3959	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775203621.hdf5	n=6528	score=0.3694	clamp=2	applied=4	post_score=0.3689	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775203695.hdf5	n=4596	score=0.3597	clamp=7	applied=5	post_score=0.3582	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775203778.hdf5	n=6377	score=0.4262	clamp=5	applied=4	post_score=0.4262	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775203982.hdf5	n=3364	score=0.2115	clamp=6	applied=6	post_score=0.2115	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775204023.hdf5	n=3307	score=0.1666	clamp=2	applied=2	post_score=0.1666	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775204088.hdf5	n=4947	score=0.1672	clamp=2	applied=2	post_score=0.1672	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775204134.hdf5	n=4840	score=0.2170	clamp=2	applied=2	post_score=0.2170	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_b/collection_1775204255.hdf5	n=3638	score=0.4102	clamp=0	applied=1	post_score=0.4102	post_clamp=0
+
+# 2026-05-12 21:34:48 scan: /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_c -> /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard_smoothed/wiping_blackboard_0403_c
+# thresholds: REVERSAL_DROP=0.6 REVERSAL_FILTER=0.45 CLAMP_DROP=15 POS_SPIKE=0.015 ROT_SPIKE=0.15 ACCEL=0.035991 ROT_MUTATION=0.15
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_c/collection_1775216766.hdf5	n=4073	score=0.3308	clamp=44	reason=clamp 44 > 15 (跳变过多)
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_c/collection_1775216805.hdf5	n=4354	score=0.1875	clamp=8	applied=6	post_score=0.1875	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_c/collection_1775216844.hdf5	n=4334	score=0.2529	clamp=10	applied=6	post_score=0.2529	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_c/collection_1775216883.hdf5	n=4308	score=0.2210	clamp=3	applied=2	post_score=0.2209	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_c/collection_1775216926.hdf5	n=4281	score=0.2669	clamp=2	applied=2	post_score=0.2669	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_c/collection_1775217027.hdf5	n=4344	score=0.2649	clamp=2	applied=2	post_score=0.2649	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_c/collection_1775217098.hdf5	n=3959	score=0.2560	clamp=2	applied=2	post_score=0.2552	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_c/collection_1775217172.hdf5	n=3780	score=0.2297	clamp=3	applied=2	post_score=0.2297	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_c/collection_1775217211.hdf5	n=5337	score=0.1651	clamp=4	applied=4	post_score=0.1651	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_c/collection_1775217293.hdf5	n=4060	score=0.1847	clamp=4	applied=1	post_score=0.1847	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0403_c/collection_1775217332.hdf5	n=5785	score=0.2298	clamp=6	applied=4	post_score=0.2298	post_clamp=0
+
+# 2026-05-12 22:04:20 scan: /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a -> /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard_smoothed/wiping_blackboard_0508_a
+# thresholds: REVERSAL_DROP=0.6 REVERSAL_FILTER=0.45 CLAMP_DROP=15 POS_SPIKE=0.015 ROT_SPIKE=0.15 ACCEL=0.035991 ROT_MUTATION=0.15
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226124.hdf5	n=2274	score=0.1731	clamp=2	applied=2	post_score=0.1731	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226184.hdf5	n=2460	score=0.1736	clamp=8	applied=8	post_score=0.1736	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226218.hdf5	n=2363	score=0.2358	clamp=4	applied=4	post_score=0.2358	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226248.hdf5	n=2598	score=0.2388	clamp=4	applied=4	post_score=0.2388	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226276.hdf5	n=2461	score=0.2101	clamp=6	applied=4	post_score=0.2101	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226305.hdf5	n=2270	score=0.2572	clamp=10	applied=7	post_score=0.2572	post_clamp=5
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226337.hdf5	n=2446	score=0.2209	clamp=4	applied=4	post_score=0.2209	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226363.hdf5	n=2135	score=0.2672	clamp=6	applied=6	post_score=0.2672	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226395.hdf5	n=2520	score=0.2727	clamp=4	applied=4	post_score=0.2727	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226445.hdf5	n=2092	score=0.2424	clamp=6	applied=6	post_score=0.2424	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226477.hdf5	n=1868	score=0.2733	clamp=4	applied=4	post_score=0.2733	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226502.hdf5	n=2362	score=0.2316	clamp=4	applied=4	post_score=0.2316	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226542.hdf5	n=2337	score=0.2341	clamp=6	applied=2	post_score=0.2341	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226634.hdf5	n=2454	score=0.2800	clamp=2	applied=2	post_score=0.2800	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226663.hdf5	n=2231	score=0.1675	clamp=6	applied=6	post_score=0.1660	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226698.hdf5	n=2430	score=0.3034	clamp=2	applied=2	post_score=0.3034	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226725.hdf5	n=2248	score=0.2211	clamp=2	applied=2	post_score=0.2211	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226829.hdf5	n=2581	score=0.2456	clamp=2	applied=2	post_score=0.2456	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226896.hdf5	n=2645	score=0.2308	clamp=2	applied=2	post_score=0.2308	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226929.hdf5	n=2630	score=0.2740	clamp=4	applied=4	post_score=0.2740	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778226959.hdf5	n=2542	score=0.3058	clamp=2	applied=2	post_score=0.3058	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227022.hdf5	n=2349	score=0.2741	clamp=2	applied=2	post_score=0.2741	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227051.hdf5	n=2404	score=0.3317	clamp=2	applied=2	post_score=0.3317	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227081.hdf5	n=2318	score=0.2677	clamp=2	applied=2	post_score=0.2677	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227112.hdf5	n=2309	score=0.3468	clamp=6	applied=6	post_score=0.3439	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227146.hdf5	n=2408	score=0.2660	clamp=4	applied=4	post_score=0.2660	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227176.hdf5	n=2113	score=0.2605	clamp=6	applied=4	post_score=0.2605	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227213.hdf5	n=2584	score=0.2840	clamp=4	applied=4	post_score=0.2840	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227345.hdf5	n=2258	score=0.2733	clamp=4	applied=4	post_score=0.2733	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227375.hdf5	n=2185	score=0.2077	clamp=2	applied=2	post_score=0.2077	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227404.hdf5	n=2292	score=0.2460	clamp=4	applied=2	post_score=0.2460	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227438.hdf5	n=2478	score=0.3096	clamp=6	applied=4	post_score=0.3096	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227468.hdf5	n=2411	score=0.2560	clamp=4	applied=4	post_score=0.2560	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227523.hdf5	n=2219	score=0.3293	clamp=4	applied=4	post_score=0.3293	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227645.hdf5	n=2157	score=0.3217	clamp=6	applied=6	post_score=0.3217	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227683.hdf5	n=1732	score=0.1503	clamp=6	applied=6	post_score=0.1503	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227702.hdf5	n=2086	score=0.2402	clamp=2	applied=2	post_score=0.2402	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227814.hdf5	n=2183	score=0.2537	clamp=2	applied=2	post_score=0.2537	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227842.hdf5	n=2152	score=0.3256	clamp=8	applied=8	post_score=0.3256	post_clamp=6
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227872.hdf5	n=1852	score=0.2396	clamp=4	applied=4	post_score=0.2396	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227901.hdf5	n=2278	score=0.3530	clamp=4	applied=4	post_score=0.3515	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778227939.hdf5	n=2473	score=0.3453	clamp=2	applied=2	post_score=0.3453	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778228961.hdf5	n=2218	score=0.2031	clamp=2	applied=2	post_score=0.2031	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778228992.hdf5	n=2126	score=0.2511	clamp=6	applied=6	post_score=0.2511	post_clamp=8
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778229021.hdf5	n=2175	score=0.2010	clamp=6	applied=6	post_score=0.2010	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778229078.hdf5	n=2282	score=0.1871	clamp=6	applied=6	post_score=0.1871	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778229154.hdf5	n=2610	score=0.1610	clamp=6	applied=4	post_score=0.1610	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778229197.hdf5	n=2586	score=0.1741	clamp=2	applied=2	post_score=0.1741	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778229229.hdf5	n=2265	score=0.1797	clamp=4	applied=4	post_score=0.1797	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778229441.hdf5	n=2231	score=0.1585	clamp=2	applied=2	post_score=0.1585	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778229588.hdf5	n=2007	score=0.2361	clamp=10	applied=10	post_score=0.2361	post_clamp=6
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778229623.hdf5	n=2411	score=0.1481	clamp=2	applied=2	post_score=0.1481	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778229683.hdf5	n=2137	score=0.2467	clamp=4	applied=4	post_score=0.2467	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778229722.hdf5	n=1433	score=0.3657	clamp=2	applied=2	post_score=0.3657	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0508_a/collection_1778229733.hdf5	n=1899	score=0.2671	clamp=4	applied=4	post_score=0.2671	post_clamp=0
+
+# 2026-05-12 22:23:50 scan: /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a -> /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard_smoothed/wiping_blackboard_0509_a
+# thresholds: REVERSAL_DROP=0.6 REVERSAL_FILTER=0.45 CLAMP_DROP=15 POS_SPIKE=0.015 ROT_SPIKE=0.15 ACCEL=0.035991 ROT_MUTATION=0.15
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778293450.hdf5	n=1932	score=0.1848	clamp=4	applied=4	post_score=0.1848	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778293473.hdf5	n=1995	score=0.1957	clamp=4	applied=4	post_score=0.1957	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778293498.hdf5	n=2161	score=0.2100	clamp=6	applied=6	post_score=0.2100	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778293642.hdf5	n=2047	score=0.2461	clamp=6	applied=6	post_score=0.2461	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778293787.hdf5	n=2383	score=0.2422	clamp=2	applied=2	post_score=0.2422	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778293924.hdf5	n=2239	score=0.2161	clamp=2	applied=2	post_score=0.2161	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778293957.hdf5	n=2490	score=0.1956	clamp=4	applied=2	post_score=0.1956	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778293994.hdf5	n=2804	score=0.2141	clamp=4	applied=4	post_score=0.2141	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778294036.hdf5	n=2326	score=0.2811	clamp=2	applied=2	post_score=0.2811	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778294141.hdf5	n=2303	score=0.2303	clamp=4	applied=4	post_score=0.2303	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778294334.hdf5	n=2589	score=0.2100	clamp=5	applied=2	post_score=0.2100	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778294469.hdf5	n=2359	score=0.1287	clamp=6	applied=6	post_score=0.1287	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778294503.hdf5	n=2567	score=0.1728	clamp=2	applied=2	post_score=0.1728	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778294648.hdf5	n=2906	score=0.2307	clamp=8	applied=8	post_score=0.2307	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778294690.hdf5	n=2662	score=0.2581	clamp=8	applied=8	post_score=0.2569	post_clamp=6
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778294725.hdf5	n=2457	score=0.1996	clamp=4	applied=2	post_score=0.1996	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778295129.hdf5	n=2344	score=0.2064	clamp=4	applied=4	post_score=0.2050	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778295376.hdf5	n=2473	score=0.1673	clamp=4	applied=2	post_score=0.1673	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778295480.hdf5	n=2580	score=0.2366	clamp=2	applied=2	post_score=0.2366	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778296742.hdf5	n=2633	score=0.2724	clamp=2	applied=2	post_score=0.2724	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778296773.hdf5	n=2641	score=0.2248	clamp=2	applied=2	post_score=0.2248	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_0509_a/collection_1778296876.hdf5	n=1791	score=0.3764	clamp=12	applied=11	post_score=0.3782	post_clamp=8
+
+# 2026-05-12 23:01:34 scan: /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac -> /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard_smoothed/wiping_blackboard_xs_20260408_a_prac
+# thresholds: REVERSAL_DROP=0.6 REVERSAL_FILTER=0.45 CLAMP_DROP=15 POS_SPIKE=0.015 ROT_SPIKE=0.15 ACCEL=0.035991 ROT_MUTATION=0.15
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775612744.hdf5	n=6351	score=0.3918	clamp=15	applied=10	post_score=0.3913	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775612861.hdf5	n=6155	score=0.3325	clamp=9	applied=4	post_score=0.3325	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775612938.hdf5	n=7032	score=0.2818	clamp=8	applied=2	post_score=0.2818	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775613027.hdf5	n=9062	score=0.2932	clamp=4	applied=4	post_score=0.2932	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775613109.hdf5	n=5993	score=0.3210	clamp=5	applied=2	post_score=0.3204	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775613181.hdf5	n=7188	score=0.4016	clamp=5	applied=7	post_score=0.4007	post_clamp=7
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775613265.hdf5	n=11178	score=0.2470	clamp=4	applied=4	post_score=0.2473	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775613381.hdf5	n=5141	score=0.3713	clamp=4	applied=4	post_score=0.3713	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775613468.hdf5	n=5259	score=0.2854	clamp=4	applied=5	post_score=0.2847	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775630261.hdf5	n=2246	score=0.2300	clamp=8	applied=3	post_score=0.2300	post_clamp=5
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775630291.hdf5	n=2773	score=0.2318	clamp=4	applied=2	post_score=0.2293	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775630324.hdf5	n=2607	score=0.2115	clamp=3	applied=4	post_score=0.2115	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775630658.hdf5	n=3211	score=0.2362	clamp=4	applied=4	post_score=0.2362	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775630815.hdf5	n=3207	score=0.2123	clamp=1	applied=2	post_score=0.2113	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775630860.hdf5	n=3530	score=0.2521	clamp=4	applied=4	post_score=0.2521	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775630955.hdf5	n=2968	score=0.2521	clamp=5	applied=7	post_score=0.2499	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775631028.hdf5	n=3115	score=0.2411	clamp=1	applied=1	post_score=0.2411	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775631133.hdf5	n=2751	score=0.2183	clamp=1	applied=2	post_score=0.2183	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775631341.hdf5	n=2955	score=0.2203	clamp=6	applied=8	post_score=0.2158	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775631585.hdf5	n=3420	score=0.2626	clamp=3	applied=4	post_score=0.2616	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775631773.hdf5	n=3048	score=0.2754	clamp=8	applied=7	post_score=0.2732	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775631834.hdf5	n=2432	score=0.2785	clamp=2	applied=2	post_score=0.2785	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775631960.hdf5	n=2366	score=0.2428	clamp=2	applied=2	post_score=0.2428	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775632246.hdf5	n=2902	score=0.3035	clamp=2	applied=2	post_score=0.3011	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775632433.hdf5	n=2499	score=0.2649	clamp=3	applied=5	post_score=0.2622	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775632469.hdf5	n=2360	score=0.3057	clamp=3	applied=4	post_score=0.3072	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775632733.hdf5	n=2296	score=0.2632	clamp=3	applied=2	post_score=0.2632	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775632779.hdf5	n=2659	score=0.2243	clamp=2	applied=2	post_score=0.2243	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775632815.hdf5	n=2557	score=0.2908	clamp=2	applied=2	post_score=0.2908	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775632890.hdf5	n=3166	score=0.2296	clamp=3	applied=4	post_score=0.2296	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775632923.hdf5	n=2708	score=0.2549	clamp=4	applied=4	post_score=0.2549	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775632957.hdf5	n=2714	score=0.2388	clamp=2	applied=2	post_score=0.2388	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775632989.hdf5	n=2668	score=0.2390	clamp=4	applied=4	post_score=0.2377	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775633033.hdf5	n=2458	score=0.2313	clamp=2	applied=2	post_score=0.2313	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775633101.hdf5	n=3103	score=0.2528	clamp=2	applied=2	post_score=0.2528	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775634090.hdf5	n=2744	score=0.2876	clamp=4	applied=4	post_score=0.2876	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775634128.hdf5	n=2356	score=0.2044	clamp=6	applied=4	post_score=0.2028	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775634305.hdf5	n=2213	score=0.2317	clamp=4	applied=3	post_score=0.2317	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775634334.hdf5	n=2145	score=0.3016	clamp=3	applied=4	post_score=0.3000	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775634405.hdf5	n=2244	score=0.2456	clamp=3	applied=2	post_score=0.2456	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775634553.hdf5	n=2331	score=0.2162	clamp=5	applied=5	post_score=0.2133	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775634586.hdf5	n=2285	score=0.2411	clamp=3	applied=3	post_score=0.2397	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775634623.hdf5	n=2383	score=0.1745	clamp=1	applied=2	post_score=0.1745	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775638904.hdf5	n=3133	score=0.1868	clamp=2	applied=2	post_score=0.1868	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775639142.hdf5	n=2829	score=0.2504	clamp=2	applied=2	post_score=0.2504	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775639180.hdf5	n=2821	score=0.1937	clamp=4	applied=1	post_score=0.1937	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775639224.hdf5	n=3176	score=0.1868	clamp=2	applied=2	post_score=0.1868	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775639257.hdf5	n=2920	score=0.2556	clamp=10	applied=7	post_score=0.2522	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775639545.hdf5	n=2648	score=0.2943	clamp=5	applied=5	post_score=0.2930	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775639867.hdf5	n=3844	score=0.2056	clamp=2	applied=2	post_score=0.2056	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775639998.hdf5	n=3183	score=0.2073	clamp=4	applied=3	post_score=0.2073	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775640092.hdf5	n=3779	score=0.1697	clamp=3	applied=2	post_score=0.1697	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775640152.hdf5	n=4103	score=0.2221	clamp=5	applied=6	post_score=0.2212	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775640296.hdf5	n=4116	score=0.2191	clamp=1	applied=2	post_score=0.2175	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260408_a_prac/collection_1775640449.hdf5	n=3513	score=0.1816	clamp=3	applied=2	post_score=0.1797	post_clamp=1
+
+# 2026-05-12 23:36:21 scan: /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac -> /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard_smoothed/wiping_blackboard_xs_20260409_a_prac
+# thresholds: REVERSAL_DROP=0.6 REVERSAL_FILTER=0.45 CLAMP_DROP=15 POS_SPIKE=0.015 ROT_SPIKE=0.15 ACCEL=0.035991 ROT_MUTATION=0.15
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775704059.hdf5	n=3647	score=0.1895	clamp=6	applied=6	post_score=0.1886	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775704105.hdf5	n=2468	score=0.1503	clamp=2	applied=2	post_score=0.1503	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775704155.hdf5	n=2908	score=0.1419	clamp=11	applied=4	post_score=0.1373	post_clamp=5
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775704194.hdf5	n=3751	score=0.1281	clamp=7	applied=2	post_score=0.1281	post_clamp=7
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775704231.hdf5	n=2739	score=0.1399	clamp=3	applied=3	post_score=0.1411	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775704285.hdf5	n=2839	score=0.0973	clamp=3	applied=1	post_score=0.0973	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775705300.hdf5	n=2380	score=0.1173	clamp=1	applied=1	post_score=0.1173	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775715125.hdf5	n=2836	score=0.1524	clamp=3	applied=6	post_score=0.1500	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775715160.hdf5	n=2779	score=0.1820	clamp=7	applied=6	post_score=0.1796	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775715334.hdf5	n=2854	score=0.2023	clamp=5	applied=3	post_score=0.2035	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775715361.hdf5	n=2800	score=0.1826	clamp=3	applied=2	post_score=0.1826	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775715388.hdf5	n=2374	score=0.1833	clamp=7	applied=4	post_score=0.1833	post_clamp=5
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775715413.hdf5	n=2492	score=0.1448	clamp=4	applied=4	post_score=0.1434	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775715439.hdf5	n=3211	score=0.1907	clamp=2	applied=2	post_score=0.1907	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775715464.hdf5	n=3253	score=0.1741	clamp=7	applied=8	post_score=0.1710	post_clamp=5
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775715491.hdf5	n=3312	score=0.2584	clamp=2	applied=2	post_score=0.2573	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775715539.hdf5	n=1742	score=0.2765	clamp=6	applied=6	post_score=0.2765	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775715617.hdf5	n=3706	score=0.2268	clamp=4	applied=4	post_score=0.2268	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775715695.hdf5	n=3046	score=0.2058	clamp=8	applied=8	post_score=0.1992	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775715716.hdf5	n=2148	score=0.3174	clamp=6	applied=4	post_score=0.3174	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775715742.hdf5	n=3241	score=0.2610	clamp=4	applied=6	post_score=0.2589	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775715769.hdf5	n=3052	score=0.3003	clamp=4	applied=4	post_score=0.3003	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775715801.hdf5	n=2470	score=0.2588	clamp=4	applied=4	post_score=0.2575	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775715821.hdf5	n=2617	score=0.2755	clamp=4	applied=4	post_score=0.2755	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775715846.hdf5	n=2691	score=0.2519	clamp=4	applied=3	post_score=0.2519	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775716263.hdf5	n=1785	score=0.2528	clamp=11	applied=10	post_score=0.2452	post_clamp=5
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775716360.hdf5	n=1563	score=0.1620	clamp=7	applied=6	post_score=0.1620	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775716619.hdf5	n=1984	score=0.2369	clamp=7	applied=5	post_score=0.2335	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775716640.hdf5	n=1815	score=0.1933	clamp=7	applied=5	post_score=0.1933	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775716661.hdf5	n=1723	score=0.2285	clamp=6	applied=4	post_score=0.2285	post_clamp=5
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775716686.hdf5	n=1974	score=0.2209	clamp=6	applied=4	post_score=0.2209	post_clamp=6
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775716712.hdf5	n=1939	score=0.1612	clamp=9	applied=5	post_score=0.1612	post_clamp=7
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775716733.hdf5	n=2009	score=0.1431	clamp=6	applied=2	post_score=0.1431	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775716757.hdf5	n=2165	score=0.1933	clamp=5	applied=6	post_score=0.1933	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775716837.hdf5	n=1763	score=0.2144	clamp=7	applied=7	post_score=0.2123	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775716865.hdf5	n=1968	score=0.3102	clamp=2	applied=2	post_score=0.3102	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775716891.hdf5	n=2255	score=0.1963	clamp=4	applied=2	post_score=0.1963	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775716941.hdf5	n=1457	score=0.2907	clamp=8	applied=5	post_score=0.2903	post_clamp=5
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775716963.hdf5	n=2219	score=0.1695	clamp=4	applied=4	post_score=0.1695	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775716988.hdf5	n=2102	score=0.1486	clamp=2	applied=2	post_score=0.1486	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775717012.hdf5	n=2105	score=0.2840	clamp=5	applied=6	post_score=0.2808	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775717034.hdf5	n=1845	score=0.2591	clamp=2	applied=2	post_score=0.2591	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775717339.hdf5	n=1743	score=0.1945	clamp=7	applied=4	post_score=0.1945	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775717469.hdf5	n=1773	score=0.2001	clamp=3	applied=2	post_score=0.2001	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775717499.hdf5	n=1676	score=0.2600	clamp=5	applied=4	post_score=0.2559	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775717606.hdf5	n=1855	score=0.2338	clamp=6	applied=2	post_score=0.2338	post_clamp=5
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775717978.hdf5	n=1671	score=0.1591	clamp=6	applied=5	post_score=0.1571	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775718000.hdf5	n=1763	score=0.1372	clamp=4	applied=3	post_score=0.1353	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775719187.hdf5	n=1981	score=0.2089	clamp=5	applied=2	post_score=0.2106	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775719210.hdf5	n=1811	score=0.2541	clamp=7	applied=7	post_score=0.2504	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775719224.hdf5	n=920	score=0.1710	clamp=2	applied=2	post_score=0.1710	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775719287.hdf5	n=1732	score=0.1777	clamp=3	applied=1	post_score=0.1777	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775719309.hdf5	n=1643	score=0.1944	clamp=1	applied=1	post_score=0.1944	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775719455.hdf5	n=1802	score=0.2230	clamp=4	applied=2	post_score=0.2230	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775719478.hdf5	n=1717	score=0.2525	clamp=3	applied=2	post_score=0.2525	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775720620.hdf5	n=2137	score=0.2088	clamp=3	applied=6	post_score=0.2073	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775720647.hdf5	n=2282	score=0.1644	clamp=1	applied=1	post_score=0.1630	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775720830.hdf5	n=1580	score=0.1769	clamp=8	applied=5	post_score=0.1769	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775720996.hdf5	n=1641	score=0.2067	clamp=6	applied=4	post_score=0.2067	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775721109.hdf5	n=1514	score=0.2375	clamp=8	applied=5	post_score=0.2330	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775721132.hdf5	n=1684	score=0.2469	clamp=9	applied=6	post_score=0.2409	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775721234.hdf5	n=1679	score=0.1223	clamp=5	applied=2	post_score=0.1223	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775721317.hdf5	n=1651	score=0.2374	clamp=6	applied=5	post_score=0.2333	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775721340.hdf5	n=1773	score=0.1277	clamp=2	applied=2	post_score=0.1277	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775721363.hdf5	n=2004	score=0.1921	clamp=13	applied=12	post_score=0.1921	post_clamp=5
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775721387.hdf5	n=1989	score=0.1516	clamp=5	applied=2	post_score=0.1516	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775721413.hdf5	n=1613	score=0.2651	clamp=6	applied=6	post_score=0.2651	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775721435.hdf5	n=1857	score=0.1793	clamp=8	applied=8	post_score=0.1793	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775721773.hdf5	n=1877	score=0.1482	clamp=6	applied=4	post_score=0.1482	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775722010.hdf5	n=1782	score=0.1441	clamp=2	applied=2	post_score=0.1441	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775722141.hdf5	n=1765	score=0.1753	clamp=3	applied=3	post_score=0.1753	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775722880.hdf5	n=2322	score=0.1456	clamp=5	applied=4	post_score=0.1442	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775723001.hdf5	n=2467	score=0.1886	clamp=2	applied=1	post_score=0.1886	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775723027.hdf5	n=2191	score=0.1670	clamp=4	applied=1	post_score=0.1670	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775723051.hdf5	n=2416	score=0.1779	clamp=5	applied=2	post_score=0.1779	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775723077.hdf5	n=2767	score=0.3029	clamp=6	applied=6	post_score=0.3029	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775723101.hdf5	n=2516	score=0.2780	clamp=4	applied=8	post_score=0.2767	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775723126.hdf5	n=2550	score=0.1742	clamp=4	applied=5	post_score=0.1729	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775723152.hdf5	n=2474	score=0.1993	clamp=6	applied=6	post_score=0.1993	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775723182.hdf5	n=2338	score=0.2690	clamp=8	applied=4	post_score=0.2690	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775723337.hdf5	n=2467	score=0.2016	clamp=5	applied=4	post_score=0.1989	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775723363.hdf5	n=2741	score=0.3254	clamp=8	applied=6	post_score=0.3254	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775723389.hdf5	n=2813	score=0.2878	clamp=2	applied=4	post_score=0.2878	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775723413.hdf5	n=3094	score=0.2749	clamp=4	applied=3	post_score=0.2749	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775723435.hdf5	n=2639	score=0.2320	clamp=9	applied=5	post_score=0.2320	post_clamp=5
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775723457.hdf5	n=2172	score=0.2427	clamp=7	applied=9	post_score=0.2427	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775725255.hdf5	n=2116	score=0.1919	clamp=9	applied=2	post_score=0.1919	post_clamp=7
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775725357.hdf5	n=2558	score=0.2837	clamp=3	applied=2	post_score=0.2837	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775725385.hdf5	n=2468	score=0.1117	clamp=4	applied=2	post_score=0.1117	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775726087.hdf5	n=2102	score=0.1612	clamp=2	applied=2	post_score=0.1612	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775726116.hdf5	n=1950	score=0.1821	clamp=2	applied=1	post_score=0.1821	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775726149.hdf5	n=2168	score=0.2425	clamp=7	applied=7	post_score=0.2423	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775726176.hdf5	n=2464	score=0.1678	clamp=6	applied=2	post_score=0.1678	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775726207.hdf5	n=2632	score=0.1967	clamp=8	applied=8	post_score=0.1941	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260409_a_prac/collection_1775726239.hdf5	n=2209	score=0.2046	clamp=6	applied=3	post_score=0.2046	post_clamp=3
+
+# 2026-05-12 23:54:13 scan: /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac -> /home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard_smoothed/wiping_blackboard_xs_20260410_a_prac
+# thresholds: REVERSAL_DROP=0.6 REVERSAL_FILTER=0.45 CLAMP_DROP=15 POS_SPIKE=0.015 ROT_SPIKE=0.15 ACCEL=0.035991 ROT_MUTATION=0.15
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775785794.hdf5	n=2915	score=0.3658	clamp=18	reason=clamp 18 > 15 (跳变过多)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775786009.hdf5	n=2265	score=0.3117	clamp=16	reason=clamp 16 > 15 (跳变过多)
+DROP	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775786637.hdf5	n=3008	score=0.4563	clamp=14	post_score=0.4540	post_clamp=5	reason=post-clamp score 0.454 > 0.45 or clamp 5 > 15 — still not clean
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775785193.hdf5	n=3090	score=0.2583	clamp=5	applied=4	post_score=0.2583	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775785396.hdf5	n=2584	score=0.2357	clamp=7	applied=4	post_score=0.2331	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775785421.hdf5	n=2182	score=0.2216	clamp=4	applied=6	post_score=0.2216	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775785445.hdf5	n=2570	score=0.1884	clamp=8	applied=5	post_score=0.1858	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775785735.hdf5	n=2965	score=0.3189	clamp=4	applied=4	post_score=0.3189	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775785901.hdf5	n=2604	score=0.3256	clamp=2	applied=4	post_score=0.3256	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775785964.hdf5	n=2199	score=0.3283	clamp=11	applied=7	post_score=0.3283	post_clamp=4
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775786170.hdf5	n=2243	score=0.3574	clamp=4	applied=4	post_score=0.3574	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775786243.hdf5	n=2773	score=0.3657	clamp=7	applied=3	post_score=0.3632	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775786277.hdf5	n=2675	score=0.3147	clamp=4	applied=4	post_score=0.3147	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775786460.hdf5	n=2351	score=0.3118	clamp=13	applied=9	post_score=0.3090	post_clamp=6
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775786492.hdf5	n=2585	score=0.2839	clamp=2	applied=2	post_score=0.2839	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775786527.hdf5	n=2234	score=0.3468	clamp=6	applied=8	post_score=0.3483	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775786560.hdf5	n=3155	score=0.4240	clamp=5	applied=6	post_score=0.4240	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775786592.hdf5	n=3513	score=0.4446	clamp=1	applied=2	post_score=0.4427	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775786672.hdf5	n=2731	score=0.4380	clamp=2	applied=2	post_score=0.4380	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775786706.hdf5	n=2813	score=0.2805	clamp=4	applied=6	post_score=0.2805	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775786739.hdf5	n=2858	score=0.4343	clamp=10	applied=5	post_score=0.4331	post_clamp=5
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775786780.hdf5	n=2759	score=0.3138	clamp=5	applied=4	post_score=0.3078	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775786920.hdf5	n=2896	score=0.3577	clamp=10	applied=7	post_score=0.3577	post_clamp=5
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775786948.hdf5	n=2765	score=0.4341	clamp=9	applied=6	post_score=0.4317	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775786992.hdf5	n=2616	score=0.3264	clamp=1	applied=3	post_score=0.3225	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775787749.hdf5	n=2746	score=0.2996	clamp=11	applied=7	post_score=0.2959	post_clamp=6
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775787790.hdf5	n=2708	score=0.2720	clamp=6	applied=4	post_score=0.2695	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775787839.hdf5	n=2491	score=0.3094	clamp=9	applied=7	post_score=0.3081	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775788013.hdf5	n=2334	score=0.2821	clamp=3	applied=4	post_score=0.2821	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775788050.hdf5	n=2978	score=0.4251	clamp=8	applied=7	post_score=0.4229	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775788088.hdf5	n=2784	score=0.3476	clamp=14	applied=10	post_score=0.3452	post_clamp=7
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775788219.hdf5	n=2720	score=0.3422	clamp=10	applied=10	post_score=0.3361	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775788776.hdf5	n=2305	score=0.3660	clamp=4	applied=3	post_score=0.3660	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775788810.hdf5	n=2385	score=0.2687	clamp=4	applied=4	post_score=0.2673	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775788837.hdf5	n=2557	score=0.3195	clamp=7	applied=8	post_score=0.3208	post_clamp=5
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775788866.hdf5	n=2486	score=0.3417	clamp=3	applied=6	post_score=0.3417	post_clamp=3
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775788899.hdf5	n=2595	score=0.3155	clamp=5	applied=5	post_score=0.3129	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775788956.hdf5	n=2323	score=0.3868	clamp=2	applied=2	post_score=0.3853	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775790049.hdf5	n=2506	score=0.3804	clamp=3	applied=2	post_score=0.3804	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775790077.hdf5	n=2181	score=0.2725	clamp=2	applied=2	post_score=0.2725	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775790106.hdf5	n=2229	score=0.2736	clamp=8	applied=7	post_score=0.2691	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775790138.hdf5	n=2069	score=0.2987	clamp=7	applied=6	post_score=0.2955	post_clamp=1
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775790164.hdf5	n=2269	score=0.2998	clamp=2	applied=2	post_score=0.2998	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775790194.hdf5	n=2669	score=0.3159	clamp=0	applied=2	post_score=0.3159	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775790224.hdf5	n=2074	score=0.3246	clamp=5	applied=5	post_score=0.3230	post_clamp=2
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775790256.hdf5	n=2192	score=0.3607	clamp=3	applied=6	post_score=0.3576	post_clamp=0
+CLAMPED	/home/jqh/data/nas-extend/compressed_data/first-umi/Blackboard/wiping_blackboard_xs_20260410_a_prac/collection_1775790319.hdf5	n=2229	score=0.3539	clamp=4	applied=4	post_score=0.3539	post_clamp=2
+

@@ -14,9 +14,9 @@ import tkinter as tk
 from utils.utils import UMIDataLoader, FtumiMotorDataLoader, URDFRobotLoader, detect_hdf5_format
 from utils.transform_3d import rotation_6d_to_matrix, matrix_to_quaternion
 
-DEFAULT_URDF_PATH = "./URDF_model/urdf/ftumi_motor.urdf"
-
 # --- Format-specific configurations ---
+# Each config carries its own `urdf_path` so the gripper mesh matches the data
+# format. The DEFAULT_URDF_PATH alias below preserves the historical import.
 
 _UMI_TCP_OFFSET = np.eye(4)
 _UMI_TCP_OFFSET[:3, 3] = np.array([0, -0.055, 0.0101])
@@ -41,6 +41,7 @@ UMI_CONFIG = {
     'tcp_offset': _UMI_TCP_OFFSET,
     'gripper_scale': 0.044 / 82.0,
     'color_channel': 'rgb',
+    'urdf_path': "./URDF_model/urdf/arx_umi.urdf",
 }
 
 FTUMI_CONFIG = {
@@ -51,7 +52,12 @@ FTUMI_CONFIG = {
     'tcp_offset': _FTUMI_TCP_OFFSET,
     'gripper_scale': 1.0 / 2000.0,  # cur_width mm -> half-width meters
     'color_channel': 'bgr',
+    'urdf_path': "./URDF_model/urdf/ftumi_motor.urdf",
 }
+
+# Back-compat alias: defaults to the FTUMI URDF, but callers should prefer
+# `config['urdf_path']` so the URDF matches the detected data format.
+DEFAULT_URDF_PATH = FTUMI_CONFIG['urdf_path']
 
 # Finger origin offsets in the TCP frame (meters).
 _FTUMI_FINGER_OFFSETS = {

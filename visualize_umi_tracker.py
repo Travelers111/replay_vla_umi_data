@@ -9,7 +9,7 @@ import rerun as rr
 
 from utils.utils import URDFRobotLoader, detect_hdf5_format
 from utils.vis_rerun import (
-    DEFAULT_URDF_PATH, UMITrackerVisualizer, FileSelectorApp,
+    UMITrackerVisualizer, FileSelectorApp,
     get_hdf5_files, UMI_CONFIG, FTUMI_CONFIG,
 )
 
@@ -57,7 +57,7 @@ def main():
             raise FileNotFoundError(f"No collection_*.hdf5 files in {args.data_dir}")
         config = _config_for_path(str(hdf5_files[args.file_index]))
 
-    urdf_loader = URDFRobotLoader(DEFAULT_URDF_PATH)
+    urdf_loader = URDFRobotLoader(config['urdf_path'])
     visualizer = UMITrackerVisualizer(urdf_loader, args, config=config)
 
     bp = visualizer.create_blueprint()

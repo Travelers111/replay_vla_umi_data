@@ -14,7 +14,7 @@ import rerun as rr
 
 from utils.utils import URDFRobotLoader, detect_hdf5_format
 from utils.vis_rerun import (
-    DEFAULT_URDF_PATH, TactileFingerVisualizer, FileSelectorApp,
+    TactileFingerVisualizer, FileSelectorApp,
     get_hdf5_files, FTUMI_CONFIG, UMI_CONFIG,
 )
 from utils.xense_solver import XenseTactileSolver, DEFAULT_RUNTIME_CONFIG
@@ -81,7 +81,7 @@ def main():
         "right": _try_make_solver("right", args.xense_runtime_right),
     }
     try:
-        urdf_loader = URDFRobotLoader(DEFAULT_URDF_PATH)
+        urdf_loader = URDFRobotLoader(config['urdf_path'])
         visualizer = TactileFingerVisualizer(urdf_loader, args, config, solvers)
 
         bp = visualizer.create_blueprint()
